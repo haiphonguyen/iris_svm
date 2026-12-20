@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\scripts\board_measure.py", line 307, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\scripts\board_measure.py", line 149, in main
+    link = Mock(a.arch, W, B) if a.mock else Board(a.port)
+                                             ~~~~~^^^^^^^^
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\scripts\board_measure.py", line 56, in __init__
+    self.ser = serial.Serial(port=port, baudrate=BAUD, bytesize=8, parity="N", stopbits=1, timeout=0.3)
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\reference\iris_svm_de2i_150_last_run\pc_demo\vendor\serial\serialwin32.py", line 33, in __init__
+    super(Serial, self).__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\reference\iris_svm_de2i_150_last_run\pc_demo\vendor\serial\serialutil.py", line 244, in __init__
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\reference\iris_svm_de2i_150_last_run\pc_demo\vendor\serial\serialwin32.py", line 80, in open
+    self._reconfigure_port()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\reference\iris_svm_de2i_150_last_run\pc_demo\vendor\serial\serialwin32.py", line 222, in _reconfigure_port
+    raise SerialException(
+        'Cannot configure port, something went wrong. '
+        'Original message: {!r}'.format(ctypes.WinError()))
+serial.serialutil.SerialException: Cannot configure port, something went wrong. Original message: OSError(22, 'The parameter is incorrect.', None, 87)

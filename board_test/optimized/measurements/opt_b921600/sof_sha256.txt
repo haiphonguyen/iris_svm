@@ -1,0 +1,1 @@
+df343bf1710af8f0c954fa50939ef745f11492b4166ca07e30820aaf73dc31cd *quartus/opt/opt_b921600/output_files/opt_b921600.sof

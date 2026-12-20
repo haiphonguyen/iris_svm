@@ -1,0 +1,129 @@
+Flow report for iris_shared
+Sat Dec 19 16:07:36 2026
+Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Flow Summary
+  3. Flow Settings
+  4. Flow Non-Default Global Settings
+  5. Flow Elapsed Time
+  6. Flow OS Summary
+  7. Flow Log
+  8. Flow Messages
+  9. Flow Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Flow Summary                                                                     ;
++------------------------------------+---------------------------------------------+
+; Flow Status                        ; Successful - Sat Dec 19 16:07:36 2026       ;
+; Quartus Prime Version              ; 20.1.1 Build 720 11/11/2020 SJ Lite Edition ;
+; Revision Name                      ; iris_shared                                 ;
+; Top-level Entity Name              ; de2i150_top                                 ;
+; Family                             ; Cyclone IV GX                               ;
+; Device                             ; EP4CGX150DF31C7                             ;
+; Timing Models                      ; Final                                       ;
+; Total logic elements               ; 1,070 / 149,760 ( < 1 % )                   ;
+;     Total combinational functions  ; 831 / 149,760 ( < 1 % )                     ;
+;     Dedicated logic registers      ; 619 / 149,760 ( < 1 % )                     ;
+; Total registers                    ; 619                                         ;
+; Total pins                         ; 55 / 508 ( 11 % )                           ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 11,008 / 6,635,520 ( < 1 % )                ;
+; Embedded Multiplier 9-bit elements ; 8 / 720 ( 1 % )                             ;
+; Total GXB Receiver Channel PCS     ; 0 / 8 ( 0 % )                               ;
+; Total GXB Receiver Channel PMA     ; 0 / 8 ( 0 % )                               ;
+; Total GXB Transmitter Channel PCS  ; 0 / 8 ( 0 % )                               ;
+; Total GXB Transmitter Channel PMA  ; 0 / 8 ( 0 % )                               ;
+; Total PLLs                         ; 0 / 8 ( 0 % )                               ;
++------------------------------------+---------------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 12/19/2026 16:06:55 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; iris_shared         ;
++-------------------+---------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                    ;
++--------------------------+-------------------------------+---------------+-------------+------------+
+; Assignment Name          ; Value                         ; Default Value ; Entity Name ; Section Id ;
++--------------------------+-------------------------------+---------------+-------------+------------+
+; COMPILER_SIGNATURE_ID    ; 1095536230396.179767121527936 ; --            ; --          ; --         ;
+; NUM_PARALLEL_PROCESSORS  ; 4                             ; --            ; --          ; --         ;
+; PROJECT_OUTPUT_DIRECTORY ; output_files                  ; --            ; --          ; --         ;
+; SEARCH_PATH              ; ../../rtl/coef/q4_12          ; --            ; --          ; --         ;
+; SEARCH_PATH              ; ../../rtl/data                ; --            ; --          ; --         ;
+; TOP_LEVEL_ENTITY         ; de2i150_top                   ; iris_shared   ; --          ; --         ;
++--------------------------+-------------------------------+---------------+-------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                                                        ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Analysis & Synthesis ; 00:00:12     ; 1.0                     ; 4863 MB             ; 00:00:24                           ;
+; Fitter               ; 00:00:13     ; 1.0                     ; 5869 MB             ; 00:00:18                           ;
+; Assembler            ; 00:00:04     ; 1.0                     ; 4771 MB             ; 00:00:04                           ;
+; Timing Analyzer      ; 00:00:02     ; 1.2                     ; 4894 MB             ; 00:00:02                           ;
+; Power Analyzer       ; 00:00:07     ; 1.0                     ; 4998 MB             ; 00:00:17                           ;
+; Total                ; 00:00:38     ; --                      ; --                  ; 00:01:05                           ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+
+
++------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                    ;
++----------------------+------------------+------------+------------+----------------+
+; Module Name          ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
++----------------------+------------------+------------+------------+----------------+
+; Analysis & Synthesis ; ThinkPad-P1-G5   ; Windows 10 ; 10.0       ; x86_64         ;
+; Fitter               ; ThinkPad-P1-G5   ; Windows 10 ; 10.0       ; x86_64         ;
+; Assembler            ; ThinkPad-P1-G5   ; Windows 10 ; 10.0       ; x86_64         ;
+; Timing Analyzer      ; ThinkPad-P1-G5   ; Windows 10 ; 10.0       ; x86_64         ;
+; Power Analyzer       ; ThinkPad-P1-G5   ; Windows 10 ; 10.0       ; x86_64         ;
++----------------------+------------------+------------+------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_map --read_settings_files=on --write_settings_files=off iris_shared -c iris_shared
+quartus_fit --read_settings_files=off --write_settings_files=off iris_shared -c iris_shared
+quartus_asm --read_settings_files=off --write_settings_files=off iris_shared -c iris_shared
+quartus_sta iris_shared -c iris_shared
+quartus_pow iris_shared
+
+
+

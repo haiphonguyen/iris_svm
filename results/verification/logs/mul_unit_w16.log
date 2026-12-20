@@ -1,0 +1,24 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 18:42:31 on Dec 20,2026
+vlog -work build/sim/lib/mul_unit_w16 "+incdir+tb" "+incdir+rtl/generated/standard/q4_12" "+incdir+rtl/generated/standard/rom" rtl/standard/mul_unit.v tb/standard/tb_mul_unit.v 
+-- Compiling module mul_unit
+-- Compiling module tb_mul_unit
+
+Top level modules:
+	tb_mul_unit
+End time: 18:42:31 on Dec 20,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -lib build/sim/lib/mul_unit_w16 tb_mul_unit -do "run -all; quit -f" -GDATA_W=16 
+# Start time: 18:42:32 on Dec 20,2026
+# Loading build/sim/lib/mul_unit_w16.tb_mul_unit
+# Loading build/sim/lib/mul_unit_w16.mul_unit
+# run -all
+# PASS: tb_mul_unit 2039 checks, 0 errors
+# ** Note: $finish    : tb/standard/tb_mul_unit.v(83)
+#    Time: 81360 ns  Iteration: 1  Instance: /tb_mul_unit
+# End time: 18:42:33 on Dec 20,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

@@ -1,0 +1,20 @@
+Fitter Status : Successful - Sat Dec 19 13:56:54 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : gpio_scan
+Top-level Entity Name : gpio_scan
+Family : Cyclone IV GX
+Device : EP4CGX150DF31C7
+Timing Models : Final
+Total logic elements : 268 / 149,760 ( < 1 % )
+    Total combinational functions : 239 / 149,760 ( < 1 % )
+    Dedicated logic registers : 211 / 149,760 ( < 1 % )
+Total registers : 211
+Total pins : 38 / 508 ( 7 % )
+Total virtual pins : 0
+Total memory bits : 0 / 6,635,520 ( 0 % )
+Embedded Multiplier 9-bit elements : 0 / 720 ( 0 % )
+Total GXB Receiver Channel PCS : 0 / 8 ( 0 % )
+Total GXB Receiver Channel PMA : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PCS : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PMA : 0 / 8 ( 0 % )
+Total PLLs : 0 / 8 ( 0 % )

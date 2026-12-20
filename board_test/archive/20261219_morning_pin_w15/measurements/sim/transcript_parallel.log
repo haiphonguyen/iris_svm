@@ -1,0 +1,88 @@
+# Reading pref.tcl
+# do sim/show_pc_frame.do
+# 0
+# 3
+# sim/lib/show_pc_frame_0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 14:13:49 on Dec 19,2026
+# vlog -reportprogress 300 -work sim/lib/show_pc_frame_0 "+incdir+tb" "+incdir+rtl/coef/q4_12" "+incdir+rtl/data" rtl/core/mul_unit.v rtl/core/adder_tree4.v rtl/core/argmax3.v rtl/core/coef_rom.v rtl/core/class_score.v rtl/core/controller.v rtl/core/iris_svm_parallel.v rtl/core/iris_svm_shared.v rtl/sys/sync_2ff.v rtl/sys/reset_sync.v rtl/sys/key_press.v rtl/sys/uart_rx.v rtl/sys/uart_tx.v rtl/sys/frame_parser.v rtl/sys/resp_sender.v rtl/sys/infer_ctrl.v rtl/sys/demo_rom.v rtl/sys/bist_rom.v rtl/sys/bist_ctrl.v rtl/sys/bin2dec.v rtl/sys/hex7seg.v rtl/top/de2i150_top.v tb/tb_de2i150_top.v 
+# -- Compiling module mul_unit
+# -- Compiling module adder_tree4
+# -- Compiling module argmax3
+# -- Compiling module coef_rom
+# -- Compiling module class_score
+# -- Compiling module controller
+# -- Compiling module iris_svm_parallel
+# -- Compiling module iris_svm_shared
+# -- Compiling module sync_2ff
+# -- Compiling module reset_sync
+# -- Compiling module key_press
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# -- Compiling module frame_parser
+# -- Compiling module resp_sender
+# -- Compiling module infer_ctrl
+# -- Compiling module demo_rom
+# -- Compiling module bist_rom
+# -- Compiling module bist_ctrl
+# -- Compiling module bin2dec
+# -- Compiling module hex7seg
+# -- Compiling module de2i150_top
+# -- Compiling module tb_de2i150_top
+# 
+# Top level modules:
+# 	tb_de2i150_top
+# End time: 14:13:49 on Dec 19,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish stop -voptargs="+acc" -lib sim/lib/show_pc_frame_0 tb_de2i150_top -GEXP_LAT=3 -GARCH=0 
+# Start time: 14:13:49 on Dec 19,2026
+# Loading sim/lib/show_pc_frame_0.tb_de2i150_top
+# Loading sim/lib/show_pc_frame_0.de2i150_top
+# Loading sim/lib/show_pc_frame_0.reset_sync
+# Loading sim/lib/show_pc_frame_0.sync_2ff
+# Loading sim/lib/show_pc_frame_0.key_press
+# Loading sim/lib/show_pc_frame_0.demo_rom
+# Loading sim/lib/show_pc_frame_0.uart_rx
+# Loading sim/lib/show_pc_frame_0.frame_parser
+# Loading sim/lib/show_pc_frame_0.bist_rom
+# Loading sim/lib/show_pc_frame_0.bist_ctrl
+# Loading sim/lib/show_pc_frame_0.infer_ctrl
+# Loading sim/lib/show_pc_frame_0.resp_sender
+# Loading sim/lib/show_pc_frame_0.uart_tx
+# Loading sim/lib/show_pc_frame_0.bin2dec
+# Loading sim/lib/show_pc_frame_0.hex7seg
+# Loading sim/lib/show_pc_frame_0.iris_svm_parallel
+# Loading sim/lib/show_pc_frame_0.class_score
+# Loading sim/lib/show_pc_frame_0.coef_rom
+# Loading sim/lib/show_pc_frame_0.mul_unit
+# Loading sim/lib/show_pc_frame_0.adder_tree4
+# Loading sim/lib/show_pc_frame_0.argmax3
+# /tb_de2i150_top
+# /tb_de2i150_top/dut
+# PASS: tb_de2i150_top 2156 checks, 0 errors
+# ** Note: $finish    : tb/tb_de2i150_top.v(346)
+#    Time: 7979920 ns  Iteration: 1  Instance: /tb_de2i150_top
+# Break in Module tb_de2i150_top at tb/tb_de2i150_top.v line 346
+# 40690
+# 40730
+# 40790
+# 40390
+# 41190
+# 2
+# 3
+# 40390 ns
+# 41190 ns
+# PC frame accepted at 40690 ns; valid_in at 40730 ns; valid_out at 40790 ns
+# Core latency = 60 ns = 3 clock cycles (expected 3)
+#  view wave
+# .main_pane.wave.interior.cs.body.pw.wf
+#  wave zoom full
+# {0 ps} {8378916 ns}
+#  after 5000 {wave zoom range ${z0}ns ${z1}ns}
+# after#1241
+#  after 14000 {set fh [open C:/Users/P1/AppData/Local/Temp/claude/s/991398417407/scratchpad/done_v01.flag w]; close $fh}
+# after#1248
+#  after 18000 {quit -f}
+# after#1255
+# End time: 14:14:22 on Dec 19,2026, Elapsed time: 0:00:33
+# Errors: 0, Warnings: 0

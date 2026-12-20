@@ -1,0 +1,107 @@
+Reading pref.tcl
+
+# 2020.1
+
+# do sim/opt/run_opt.do
+# rtl/sys/sync_2ff.v rtl/sys/reset_sync.v rtl/sys/key_press.v rtl/sys/uart_rx.v rtl/sys/uart_tx.v rtl/sys/resp_sender.v rtl/sys/infer_ctrl.v rtl/sys/demo_rom.v rtl/sys/hex7seg.v rtl/sys/bist_rom.v rtl/sys/bist_ctrl.v rtl/sys/bin2dec.v
+# rtl/opt/frame_parser8.v rtl/opt/diff_score.v rtl/opt/decide3.v rtl/opt/iris_svm_diff.v rtl/opt/de2i150_top_opt.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 16:31:51 on Dec 19,2026
+# vlog -work work_opt "+incdir+rtl/opt/data" "+incdir+rtl/opt" "+incdir+tb" rtl/sys/sync_2ff.v rtl/sys/reset_sync.v rtl/sys/key_press.v rtl/sys/uart_rx.v rtl/sys/uart_tx.v rtl/sys/resp_sender.v rtl/sys/infer_ctrl.v rtl/sys/demo_rom.v rtl/sys/hex7seg.v rtl/sys/bist_rom.v rtl/sys/bist_ctrl.v rtl/sys/bin2dec.v rtl/opt/frame_parser8.v rtl/opt/diff_score.v rtl/opt/decide3.v rtl/opt/iris_svm_diff.v rtl/opt/de2i150_top_opt.v tb/opt/tb_iris_svm_diff.v tb/opt/tb_de2i150_top_opt.v tb/opt/tb_bist_cycles.v 
+# -- Compiling module sync_2ff
+# -- Compiling module reset_sync
+# -- Compiling module key_press
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# -- Compiling module resp_sender
+# -- Compiling module infer_ctrl
+# -- Compiling module demo_rom
+# -- Compiling module hex7seg
+# -- Compiling module bist_rom
+# -- Compiling module bist_ctrl
+# -- Compiling module bin2dec
+# -- Compiling module frame_parser8
+# -- Compiling module diff_score
+# -- Compiling module decide3
+# -- Compiling module iris_svm_diff
+# -- Compiling module de2i150_top_opt
+# -- Compiling module tb_iris_svm_diff
+# -- Compiling module tb_de2i150_top_opt
+# -- Compiling module tb_bist_cycles
+# 
+# Top level modules:
+# 	tb_iris_svm_diff
+# 	tb_de2i150_top_opt
+# 	tb_bist_cycles
+# End time: 16:31:52 on Dec 19,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop -lib work_opt tb_iris_svm_diff 
+# Start time: 16:31:52 on Dec 19,2026
+# Loading work_opt.tb_iris_svm_diff
+# Loading work_opt.iris_svm_diff
+# Loading work_opt.diff_score
+# Loading work_opt.decide3
+# vectors 5809, sent 5811, gap cycles 4351
+# PASS: tb_iris_svm_diff 23251 checks, 0 errors
+# ** Note: $finish    : tb/opt/tb_iris_svm_diff.v(119)
+#    Time: 203971 ns  Iteration: 0  Instance: /tb_iris_svm_diff
+# Break in Module tb_iris_svm_diff at tb/opt/tb_iris_svm_diff.v line 119
+# Stopped at tb/opt/tb_iris_svm_diff.v line 119
+# End time: 16:31:52 on Dec 19,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop -lib work_opt tb_de2i150_top_opt 
+# Start time: 16:31:52 on Dec 19,2026
+# Loading work_opt.tb_de2i150_top_opt
+# Loading work_opt.de2i150_top_opt
+# Loading work_opt.reset_sync
+# Loading work_opt.sync_2ff
+# Loading work_opt.key_press
+# Loading work_opt.demo_rom
+# Loading work_opt.uart_rx
+# Loading work_opt.frame_parser8
+# Loading work_opt.bist_rom
+# Loading work_opt.bist_ctrl
+# Loading work_opt.infer_ctrl
+# Loading work_opt.iris_svm_diff
+# Loading work_opt.diff_score
+# Loading work_opt.decide3
+# Loading work_opt.resp_sender
+# Loading work_opt.uart_tx
+# Loading work_opt.bin2dec
+# Loading work_opt.hex7seg
+# correct: 147/150, 30/30
+# PASS: tb_de2i150_top_opt 817 checks, 0 errors
+# ** Note: $finish    : tb/opt/tb_de2i150_top_opt.v(200)
+#    Time: 5146210 ns  Iteration: 1  Instance: /tb_de2i150_top_opt
+# Break in Module tb_de2i150_top_opt at tb/opt/tb_de2i150_top_opt.v line 200
+# Stopped at tb/opt/tb_de2i150_top_opt.v line 200
+# End time: 16:31:54 on Dec 19,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop -lib work_opt tb_bist_cycles -GOPT=1 
+# Start time: 16:31:54 on Dec 19,2026
+# Loading work_opt.tb_bist_cycles
+# Loading work_opt.de2i150_top_opt
+# Loading work_opt.reset_sync
+# Loading work_opt.sync_2ff
+# Loading work_opt.key_press
+# Loading work_opt.demo_rom
+# Loading work_opt.uart_rx
+# Loading work_opt.frame_parser8
+# Loading work_opt.bist_rom
+# Loading work_opt.bist_ctrl
+# Loading work_opt.infer_ctrl
+# Loading work_opt.iris_svm_diff
+# Loading work_opt.diff_score
+# Loading work_opt.decide3
+# Loading work_opt.resp_sender
+# Loading work_opt.uart_tx
+# Loading work_opt.bin2dec
+# Loading work_opt.hex7seg
+# RESULT OPT=1 ARCH=0: 1189 cycles for 150 samples = 7.93 cycles/sample -> 6.31 M samples/s at 50 MHz
+# ** Note: $finish    : tb/opt/tb_bist_cycles.v(27)
+#    Time: 24450 ns  Iteration: 2  Instance: /tb_bist_cycles
+# Break in Module tb_bist_cycles at tb/opt/tb_bist_cycles.v line 27
+# Stopped at tb/opt/tb_bist_cycles.v line 27
+# End time: 16:31:55 on Dec 19,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+#  quit -f

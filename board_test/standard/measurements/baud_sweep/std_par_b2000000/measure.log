@@ -1,0 +1,2 @@
+=== Iris SVM on DE2i-150, PARALLEL core, COM8 ===
+no answer from the board: check the image (SVM .sof), PC mode (SW4 = 0, SW0 = 0), COM port

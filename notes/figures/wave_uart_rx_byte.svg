@@ -1,0 +1,69 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='980' height='272' viewBox='0 0 980 272'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='10' y='24' font-family='Segoe UI, Arial, sans-serif' font-size='15' font-weight='600' fill='#191919'>uart_rx at 115200 baud: byte 0x00 (start, 8 data bits, stop; sampled mid-bit)</text>
+<line x1='200.0' y1='50' x2='200.0' y2='242' stroke='#e5e5e5'/>
+<text x='200.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>0 µs</text>
+<line x1='276.0' y1='50' x2='276.0' y2='242' stroke='#e5e5e5'/>
+<text x='276.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>10 µs</text>
+<line x1='352.0' y1='50' x2='352.0' y2='242' stroke='#e5e5e5'/>
+<text x='352.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>20 µs</text>
+<line x1='428.0' y1='50' x2='428.0' y2='242' stroke='#e5e5e5'/>
+<text x='428.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>30 µs</text>
+<line x1='504.0' y1='50' x2='504.0' y2='242' stroke='#e5e5e5'/>
+<text x='504.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>40 µs</text>
+<line x1='580.0' y1='50' x2='580.0' y2='242' stroke='#e5e5e5'/>
+<text x='580.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>50 µs</text>
+<line x1='656.0' y1='50' x2='656.0' y2='242' stroke='#e5e5e5'/>
+<text x='656.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>60 µs</text>
+<line x1='732.0' y1='50' x2='732.0' y2='242' stroke='#e5e5e5'/>
+<text x='732.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>70 µs</text>
+<line x1='808.0' y1='50' x2='808.0' y2='242' stroke='#e5e5e5'/>
+<text x='808.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>80 µs</text>
+<line x1='884.0' y1='50' x2='884.0' y2='242' stroke='#e5e5e5'/>
+<text x='884.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>90 µs</text>
+<line x1='960.0' y1='50' x2='960.0' y2='242' stroke='#e5e5e5'/>
+<text x='960.0' y='258' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>100 µs</text>
+<text x='188' y='76' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>rx (pin)</text>
+<path d='M200.0,63.0 L206.1,63.0 L206.1,81.0 L799.8,81.0 L799.8,63.0 L865.8,63.0 L865.8,81.0 L931.8,81.0 L931.8,63.0 L960.0,63.0' fill='none' stroke='#257de0' stroke-width='2'/>
+<text x='188' y='106' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>state</text>
+<path d='M200.0,102.0 L203.2,93.0 L203.2,93.0 L206.5,102.0 L203.2,111.0 L203.2,111.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<path d='M206.5,102.0 L210.5,93.0 L235.5,93.0 L239.5,102.0 L235.5,111.0 L210.5,111.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='223.0' y='106.0' font-family='Segoe UI, Arial, sans-serif' font-size='9' text-anchor='middle' fill='#191919'>START</text>
+<path d='M239.5,102.0 L243.5,93.0 L763.2,93.0 L767.2,102.0 L763.2,111.0 L243.5,111.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='503.4' y='106.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>DATA</text>
+<path d='M767.2,102.0 L771.2,93.0 L829.2,93.0 L833.2,102.0 L829.2,111.0 L771.2,111.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='800.2' y='106.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>STOP</text>
+<path d='M833.2,102.0 L837.2,93.0 L862.2,93.0 L866.2,102.0 L862.2,111.0 L837.2,111.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='849.7' y='106.0' font-family='Segoe UI, Arial, sans-serif' font-size='9' text-anchor='middle' fill='#191919'>IDLE</text>
+<path d='M866.2,102.0 L870.2,93.0 L895.2,93.0 L899.2,102.0 L895.2,111.0 L870.2,111.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='882.7' y='106.0' font-family='Segoe UI, Arial, sans-serif' font-size='9' text-anchor='middle' fill='#191919'>START</text>
+<path d='M899.2,102.0 L903.2,93.0 L956.0,93.0 L960.0,102.0 L956.0,111.0 L903.2,111.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='929.6' y='106.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>DATA</text>
+<text x='188' y='136' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>bit_cnt</text>
+<path d='M200.0,132.0 L204.0,123.0 L301.4,123.0 L305.4,132.0 L301.4,141.0 L204.0,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='252.7' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M305.4,132.0 L309.4,123.0 L367.4,123.0 L371.4,132.0 L367.4,141.0 L309.4,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='338.4' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M371.4,132.0 L375.4,123.0 L433.4,123.0 L437.4,132.0 L433.4,141.0 L375.4,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='404.4' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M437.4,132.0 L441.4,123.0 L499.4,123.0 L503.4,132.0 L499.4,141.0 L441.4,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='470.4' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>3</text>
+<path d='M503.4,132.0 L507.4,123.0 L565.3,123.0 L569.3,132.0 L565.3,141.0 L507.4,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='536.3' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>4</text>
+<path d='M569.3,132.0 L573.3,123.0 L631.3,123.0 L635.3,132.0 L631.3,141.0 L573.3,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='602.3' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>5</text>
+<path d='M635.3,132.0 L639.3,123.0 L697.3,123.0 L701.3,132.0 L697.3,141.0 L639.3,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='668.3' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>6</text>
+<path d='M701.3,132.0 L705.3,123.0 L763.2,123.0 L767.2,132.0 L763.2,141.0 L705.3,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='734.2' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>7</text>
+<path d='M767.2,132.0 L771.2,123.0 L956.0,123.0 L960.0,132.0 L956.0,141.0 L771.2,141.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='863.6' y='136.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<text x='188' y='166' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>shift (sample)</text>
+<path d='M200.0,171.0 L305.3,171.0 L305.3,153.0 L305.4,153.0 L305.4,171.0 L371.3,171.0 L371.3,153.0 L371.4,153.0 L371.4,171.0 L437.2,171.0 L437.2,153.0 L437.4,153.0 L437.4,171.0 L503.2,171.0 L503.2,153.0 L503.4,153.0 L503.4,171.0 L569.2,171.0 L569.2,153.0 L569.3,153.0 L569.3,171.0 L635.1,171.0 L635.1,153.0 L635.3,153.0 L635.3,171.0 L701.1,171.0 L701.1,153.0 L701.3,153.0 L701.3,171.0 L767.1,171.0 L767.1,153.0 L767.2,153.0 L767.2,171.0 L960.0,171.0' fill='none' stroke='#257de0' stroke-width='2'/>
+<text x='188' y='196' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>valid</text>
+<path d='M200.0,201.0 L833.2,201.0 L833.2,183.0 L833.3,183.0 L833.3,201.0 L960.0,201.0' fill='none' stroke='#257de0' stroke-width='2'/>
+<text x='188' y='226' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>data (hex)</text>
+<path d='M200.0,222.0 L204.0,213.0 L956.0,213.0 L960.0,222.0 L956.0,231.0 L204.0,231.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='580.0' y='226.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>00</text>
+<text x='10' y='272' font-family='Segoe UI, Arial, sans-serif' font-size='10' fill='#666666'>Source: ModelSim simulation, test uart_rx (sim/wave/wave_uart_rx_byte.vcd)</text>
+</svg>

@@ -1,0 +1,1 @@
+077457ac3edba663d51f4c0ed0c414d1362fb6773beb3e3a645b37538ed0f4ad *quartus/opt/std_par_b921600/output_files/std_par_b921600.sof

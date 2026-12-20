@@ -1,0 +1,23 @@
+coefficient rule reproduces q4_4, q4_8 and q4_12 headers bit for bit
+W= 4 Q4.0   all  82/150  test 18/30  changed 70  max score err 5.77689  min margin 0.0000  saturated inputs 6
+W= 6 Q4.2   all 117/150  test 22/30  changed 31  max score err 1.01703  min margin 0.0000  saturated inputs 1
+W= 8 Q4.4   all 142/150  test 27/30  changed  0  max score err 0.30748  min margin 0.0898  saturated inputs 0
+W=10 Q4.6   all 142/150  test 27/30  changed  0  max score err 0.08203  min margin 0.0066  saturated inputs 0
+W=12 Q4.8   all 142/150  test 27/30  changed  0  max score err 0.02724  min margin 0.0288  saturated inputs 0
+W=14 Q4.10  all 142/150  test 27/30  changed  0  max score err 0.00680  min margin 0.0163  saturated inputs 0
+W=16 Q4.12  all 142/150  test 27/30  changed  0  max score err 0.00160  min margin 0.0252  saturated inputs 0
+dse_par_w4     exit 0  LE 146  regs 122  mult 0  Fmax 178.32 MHz  setup 14.392  power 132.04 mW / dyn 2.73 mW
+dse_sh_w4      exit 0  LE 185  regs 158  mult 0  Fmax 137.59 MHz  setup 12.732  power 132.60 mW / dyn 3.29 mW
+dse_par_w6     exit 0  LE 298  regs 214  mult 0  Fmax 117.55 MHz  setup 11.493  power 133.64 mW / dyn 4.32 mW
+dse_sh_w6      exit 0  LE 300  regs 230  mult 1  Fmax 107.64 MHz  setup 10.71  power 133.34 mW / dyn 4.03 mW
+dse_par_w8     exit 0  LE 532  regs 326  mult 0  Fmax 94.37 MHz  setup 9.403  power 135.48 mW / dyn 6.14 mW
+dse_sh_w8      exit 0  LE 384  regs 267  mult 3  Fmax 136.22 MHz  setup 12.659  power 133.88 mW / dyn 4.57 mW
+dse_par_w10    exit 0  LE 812  regs 419  mult 0  Fmax 104.67 MHz  setup 10.446  power 133.45 mW / dyn 4.11 mW
+dse_sh_w10     exit 0  LE 435  regs 308  mult 8  Fmax 126.1 MHz  setup 12.07  power 134.12 mW / dyn 4.80 mW
+dse_par_w12    exit 0  LE 1,037  regs 512  mult 0  Fmax 107.78 MHz  setup 10.722  power 138.17 mW / dyn 8.81 mW
+dse_sh_w12     exit 0  LE 501  regs 360  mult 8  Fmax 104.65 MHz  setup 10.444  power 134.60 mW / dyn 5.28 mW
+dse_par_w14    exit 0  LE 1,457  regs 604  mult 0  Fmax 97.19 MHz  setup 9.711  power 137.12 mW / dyn 7.75 mW
+dse_sh_w14     exit 0  LE 580  regs 412  mult 8  Fmax 89.73 MHz  setup 8.856  power 135.94 mW / dyn 6.61 mW
+dse_par_w16    exit 0  LE 1,739  regs 700  mult 0  Fmax 88.16 MHz  setup 8.657  power 138.31 mW / dyn 8.92 mW
+dse_sh_w16     exit 0  LE 670  regs 465  mult 8  Fmax 100.89 MHz  setup 10.088  power 136.06 mW / dyn 6.73 mW
+written analysis\dse_wordlength.json

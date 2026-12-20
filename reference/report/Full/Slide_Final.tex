@@ -1,0 +1,648 @@
+\documentclass{beamer}
+
+% Encoding & language
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{transparent}
+
+% Bibliography
+\usepackage[numbers]{natbib}
+\bibliographystyle{ieeetr}
+
+% Figures, tables, colors
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage[table, svgnames]{xcolor}
+
+\usepackage{caption}
+\captionsetup[table]{justification=centering}
+
+% Beamer
+\setbeamerfont{framesubtitle}{size=\normalsize}
+
+% Misc
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+% Transparent, Checkmark
+\usepackage{transparent}
+\newcommand{\dimtxt}[1]{{\transparent{0.25}#1}} % 0.25-0.45
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}} % ✓
+\newcommand{\xmark}{\ding{55}} % ✗
+
+\mode<presentation>{
+  \usetheme{Madrid}
+  \usecolortheme{default} % dove
+  \setbeamertemplate{caption}[numbered]
+}
+
+\title[VHDL Digital Design]{%
+  {\Large\bfseries ANN Implementation in Verilog \\ with AXI Interface}%
+}
+
+\subtitle{Final Presentation}
+
+\author[]
+{Group 11: Do Viet Dung, Hoang Gia Duc, Nguyen Dang Duong \\ Instructor: PhD. Vo Le Cuong}
+
+\institute[SEEE--HUST] % (optional)
+{
+School of Electrical and Electronic Engineering \\
+Hanoi University of Science and Technology
+
+}
+
+\date % (optional)
+{\today}
+
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+
+\begin{document}
+
+% Title
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\AtBeginSection[]
+{
+  \begin{frame}
+    \frametitle{Agenda}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+\section{Motivation}
+
+\begin{frame}
+\frametitle{Motivation}
+\begin{itemize}
+  \item ANNs are widely used for low-latency, energy-efficient inference on embedded/edge platforms.
+  \item Hardware deployment requires:
+  \begin{itemize}
+    \item Efficient compute datapath.
+    \item Limited on-chip storage.
+    \item Robust on-chip interface.
+  \end{itemize}
+  \item \textbf{Goal:} Implement an ANN core in Verilog and integrate an AXI memory-mapped master interface.
+\end{itemize}
+\end{frame}
+
+% \begin{frame}
+% \frametitle{Motivation}
+% \begin{itemize}
+%   \item \textbf{Goal:} Implement an ANN in Verilog for handwritten digit classification and integrate an \textbf{AXI4 memory-mapped interface}.
+% \end{itemize}
+% \end{frame}
+
+\begin{frame}{Project Objectives}
+\begin{itemize}
+  \item Implement ANN core in Verilog RTL for digit recognition.
+  \item Apply binarization to reduce storage.
+  \item Design AXI interface for standardized memory-mapped data exchange.
+  \item Validate by simulation + FPGA deployment.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Milestone}
+\begin{itemize}
+  \item \textbf{Week 9--10: Foundation}\\ Survey, theoretical study, proposal.
+  \item \textbf{Week 11: Architecture}\\ System block design.
+  \item \textbf{Week 12--14: Hardware (RTL)}\\ ANN core + AXI interface implementation.
+  \item \textbf{Week 15: Simulation Verification}\\ System testbench design and simulation.
+  \item \textbf{Week 16: FPGA \& Report}\\ Deployment, testing, final reporting.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Task assignment}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|l|l|X|l|}
+    \hline
+    \rowcolor{LightCyan}
+    \textbf{Week} & \textbf{Task} & \textbf{Output} & \textbf{Member} \\ \hline
+    9  & Survey \& Motivation & Project proposal & All \\
+    \hline
+    10 & Study Memory, ANN, AXI & & All \\
+    \hline
+    11 & Block design & System Block design & All \\
+       & Train model \& Extract weights & Weights \& biases & Duong \\
+    \hline
+    12 & ANN Core verification & Verify reference core & All \\
+       & Binarization & Binarized datasets and benchmark results & Duong \\
+    \hline
+    \end{tabularx}
+\end{table}
+\end{frame}
+
+\begin{frame}
+\frametitle{Task assignment}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|l|l|X|l|}
+    \hline
+    \rowcolor{LightCyan}
+    \textbf{Week} & \textbf{Task} & \textbf{Output} & \textbf{Member} \\ \hline
+    13--14 & Implement ANN Core & & Duc, Duong \\
+           & Weights quantization & & Duong \\
+           & Verify ANN Core & & Duc, Dung \\
+           & Implement AXI Master Interface & & Duong \\
+    \hline 
+    15 & Verify AXI Master & & Dung, Duong \\
+       & Implement AXI Controller & & Dung \\
+       & Integrate Ping-pong-buffer & & Duc \\ 
+    \hline 
+    16 & Design System testbench & & Dung \\ 
+       & FPGA Deployment & & All \\
+       & Report & & All \\
+    \hline 
+    \end{tabularx}
+\end{table}
+\end{frame}
+
+% ============================================================
+\section{Theoretical Background}
+\begin{frame}{Artificial Neural Network}
+\begin{columns}[c]
+\column{.6\textwidth}
+\begin{itemize}
+  \item Composed of interconnected neurons arranged in input, hidden, and output layers.
+  \item Each neuron computes a weighted sum followed by a non-linear activation to approximate complex functions.\[
+    y = \phi\!\left(\sum_{i} w_i x_i + b\right)
+    \]
+  \item Weights and biases are learned from data via backpropagation and gradient descent.
+\end{itemize}
+\column{.4\textwidth}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Neural_network_example.png}
+    \caption{Neural Network.}
+    \label{fig:ann}
+\end{figure}
+\end{columns}
+\end{frame}
+
+\begin{frame}{AXI Interface}
+\begin{columns}
+    \column{.6 \textwidth}
+\textbf{Introduction to AXI}
+\begin{itemize}
+    \item Introduced in \textbf{AMBA 3 (2003)} as AXI3, updated in \textbf{AMBA 4 (2010)} as AXI4.~\cite{ARM_AXI_Spec}
+    \item Provides standardization for easy IP integration.
+\end{itemize}
+
+\vspace{6pt}
+\textbf{Types of AXI}
+\begin{itemize}
+    \item \textbf{AXI4}: Full memory-mapped interface with burst support.
+    \item \textbf{AXI4-Lite}: Simplified, no burst, for register/control access.
+    \item \textbf{AXI4-Stream}: Streaming interface without addresses.
+\end{itemize}
+\column{.4\textwidth}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/AXI.png}
+    \caption{AXI interface}
+    \label{fig:placeholder}
+\end{figure}
+\end{columns}
+\end{frame}
+
+% ============================================================
+\section{System Design}
+
+\subsection*{Top-Level Architecture}
+
+\begin{frame}{Top-Level System Design}
+\begin{itemize}
+  \item BRAM stores data buffers.
+  \item \texttt{ANN\_CORE}: starts on \texttt{start}, asserts \texttt{done} on completion.
+  \item \texttt{AXI\_CONTROLLER}: sequences AXI transactions, enforces handshakes, checks responses.
+\end{itemize}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/system_design.jpg}
+  \caption{Top-level block design.}
+  \label{fig:block_design}
+\end{figure}
+\end{frame}
+
+\subsection*{ANN RTL Design}
+
+\begin{frame}
+\frametitle{ANN RTL Design}
+\framesubtitle{Reference vs Our Design}
+
+\begin{figure}
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figs/core_ref.png}
+    \caption{Reference core~\citep{visnjic_verilog_nn}.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figs/core_our.png}
+    \caption{Our core.}
+  \end{subfigure}
+  \caption{Two key changes: (i) decouple RAM and (ii) redesign weight ROM.}
+\end{figure}
+\end{frame}
+
+\begin{frame}
+\frametitle{ANN RTL Design}
+\framesubtitle{Key Improvements}
+Key Improvements:
+\begin{enumerate}
+  \item \textbf{Dataflow-oriented RTL}: clearer structure for readability, maintainability, verification.
+  \item \textbf{Memory--compute decoupling}: separate \texttt{data\_in} from compute core, exchange via AXI.
+  \item \textbf{ROM redesign with ping-pong buffers}: overlap loading and computation for higher throughput.
+\end{enumerate}
+\end{frame}
+
+\subsection{Ping-Pong Buffers}
+
+\begin{frame}
+\frametitle{Ping-Pong Buffers}
+\framesubtitle{Single Buffer Baseline}
+First, consider a \textbf{single buffer}:
+\begin{itemize}
+  \item Flow: RAM $\rightarrow$ buffer $\rightarrow$ ANN core
+  \item Load and compute are serialized 
+  \item [] $\Rightarrow$ core stalls during memory transfers.
+\end{itemize}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/single_buffer.png}
+  \caption{Single-buffer timing: serialized load/compute causes idle cycles.}
+\end{figure}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ping-Pong Buffers}
+\framesubtitle{Solution}
+\begin{itemize}
+  \item \textbf{Two buffers alternate:}
+  \begin{itemize}
+    \item Core computes on Buffer A while RAM fills Buffer B (and vice versa).
+  \end{itemize}
+  \item Steady-state time per image:
+  \[
+    T_{\text{image}} \approx \max(T_{\text{read}},\,T_{\text{compute}})
+  \]
+\end{itemize}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.90\linewidth]{figs/ping_pong_buffer.png}
+  \caption{Ping-Pong buffers architecture.}
+\end{figure}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ping-Pong Buffers}
+\framesubtitle{Ping-Pong Timeline}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/ping_pong_buffer_time.png}
+  \caption{Overlapping load and compute reduces idle cycles.}
+\end{figure}
+\end{frame}
+
+\subsection{AXI Master}
+
+\begin{frame}
+\frametitle{AXI Master}
+AXI Master Role in Our System
+\begin{itemize}
+  \item ANN core initiates memory transfers as an \textbf{AXI Master}.
+  % \item Memory/BRAM side acts as AXI Slave (provided by platform IP).
+  % \item Data width: \textbf{32-bit} for system compatibility.
+  \item Two FSMs drive transactions:
+  \begin{itemize}
+    \item Write path FSM: AW $\rightarrow$ W $\rightarrow$ B
+    \item Read path FSM: AR $\rightarrow$ R
+  \end{itemize}
+\end{itemize}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.70\linewidth]{figs/AXI_CORE.png}
+  \caption{AXI core interface perspective.}
+\end{figure}
+\end{frame}
+
+\begin{frame}
+\frametitle{AXI Master}
+\framesubtitle{Write Transactions}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\small
+\begin{enumerate}
+  \item \textbf{S\_WR\_IDLE}: wait \texttt{start\_write}, latch request
+  \item \textbf{S\_WR\_AW}: assert \texttt{AWVALID} until \texttt{AWREADY}
+  \item \textbf{S\_WR\_DATA}: stream beats with \texttt{WVALID/WREADY}, set \texttt{WLAST} on final beat
+  \item \textbf{S\_WR\_BRESP}: assert \texttt{BREADY}, wait \texttt{BVALID}
+  \item \textbf{S\_WR\_DONE}: pulse \texttt{write\_done}
+\end{enumerate}
+\column{0.52\textwidth}
+\begin{figure}
+  \centering
+  \includegraphics[width=1.0\linewidth]{figs/fsm_write.png}
+  \caption{Write FSM.}
+\end{figure}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{AXI Master}
+\framesubtitle{Read Transactions}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\small
+\begin{enumerate}
+  \item \texttt{S\_RD\_IDLE}: wait \texttt{start\_read}, latch request
+  \item \texttt{S\_RD\_AR}: assert \texttt{ARVALID} until \texttt{ARREADY}
+  \item \texttt{S\_RD\_DATA}: accept beats with \texttt{RVALID/RREADY} until \texttt{RLAST}
+  \item \texttt{S\_RD\_DONE}: pulse \texttt{read\_done}
+\end{enumerate}
+\column{0.48\textwidth}
+\begin{figure}
+  \centering
+  \includegraphics[width=1.0\linewidth]{figs/fsm_read.png}
+  \caption{Read FSM.}
+\end{figure}
+\end{columns}
+\end{frame}
+
+\begin{frame}{AXI Controller}
+\begin{itemize}
+  \item Generates high-level sequencing between:
+  \begin{itemize}
+    \item Input loading (memory $\rightarrow$ buffers)
+    \item ANN compute (buffers $\rightarrow$ core)
+    \item Output write-back (optional)
+  \end{itemize}
+  \item Coordinates ping-pong buffer selection (A/B) and start/done signals.
+  \item Ensures safe operation under backpressure:
+  \begin{itemize}
+    \item Hold control/data stable until handshake completes
+    \item Track beat counters, assert \texttt{LAST} appropriately
+    \item Check response status where applicable
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ============================================================
+\section{Experimental Setup}
+
+\subsection{Models \& Training}
+
+\begin{frame}{Model Architectures}
+\small
+\begin{table}
+\centering
+\caption{ANN Architectures (MNIST)}
+\begin{tabular}{ll}
+    \toprule
+    \textbf{Model} & \textbf{Architecture} \\
+    \midrule
+    \texttt{model1} & Flatten $\to$ Linear(196, 32) $\to$ ReLU $\to$ Linear(32,10) \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\centering
+\caption{Training configuration}
+\label{tab:train_cfg}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{ll}
+\toprule
+Item & Setting \\
+\midrule
+Batch / Epochs & 32 / 30 \\
+Loss & CrossEntropyLoss \\
+Optimizer (LR) & AdamW (1e{-}3) \\
+LR scheduler & ReduceLROnPlateau (min), factor=0.5, patience=3, min\_lr=$1\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\end{frame}
+
+\subsection{Dataset \& Preprocessing}
+
+\begin{frame}
+\frametitle{Binarization}
+\framesubtitle{Binarization method}
+1. \texttt{FixedThreshold} \\
+    Applies a single global threshold ($0.5$) to all pixels. \\
+\vspace{0.5cm}
+2. \texttt{OtsuThreshold}~\cite{otsu1975threshold} \\
+    Global thresholding: selects a single threshold from the image histogram by 
+    maximizing the between-class (background and foreground) variance.
+    \begin{itemize}
+        \item For each candidate threshold $k$, pixels are split into two classes 
+              ($\le k$ and $> k$).
+        \item We then choose $k^* = \arg\max_k \sigma_b^2(k)$, with:
+    \end{itemize}
+
+    \[
+    \sigma_b^2(k) =
+    \omega_0(k)\bigl(\mu_0(k) - \mu_T\bigr)^2 + 
+    \omega_1(k)\bigl(\mu_1(k) - \mu_T\bigr)^2
+    \]
+
+\end{frame}
+
+\begin{frame}{Binarization}
+\framesubtitle{Binarization method}
+3. \texttt{SauvolaThreshold}~\cite{sauvola2000adaptive} \\
+    Local thresholding: each pixel has its own threshold based on the mean and
+    standard deviation in a sliding window around it.
+    \[
+    T(x,y) = m(x,y)\left[1 + k\left(\frac{s(x,y)}{R} - 1\right)\right]
+    \]
+    where:
+    \begin{itemize}
+        \item $m(x,y)$, $s(x,y)$: \textbf{mean} and \textbf{std} of pixels in the local
+              window around $(x, y)$.
+        \item $k$, $R$: \textbf{hyperparameters} controlling the sensitivity of the threshold.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Binarization}
+\framesubtitle{Visualization}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/visualize_binarization.png}
+    \caption{Original image and its binarized versions.}
+    \label{fig:placeholder}
+\end{figure}
+\end{frame}
+
+\begin{frame}
+\frametitle{Binarization}
+\framesubtitle{Accuracy by methods}
+ \begin{table}
+    \centering
+    \begin{tabular}{|l|l|l|l|}
+        \hline
+        Method   & Model 1        & Model 2        & Model 3        \\
+        \hline
+        Default  & \textbf{97.9333\%} & \textbf{98.1430\%} & \textbf{98.1530\%} \\
+        Fixed    & 97.4541\%      & 97.6837\%      & 97.8734\%      \\
+        Otsu     & \textbf{97.7236\%} & 97.9932\%      & \textbf{98.0731\%} \\
+        Sauvola  & 97.6837\%      & \textbf{98.1230\%} & 97.9633\%      \\
+        \hline
+    \end{tabular}
+    \caption{Test accuracy by binarization methods and network architectures.}
+    \label{tab:binarization_results}
+\end{table}
+
+$\to$ This shows that binarization methods can reduce storage with only a small trade-off in accuracy. 
+\begin{itemize}
+    \item The worst-case drop compared to Default is \textbf{below} $\mathbf{0.5}\%$.
+\end{itemize}
+\end{frame}
+
+\subsection{Fixed-Point Conversion}
+
+\begin{frame}{Fixed-Point Quantization (Q$m$.$n$)}
+\begin{itemize}
+  \item Convert \texttt{float32} parameters to signed \texttt{int32} fixed-point (Q$m$.$n$, $m+n=32$).
+\end{itemize}
+\[
+q = \mathrm{sat}\!\left(\mathrm{round}(x\cdot 2^n)\right),\qquad
+\hat{x} = q\cdot 2^{-n}
+\]
+\begin{itemize}
+  \item Step size: $\Delta=2^{-n}$ \quad Range approx:
+  \[
+    \hat{x}\in\left[-2^{m-1},\;2^{m-1}-2^{-n}\right]
+  \]
+  \item Choose $(m,n)$ to balance precision vs clipping.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Parameter Statistics (Example: model1)}
+\begin{figure}
+  \centering
+  % If you also have a figure for this table later, use it; otherwise keep as table.
+\end{figure}
+
+\small
+\begin{table}
+\centering
+\caption{Trained parameter stats (model1)}
+\begin{tabular}{lcccc}
+\toprule
+Tensor & min & max & std & $\max|x|$ \\
+\midrule
+\texttt{fc1.weight} & -3.5439 & 2.1222 & 0.3984 & 3.5439 \\
+\texttt{fc1.bias}   & -0.8302 & 0.8529 & 0.3056 & 0.8529 \\
+\texttt{fc2.weight} & -2.6248 & 1.0338 & 0.4962 & 2.6248 \\
+\texttt{fc2.bias}   & -1.3004 & 2.1118 & 0.9880 & 2.1118 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item Use high-percentile magnitude (e.g., $p99.9$) to set safe $n$ (avoid saturation).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Q Format Selection (Narrow Sweep)}
+\small
+\begin{table}
+\centering
+\caption{Candidate Q$m$.$n$ formats (RMSE/MAE vs clipping)}
+\begin{tabular}{lcccc}
+\toprule
+Format & RMSE & MAE & $\max|e|$ & clip(\%) \\
+\midrule
+Q2.30 & $1.69\times10^{-2}$ & $5.25\times10^{-4}$ & $1.54$ & 0.177 \\
+Q3.29 & \textbf{$3.23\times10^{-10}$} & \textbf{$1.60\times10^{-10}$} & \textbf{$9.31\times10^{-10}$} & \textbf{0.000} \\
+Q4.28 & $6.72\times10^{-10}$ & $3.46\times10^{-10}$ & $1.86\times10^{-9}$ & 0.000 \\
+Q5.27 & $1.44\times10^{-9}$ & $7.84\times10^{-10}$ & $3.73\times10^{-9}$ & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item Final choice: \textbf{Q3.29} (zero clipping, lowest RMSE).
+\end{itemize}
+\end{frame}
+
+% ============================================================
+\section{Verification and Results}
+
+\begin{frame}{System Verification Plan}
+\begin{itemize}
+  \item \textbf{Unit-level verification}
+  \begin{itemize}
+    \item ANN core: layer-by-layer functional check (known vectors)
+    \item AXI master: handshake correctness under backpressure
+  \end{itemize}
+  \item \textbf{Integration verification}
+  \begin{itemize}
+    \item Data movement: memory $\leftrightarrow$ buffers $\leftrightarrow$ core
+    \item Ping-pong correctness: buffer switching, no overwrite hazards
+  \end{itemize}
+  \item \textbf{End-to-end verification}
+  \begin{itemize}
+    \item Compare RTL inference results vs software baseline
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{RTL vs Software Baseline}
+
+\end{frame}
+
+\begin{frame}{FPGA Implementation Results (Template)}
+\begin{itemize}
+  \item Target board / clock frequency: \dimtxt{(fill in)}
+  \item Resource utilization (LUT/FF/BRAM/DSP): \dimtxt{(fill in)}
+  \item Timing closure: \dimtxt{(WNS/TNS)}
+  \item Throughput / latency:
+  \begin{itemize}
+    \item Single buffer vs ping-pong buffer speedup: \dimtxt{(fill in)}
+    \item AXI burst impact: \dimtxt{(fill in)}
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ============================================================
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+\begin{itemize}
+  \item Implemented ANN inference core in Verilog RTL.
+  \item Integrated AXI4 master interface for robust memory-mapped transfers.
+  \item Improved throughput via ping-pong buffers by overlapping load and compute.
+  \item Enabled deployment-friendly pipeline with binarization and Q-format fixed-point conversion.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks]
+\frametitle{References}
+\tiny{
+\bibliography{references}
+}
+\end{frame}
+
+\begin{frame}
+\Huge{\centerline{Thank you!}}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,825 @@
+\documentclass{article} 
+
+\usepackage[english]{babel}
+\usepackage[paperheight=29.7cm,paperwidth=21cm,right=2cm,left=3cm,top=2cm,bottom=2.5cm,twoside]{geometry}
+\usepackage[fontsize=13pt]{scrextend} 
+\usepackage{mathptmx} 
+\usepackage{amsmath}
+\usepackage{graphicx} 
+\usepackage{subcaption}
+\usepackage{float} 
+\usepackage{tikz}
+\usepackage{wrapfig}
+\usetikzlibrary{calc} 
+\usepackage{indentfirst} 
+\usepackage{booktabs} 
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{lipsum}
+
+\usepackage{pgf}
+\usepackage{tikz}
+\usetikzlibrary{arrows,automata}
+\usepackage[latin1]{inputenc}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+
+% --- Formatting Titles ---
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{16pt}{0pt}\selectfont\bfseries\centering}{\thesection. }{0pt}{}
+\titleformat{\subsection}{\fontsize{14pt}{0pt}\selectfont\bfseries}{\thesubsection. }{0pt}{}
+
+\renewcommand{\baselinestretch}{1.2} 
+\setlength{\parskip}{6pt} 
+\setlength{\parindent}{1cm} 
+
+\definecolor{LightCyan}{rgb}{0.88,1,1}
+
+% --- Captions & Names ---
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\renewcommand{\contentsname}{CONTENTS}
+
+\newtheorem{theorem}{Theorem}[section]
+
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\begin{tikzpicture}[overlay,remember picture]
+    \draw [line width=3pt] ($ (current page.north west) + (3.0cm,-2.0cm) $) rectangle ($ (current page.south east) + (-2.0cm,2.5cm) $);
+    \draw [line width=0.5pt] ($ (current page.north west) + (3.1cm,-2.1cm) $) rectangle ($ (current page.south east) + (-2.1cm,2.6cm) $);
+\end{tikzpicture}
+
+\begin{center}
+    \vspace{-12pt} HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY \\
+    \textbf{\fontsize{16pt}{0pt}\selectfont SCHOOL OF ELECTRICAL AND ELECTRONIC ENGINEERING}
+    
+    \vspace{0.5cm}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=3.6cm]{figs/logodhbk.png}
+    \end{figure}
+    \vspace{0.5cm}
+    
+    \fontsize{22pt}{0pt}\selectfont FINAL PROJECT\\
+    \vspace{12pt}
+    \textbf{\fontsize{22pt}{0pt}\selectfont DIGITAL DESIGN WITH VERILOG}
+    \vspace{1cm}
+\end{center}
+
+\hspace{6pt}\textbf{\fontsize{14pt}{0pt}\selectfont Topic:}
+\begin{center}
+    \textbf{\fontsize{20pt}{0pt}\selectfont ARTIFICIAL NEURAL NETWORK}\\
+    \textbf{\fontsize{20pt}{0pt}\selectfont IMPLEMENTATION IN VERILOG}\\
+    \textbf{\fontsize{20pt}{0pt}\selectfont WITH AXI INTERFACE}
+
+    \vspace{1cm}
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{l l}
+            \fontsize{14pt}{0pt}\selectfont Group 11: & \fontsize{14pt}{0pt}\selectfont Do Viet Dung -- 20224340 \vspace{6pt} \\ 
+            & \fontsize{14pt}{0pt}\selectfont Nguyen Dang Duong -- 20224342 \vspace{6pt} \\
+            & \fontsize{14pt}{0pt}\selectfont Hoang Gia Duc -- 20224339 \vspace{6pt} \\
+            \fontsize{14pt}{0pt}\selectfont Supervisor: & \fontsize{14pt}{0pt}\selectfont PhD. Vo Le Cuong
+        \end{tabular}
+    \end{table}
+    \vspace{1.5cm}
+    \fontsize{14pt}{0pt}\selectfont Hanoi, \today
+\end{center}
+\end{titlepage}
+
+\cleardoublepage
+\thispagestyle{empty}
+
+\section*{TASK ASSIGNMENT}
+\subsection*{Milestone}
+\begin{itemize}
+    \item \textbf{Week 9--10: Foundation Phase}
+    \newline Survey, theoretical study and project proposal.
+    
+    \item \textbf{Week 11: Architecture}
+    \newline System block design.
+    
+    \item \textbf{Week 12--14: Hardware Design (RTL)}
+    \newline Verilog implementation for ANN Core and AXI Interface.
+    
+    \item \textbf{Week 15: Simulation Verification}
+    \newline System testbench design and simulation.
+    
+    \item \textbf{Week 16: Hardware Deployment \& Report}
+    \newline FPGA implementation, testing, and final reporting.
+\end{itemize}
+\subsection*{Task assignment table}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|l|l|X|l|}
+    \hline
+    \rowcolor{LightCyan}
+    \textbf{Week} & \textbf{Task} & \textbf{Output} & \textbf{Member} \\ \hline
+    9  & Survey \& Motivation & Project proposal & All \\
+    \hline
+    10 & Study Memory, ANN, AXI & & All \\
+    \hline
+    11 & Block design & System Block design & All \\
+       & Train model \& Extract weights & Weights \& biases & Duong \\
+    \hline
+    12 & ANN Core verification & Verify reference core & All \\
+       & Binarization & Binarized datasets and benchmark results & Duong \\
+    \hline
+    13--14 & Implement ANN Core & ANN Core & Duc, Duong \\
+           & Weights quantization & Quantized weights & Duong \\
+           & Verify ANN Core & & Duc, Dung \\
+           & Implement AXI Master Interface & AXI Master Interface & Duong \\
+    \hline 
+    15 & Verify AXI Master & & Dung, Duong \\
+       & Implement AXI Controller & AXI Controller & Dung \\
+       & Integrate Ping-pong-buffer & ROM redesign & Duc \\ 
+    \hline 
+    16 & Design System testbench & System testbench & Dung \\ 
+       & FPGA Deployment & & All \\
+       & Report & & All \\
+    \hline 
+    \end{tabularx}
+\end{table}
+\cleardoublepage
+
+\section*{PREFACE}
+\thispagestyle{empty}
+This report is submitted as the final project for the course \emph{Digital Design with Verilog -- ET5080E}. Building on the digital design and Verilog RTL knowledge gained throughout this course, we implement the ANN core and integrate it with an AXI memory-mapped interface for system-level operation.
+
+We would like to express our sincere gratitude to PhD. Vo Le Cuong for his guidance, constructive feedback, and support throughout the course and project period. His weekly feedback and suggestions substantially shaped our design choices and improved the quality of the work. We also thank our classmates for helpful discussions and suggestions.
+\cleardoublepage
+
+\section*{ABSTRACT}
+\addcontentsline{toc}{section}{ABSTRACT}
+\thispagestyle{empty}
+This work implements a Verilog RTL ANN core with an AXI4 memory-mapped master interface for MNIST digit classification on FPGA. To reduce storage and simplify hardware, we apply input downsample and binarization in the first layer. The dataflow is further optimized by using a multiplier-free first-layer datapath based on conditional weight additions to improve throughput. Our system achieves an effective throughput of 230 FPS with negligible per-bit error compared to software calculation, equivalent to a 96\% test accuracy. Post-implementation results on the FPGA platform report the specific resource utilization and power consumption.
+
+\cleardoublepage
+
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\tableofcontents 
+\cleardoublepage
+\listoffigures
+\listoftables
+\cleardoublepage
+
+\pagenumbering{arabic}
+
+\section{INTRODUCTION}
+Recent advances in Artificial Intelligence (AI) have enabled a broad range of applications, including image classification, detection, and control. Many of these capabilities are driven by Artificial Neural Networks (ANNs), which are increasingly deployed on embedded and edge platforms to deliver low-latency, energy-efficient on-device inference. While software implementations on CPUs/GPUs are flexible, dedicated hardware can provide higher throughput and improved efficiency under tight resource constraints.
+
+However, deploying ANNs in hardware introduces practical challenges: limited on-chip memory, constrained compute resources on edge devices, and the need for a robust on-chip interface between the compute core and memory/peripherals. In addition, an RTL implementation typically requires careful module design, well-defined control logic, and appropriate pipelining to meet timing and achieve reliable throughput under realistic system conditions. Simple RAM-style interfaces often assume fixed latency and always-ready behavior, which does not scale well to realistic systems that may stall or return responses with variable timing. 
+
+In this project, we combine an RTL ANN core with an AXI-based memory-mapped access mechanism to support modular integration and deterministic control under backpressure. This work targets the following objectives:
+\begin{itemize}
+    \item Implement an ANN core in Verilog RTL.
+    \item Integrate binarization/downsample choices for reducing storage and enhancing throughput in hardware deployment.
+    \item Design an AXI-based master interface to enable a standardized address-based data exchange between the compute core and a general memory subsystem.
+    \item Demonstrate the complete design flow and validate functionality on an FPGA platform.
+\end{itemize}
+
+% The rest of this report is organized as follows. Section II reviews the theoretical background. Section III presents the system design. Section IV details the experimental setup. Section V verifies the overall system and report the results. The Conclusion summarizes the project and outlines future directions.
+
+\pagebreak
+
+\section{THEORETICAL BACKGROUND}
+\subsection{Artificial Neural Network}
+We consider a feed-forward artificial neural network (ANN), as illustrated in Figure~\ref{fig:neural_network}, for handwritten digit recognition. The model learns a mapping from an input image to one of ten digit classes by applying a sequence of layer-wise transformations. Each layer combines an affine transformation (weights and biases) with a nonlinear activation function, enabling the network to capture non-linear decision boundaries.
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.3\linewidth]{figs/Neural_network_example.png}
+    \caption{Artificial Neural Network (ANN).}
+    \label{fig:neural_network}
+\end{figure}
+
+\textbf{Input/Output:}
+Given an input image $\mathbf{X}\in\mathbb{R}^{28\times 28}$, we first apply the preprocessing pipeline (if enabled), such as normalization to $[0,1]$ and optional downsampling/binarization, to obtain a processed image $\mathbf{X}_p\in\mathbb{R}^{H\times W}$. We then flatten it into $\mathbf{a}^{(0)}=\mathrm{vec}(\mathbf{X}_p)\in\mathbb{R}^{d}$ with $d=H\cdot W$. The network outputs class scores (logits) $\mathbf{o}\in\mathbb{R}^{10}$, and the predicted label is $\hat{c}=\arg\max_{k\in\{0,\dots,9\}} o_k$.
+
+\textbf{Neuron:}
+A neuron computes a weighted sum followed by a nonlinearity:
+\begin{equation}
+    z_j = \sum_{i=1}^{n} w_{j,i}\,a_i + b_j, 
+    \qquad 
+    a_j = \phi(z_j),
+\end{equation}
+where $\mathbf{w}_j=[w_{j,1},\dots,w_{j,n}]^\top$ and $b_j$ are the neuron parameters, $\{a_i\}$ are inputs to the neuron, and $\phi(\cdot)$ is the activation function (e.g., ReLU in hidden layers).
+
+\textbf{Layer:}
+For layer $l$ with $n_l$ neurons, the computation is
+\begin{equation}
+    \mathbf{z}^{(l)} = \mathbf{W}^{(l)}\mathbf{a}^{(l-1)} + \mathbf{b}^{(l)},
+    \qquad
+    \mathbf{a}^{(l)} = \phi\!\left(\mathbf{z}^{(l)}\right),
+\end{equation}
+where $\mathbf{W}^{(l)}\in\mathbb{R}^{n_l\times n_{l-1}}$ and $\mathbf{b}^{(l)}\in\mathbb{R}^{n_l}$.
+
+\textbf{Network (End-to-End Mapping):}
+Stacking $L$ layers yields the overall function $\mathbf{o}=f(\mathbf{a}^{(0)};\theta)$ with parameters $\theta=\{\mathbf{W}^{(l)},\mathbf{b}^{(l)}\}_{l=1}^{L}$:
+\begin{equation}
+    \mathbf{o} = f(\mathbf{a}^{(0)};\theta) = \mathbf{a}^{(L)}.
+\end{equation}
+In multi-class image classification, the ANN output is commonly passed through a softmax function. The final layer produces raw scores (often called \emph{logits}) $\mathbf{o}\in\mathbb{R}^{10}$, which are then normalized into a probability distribution over classes:
+\begin{equation}
+    p_k = \frac{e^{o_k}}{\sum_{m=0}^{9} e^{o_m}},
+    \qquad
+    \sum_{k=0}^{9} p_k = 1,\;\; p_k\in(0,1).
+\end{equation}
+Here, $p_k$ represents the model's confidence (interpretable as an estimated class probability) for digit $k$, and the predicted label is selected by
+\begin{equation}
+    \hat{c}=\arg\max_{k\in\{0,\dots,9\}} p_k = \arg\max_{k\in\{0,\dots,9\}} o_k.
+\end{equation}
+From an implementation perspective, the RTL datapath focuses on the MAC-dominant computation $\mathbf{W}^{(l)}\mathbf{a}^{(l-1)}+\mathbf{b}^{(l)}$ and applies the activation $\phi(\cdot)$ per neuron. Since $\arg\max$ is invariant under softmax, inference on hardware design can select the class directly from logits when only the final decision is required.
+
+\subsection{AXI Protocol}
+Let's first consider a simple dual-port RAM as illustrated in Figure~\ref{fig:simple_memory}.
+\begin{wrapfigure}[9]{htb}{0.45\textwidth}
+    \includegraphics[scale=0.25]{figs/simple_memory.png}
+    \caption{Simple memory interface.}
+    \label{fig:simple_memory}
+\end{wrapfigure}
+
+\noindent However, this interface only works in specific conditions:
+\begin{itemize}
+    \item Reads \& Writes have fixed latencies.
+    \item Write address \& data must be sent at the same time.
+    \item Memory and user logic are always ready (no backpressure).
+    \item Reads \& Writes are assumed to never fail.
+    \item Reads \& Writes are issued one at a time.
+\end{itemize}
+
+To address these limitations, \textbf{AXI} -- \textbf{Advanced eXtensible Interface}~\cite{ARM_AXI_Spec} was introduced in 2003 by \textbf{ARM} as part of the AMBA 3 specification. AXI provides a more general interface to memory, further relaxes the above assumptions:
+\begin{itemize}
+    \item Transfers are not tied to a fixed number of cycles (variable latency).
+    \item Write address \& data may occur in different cycles.
+    \item Transfers occur via a handshake protocol (\texttt{VALID}/\texttt{READY}).
+    \item Reads \& Writes completion and errors are acknowledged.
+    \item Reads \& Writes are issued in streams called \textbf{bursts} with many supporting types.
+\end{itemize}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figs/AXI.png}
+    \caption{AXI Protocol.}
+    \label{fig:AXI}
+\end{figure}
+
+Figure~\ref{fig:AXI} shows an AXI-based system comprising three main components. The \textbf{Master} ("producer") is typically the user logic (e.g., CPU/DMA) that requests memory-mapped read/write transactions, while the \textbf{Slave} ("consumer") is the addressed memory that returns read data and transaction status. The \textbf{Controller} generates and sequences the AXI control/handshake signals, coordinating address, data, and response phases to complete each transfer.
+
+\subsubsection*{AXI Protocol Mechanism}
+The communication is facilitated by a handshake mechanism, called the \textbf{Ready-Valid Protocol}. Thanks to its simple concept, this mechanism is a fundamental standard in modern digital interfaces with efficiency and robustness: A data transfer is executed only when both signals are asserted high (VALID \& READY = High). Additionally, AXI supports \textbf{Burst Mode}, allowing multiple data beats to be transferred for a single address sent, which directly improves throughput.
+
+\noindent To support these mechanisms, AXI utilizes five independent channels:
+\begin{itemize}
+    \item \textbf{Write Address (AW)}: Issues the destination address and control signals for write transactions.
+    \item \textbf{Write Data (W)}: Streams the write data through a sequence of beats (called bursts).
+    \item \textbf{Write Response (B)}: Provides transaction status from the Slave.
+    \item \textbf{Read Address (AR)}: Issues the source address and control signals for read transactions.
+    \item \textbf{Read Data (R)}: Delivers the requested data and transaction status from the slave to the master.
+\end{itemize}
+
+\noindent The transaction flow follows a predefined sequence:
+\begin{itemize}
+    \item \textbf{Write Transaction}: Address (\texttt{AW}) $\to$ Data Stream (\texttt{W}) $\to$ Response (\texttt{B}).
+    \item \textbf{Read Transaction}: Address (\texttt{AR}) $\to$ Data Stream (\texttt{R}).
+\end{itemize}
+
+\subsubsection*{AXI4 Protocol}
+AXI4, introduced in 2010 as part of the AMBA 4 specification. AXI4 optimizes high-performance SoC communication by improvements upon the AXI3 standard:
+\begin{itemize}
+    \item Increased maximum burst length from 16 to 256 beats per transaction, significantly enhancing large data transfer efficiency.
+    \item Removal of the Write Interleave ID (\texttt{WID}) signal to reduce interconnect complexity and support higher operating frequencies.
+    % \item Introduction of Quality of Service (QoS) signaling and Region identifiers to prioritize and route data streams in complex architectures.
+    % \item Support for high-bandwidth, low-latency communication between the master and slave components.
+\end{itemize}
+\pagebreak 
+
+\section{SPECIFICATIONS}
+\subsection{Functional requirements}
+Fig.~\ref{fig:high_level_design} summarizes the high-level dataflow of our system. The input is a batch of ten MNIST grayscale images~\cite{torchvision_mnist} ($28\times 28$ pixels) stored in memory and streamed to the ANN core for inference. For each image, the system produces a 10-dimensional vector of raw class scores (logits). The outputs are exported as a file containing the generated logits for offline verification and comparison with the software reference.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figs/high_level_design.jpg}
+    \caption{High level design.}
+    \label{fig:high_level_design}
+\end{figure}
+
+\subsection{Non-Functional Requirements}
+\textbf{Performance:} The design targets a throughput of at least \textbf{50 frames per second (FPS)}, with a per-image latency $\mathbf{\leq}$ \textbf{10\,ms}.
+
+\textbf{Accuracy and determinism:} The software-trained model, when deployed in the fixed-point RTL flow, is required to achieve at least \textbf{95\%} classification accuracy on the test set and to produce consistent outputs across repeated runs under identical inputs.
+
+\textbf{Hardware constraints:} The implementation must be fully synthesizable RTL (Verilog/SystemVerilog) and interoperable with standard memory-mapped buses, specifically AXI4 and AXI4-Lite interfaces.
+\pagebreak
+
+
+\section{SYSTEM DESIGN}
+\subsection{Top-Level Design}
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\linewidth]{figs/system_design.jpg}
+    \caption{High-level System design.}
+    \label{fig:system_design}
+\end{figure}
+Figure~\ref{fig:system_design} depicts the proposed top-level system. The \textbf{BRAM} holds the data buffers, while the \textbf{ANN\_CORE} performs inference when \texttt{start} is asserted and raises \texttt{done} upon completion. An AXI memory-mapped interface connects the compute core to BRAM. The \textbf{AXI\_CONTROLLER} orchestrates the read--compute--write loop over AXI, fetching inputs, triggering \textbf{ANN\_CORE} inference, and committing outputs back to memory for input images.
+
+\subsection{ANN RTL Design}
+\subsection*{Reference core validation}
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=1\linewidth]{figs/core_ref.png}
+        \caption{Reference core~\cite{visnjic_verilog_nn}.}
+        \label{fig:core_ref}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figs/core_our.png}
+        \caption{Our core.}
+        \label{fig:core_our}
+    \end{subfigure}
+    \caption[Comparison of the reference and our ANN cores]{Comparison of the reference and our ANN cores. Red dotted boxes indicate two main differences in the block design: input RAM (\texttt{data\_in}) is separated from the compute core and the weight ROM is redesigned.}
+    \label{fig:comparision_core}
+\end{figure}
+We first validated the reference ANN RTL core~\cite{visnjic_verilog_nn} and confirmed that it produces correct inference results under its original assumptions. However, the reference implementation is written in fully structural style and tightly couples memory with computation (e.g., weights and data stored in an internal ROM hierarchy). Figure~\ref{fig:comparision_core} compares the reference and our core, highlighting the key architectural changes.
+
+\noindent Our design has improvements in three main aspects:
+\begin{enumerate}
+    \item \textbf{Dataflow-oriented RTL}: We write the core in a clearer, dataflow-driven style, improving readability, maintainability, and verification.
+    \item \textbf{Memory--compute decoupling with AXI}: We separate the input RAM (\texttt{data\_in}) from the compute core and use an AXI-based interface to exchange data.
+    \item \textbf{ROM redesign}: We redesign the internal ROM to store weights/biases using Ping-Pong Buffers. This provides higher throughput and reduces overall latency by overlapping data loading with computation.
+\end{enumerate}
+
+\subsection*{Neuron implementation}
+We implement two neuron variants depending on the input representation. Layer 1 uses binarized inputs ($x_i\in\{0,1\}$) to avoid multipliers, while deeper layers use a standard fixed-point MAC neuron.
+
+\paragraph{Binary-input neuron (Layer 1).}
+\texttt{neuron\_layer1} computes the dot product via conditional additions:
+\[
+s=\sum_{i=0}^{N-1}\mathbb{1}(x_i=1)\,w_i + b.
+\]
+Since the layer-1 inputs are binarized ($x_i\in\{0,1\}$), multiplications are removed and the accumulation reduces to adding \texttt{weights[i]} only when the corresponding bit is asserted. The result is then aligned/rescaled in fixed-point and optionally passed through ReLU, yielding lower DSP usage and reduced hardware cost.
+
+\paragraph{Fixed-point MAC neuron (General layers).}
+\texttt{neuron} performs signed multiply-accumulate:
+\[
+s=\sum_{i=0}^{N-1}(w_i x_i)+b,
+\]
+accumulating in a widened register to handle MAC growth, then rescaling back to the target format with optional ReLU.
+
+\subsection{Ping-Pong Buffers}
+
+We first consider a single-buffer baseline where each image is loaded from RAM into a buffer and then consumed by the ANN core (RAM $\rightarrow$ buffer $\rightarrow$ core). Figure~\ref{fig:single_buffer} illustrates the timing of this flow. Since loading and computation are serialized, the core often stalls on memory transfers, reducing utilization.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\linewidth]{figs/single_buffer.png}
+    \caption[Single-buffer timing diagram]{Single-buffer timing diagram: RAM loading and ANN computation are serialized, causing core stalls.}
+    \label{fig:single_buffer}
+\end{figure}
+
+We mitigate this bottleneck using ping-pong (double) buffers (Figs.~\ref{fig:pingpong}--\ref{fig:pingpong_timeline}). 
+Two buffers are alternated so that the ANN core reads and computes from one buffer while the next image is simultaneously loaded from RAM into the other buffer. 
+This overlap hides memory latency, keeps the core continuously fed with data, and improves throughput without changing the compute core.
+In steady state, the per-image time approaches $\max(T_{\text{read}}, T_{\text{compute}})$ rather than $T_{\text{read}} + T_{\text{compute}}$.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\linewidth]{figs/ping_pong_buffer.png}
+    \caption[Ping-Pong buffers architecture]{Ping-Pong buffers architecture: the core consumes Buffer A while RAM fills Buffer B (and vice versa).}
+    \label{fig:pingpong}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\linewidth]{figs/ping_pong_buffer_time.png}
+    \caption[Ping-Pong buffering timeline]{Ping-Pong buffering timeline: loading and computation overlap by alternating Buffer A/B, reducing idle cycles.}
+    \label{fig:pingpong_timeline}
+\end{figure}
+
+
+\subsection{AXI Master}
+We use AXI4 protocol for data exchange between the storage subsystem (memory) and the compute core (ANN core). As illustrated in Fig. \ref{fig:axi_core}, the ANN core is configured as the \textbf{AXI Master}, responsible for initiating data requests and managing transaction flow, while the Memory module functions as the Slave. To maintain system-wide compatibility, the interface employs an data width of 32 bit.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figs/AXI_CORE.png}
+    \caption{AXI Core.}
+    \label{fig:axi_core}
+\end{figure}
+
+Since the AXI Slave side is provided via the BRAM's standardized interface, we focus on the design of AXI Master. 
+
+\noindent The read and write paths are each driven by a synchronous \textbf{finite-state machine (FSM)} that sequences the AXI handshakes and responses. All control signals are registered to ensure deterministic behavior and avoid inferred latches.
+
+\subsubsection*{Write transaction FSM Design}
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\linewidth]{figs/fsm_write.png}
+    \caption{FSM for Write transaction.}
+    \label{fig:fsm_write}
+\end{figure}
+\noindent Fig.~\ref{fig:fsm_write} summarizes the AXI Master write-path FSM:
+\begin{enumerate}
+    \item \textbf{S\_WR\_IDLE}: Wait for \texttt{start\_write}. On assertion, latch the write request (address/control and burst length) and clear the beat counter.
+    \item \textbf{S\_WR\_AW}: Drive the AW channel by asserting \texttt{AWVALID} and holding AW signals stable until the address handshake completes (\texttt{AWVALID} \&\& \texttt{AWREADY}).
+    \item \textbf{S\_WR\_DATA}: Stream write data on the W channel. Assert \texttt{WVALID} and advance \texttt{write\_count} only on a successful data handshake (\texttt{WVALID} \&\& \texttt{WREADY}). Assert \texttt{WLAST} on the final beat (when \texttt{write\_count} reaches \texttt{awlen}), then proceed after that last beat is accepted.
+    \item \textbf{S\_WR\_BRESP}: Assert \texttt{BREADY} and wait for the slave write response. Complete the write transaction when \texttt{BVALID} \&\& \texttt{BREADY} is observed.
+    \item \textbf{S\_WR\_DONE}: Pulse \texttt{write\_done} for one cycle to notify the requester, then return to S\_WR\_IDLE.
+\end{enumerate}
+
+\subsubsection*{Read transaction FSM Design}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\linewidth]{figs/fsm_read.png}
+    \caption{FSM for Read transaction.}
+    \label{fig:fsm_read}
+\end{figure}
+Fig.~\ref{fig:fsm_read} summarizes the AXI Master read-path FSM:
+\begin{enumerate}
+    \item \textbf{S\_RD\_IDLE}: Wait for \texttt{start\_read}. On assertion, latch the read request (address/control and burst length) and clear internal tracking.
+    \item \textbf{S\_RD\_AR}: Drive the AR channel by asserting \texttt{ARVALID} and holding AR signals stable until the address handshake completes (\texttt{ARVALID} \&\& \texttt{ARREADY}).
+    \item \textbf{S\_RD\_DATA}: Accept read data on the R channel. Assert \texttt{RREADY} and capture a beat only on \texttt{RVALID} \&\& \texttt{RREADY}. Terminate the burst when the final beat is received (\texttt{RVALID} \&\& \texttt{RREADY} \&\& \texttt{RLAST}).
+    \item \textbf{S\_RD\_DONE}: Pulse \texttt{read\_done} for one cycle to notify the requester, then return to S\_RD\_IDLE~\cite{duc2026energy}.
+\end{enumerate}
+
+\subsection{AXI Controller}
+
+The \textbf{AXI\_CONTROLLER} is a centralized sequencer that orchestrates the end-to-end inference loop between external memory and the ANN wrapper. Specifically, it coordinates (i) reading input images from RAM via an AXI master read channel, (ii) triggering NN inference and waiting for completion, and (iii) writing classification outputs back to RAM via an AXI master write channel. This procedure is repeated for \texttt{NUM\_IMGS} images before the system enters a terminal \texttt{DONE} state.
+
+\noindent The controller implements the following responsibilities:
+\begin{itemize}
+    \item \textbf{AXI Read Orchestration:} issue burst reads to fetch image data from \texttt{INPUT\_BASE\_ADDR} into the ping-pong buffering subsystem. Bank selection is indicated via \texttt{pp\_rd\_bank\_sel}.
+    \item \textbf{NN Execution Control:} assert \texttt{nn\_start} to begin inference and stall until \texttt{nn\_done} is asserted by the NN wrapper.
+    \item \textbf{AXI Write Orchestration:} write the inference results (10 outputs, each 32-bit) to memory starting from \texttt{OUTPUT\_BASE\_ADDR}.
+    \item \textbf{Iteration Management:} maintain loop counters and address pointers to process \texttt{NUM\_IMGS} images sequentially, then terminate.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figs/fsm_axi_controller.png}
+    \caption{FSM for AXI Controller.}
+    \label{fig:fsm_controller}
+\end{figure}
+
+\noindent The controller is implemented as a 6-state FSM (Fig.~\ref{fig:fsm_controller}):
+\begin{itemize}
+    \item \textbf{IDLE:} initialize counters, addresses, and bank select.
+    \item \textbf{READ\_IMG:} start an AXI read burst to fetch image data.
+    \item \textbf{UPDATE\_ADDR:} update read address and burst accounting; toggle ping-pong bank when the configured number of bursts is completed.
+    \item \textbf{WAIT\_PROCESS:} start NN inference and wait for \texttt{nn\_done}.
+    \item \textbf{WRITE\_RESULT:} stream 10 result words to memory through AXI write.
+    \item \textbf{DONE:} terminal state (no further transactions).
+\end{itemize}
+
+\pagebreak
+
+\section{EXPERIMENTAL SETUP}
+\subsection{Model Architectures}
+We evaluate a single fully-connected ANN architecture as the baseline to validate our implementation (Table ~\ref{tab:model_architecture}). Since the input MNIST image is downsampled to $14\times 14$, the first fully-connected (Linear) layer uses an input dimension of 196.
+
+\begin{table}[htb]
+    \centering
+    \caption{Proposed ANN Architectures for Evaluation}
+    \label{tab:model_architecture}
+    \begin{tabular}{l|l}
+        \toprule
+        \textbf{Model} & \textbf{Architecture} \\
+        \midrule
+        \texttt{model1} & Flatten $\to$ Linear(196, 32) $\to$ ReLU $\to$ Linear(32, 10) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The models are trained using PyTorch with configuration followed by Table~\ref{tab:train_config}. The optimal (highest test accuracy) weights and biases are then exported as \texttt{.txt} files and \texttt{model.state\_dict} for hardware deployment.
+\begin{table}[htb]
+    \centering
+    \caption{Training configuration}
+    \label{tab:train_config}
+    \begin{tabular}{ll}
+        \hline
+        \textbf{Item} & \textbf{Setting} \\
+        \hline
+        Batch size & 32 \\
+        Epochs & 30 \\
+        Loss function & CrossEntropyLoss \\
+        Optimizer & AdamW \\
+        Learning rate (initial) & 0.001 \\
+        \quad LR scheduler & ReduceLROnPlateau (mode=min) \\
+        \quad factor & 0.5 \\
+        \quad patience & 3 \\
+        \quad min\_lr & $1\times 10^{-5}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+\subsection{Preprocessing}
+\textbf{Dataset.} We use the MNIST handwritten digit dataset~\cite{torchvision_mnist}, consisting of grayscale images $\mathbf{X}\in \mathbb{R}^{28\times 28}$ with labels $c\in\{0,\dots,9\}$.
+The dataset is split into a training set of 60000 and a test set of 10000 images following the standard MNIST protocol.
+
+\textbf{Downsampling.}
+We first reduce the spatial resolution of MNIST inputs to lower the computational and memory cost of the ANN. Specifically, each normalized image $\mathbf{X}\in\mathbb{R}^{28\times 28}$ is downsampled to $\mathbf{X}_d\in\mathbb{R}^{14\times 14}$ prior to vectorization. We consider the following methods:
+
+\begin{itemize}
+    \item \textbf{BilinearResize (with anti-aliasing).}
+    The image is resized to $14\times 14$ using bilinear interpolation. Each output pixel is computed as a distance-weighted combination of its $2\times 2$ neighboring input pixels:
+    \begin{equation}
+        \mathbf{X}_d(u,v)=\sum_{i\in\{0,1\}}\sum_{j\in\{0,1\}} w_{ij}(u,v)\,\mathbf{X}(x_i,y_j),
+    \end{equation}
+    where $(x_i,y_j)$ are the four neighbors surrounding the continuous source location mapped from $(u,v)$, and $w_{ij}$ are bilinear weights satisfying $\sum_{i,j} w_{ij}=1$.
+    To mitigate aliasing artifacts during downsampling, anti-aliasing is enabled, effectively applying a low-pass filtering effect prior to resampling.
+
+    \item \textbf{AvgPoolDownsample ($2\times 2$).}
+    The image is downsampled by non-overlapping $2\times 2$ average pooling with stride 2, which performs local area averaging:
+    \begin{equation}
+        \mathbf{X}_d(u,v)=\frac{1}{4}\sum_{i=0}^{1}\sum_{j=0}^{1}\mathbf{X}(2u+i,\,2v+j).
+    \end{equation}
+    This operation reduces resolution while preserving the average stroke energy in each local region.
+
+\end{itemize}
+
+After downsampling, vectorization yields a 196-dimensional input ($14\times 14$), and the first Linear layer is configured with input dimension 196.
+
+\textbf{Binarization.}
+In addition to downsampling, we examine binarization to simplify the input representation and reduce storage/bitwidth requirements. Given a normalized pixel value $x\in[0,1]$, binarization maps it to $\tilde{x}\in\{0,1\}$ using one of the following methods:
+
+\begin{itemize}
+    \item \textbf{FixedThreshold.} 
+    A simple algorithm is introduced by applying a single, fixed threshold to all pixels. Since pixel values are normalized to the range $[0, 1]$, we choose the threshold of $0.5$ (the midpoint):
+    \begin{equation}
+        \tilde{x} =
+        \begin{cases}
+        1, & x > 0.5,\\
+        0, & x \le 0.5
+        \end{cases}
+    \end{equation}
+
+    \item \textbf{OtsuThreshold}~\cite{otsu1975threshold}. 
+    A global threshold is selected from the image histogram by maximizing the between-class variance. For each candidate threshold $k$, pixels are split into two classes ($\le k$ and $> k$), and we select $k^*=\arg\max_k \sigma_b^2(k)$, where
+    \begin{equation}
+        \sigma_b^2(k) =
+        \omega_0(k)\bigl(\mu_0(k) - \mu_T\bigr)^2 +
+        \omega_1(k)\bigl(\mu_1(k) - \mu_T\bigr)^2.
+    \end{equation}
+
+    \item \textbf{SauvolaThreshold}~\cite{sauvola2000adaptive}. A local threshold is computed per pixel using statistics in a sliding window around $(x,y)$:
+    \begin{equation}
+        T(x,y) = m(x,y)\left[1 + k\left(\frac{s(x,y)}{R} - 1\right)\right],
+    \end{equation}
+    where $m(x,y)$ and $s(x,y)$ are the mean and standard deviation in the local window, and $k,R$ are hyperparameters (fixed across experiments).
+\end{itemize}
+
+Binarization, when enabled, is applied identically during training and inference.
+
+\textbf{Performance Evaluation.} We evaluate the test accuracy under four settings: no binarization (Default) and three binarization methods applied after downsampling. As shown in Table~\ref{tab:binarization_results}, the combination of Avg2D downsampling and Sauvola binarization achieves the best overall accuracy, with only a marginal degradation compared to the default baseline.
+
+\begin{table}[htb]
+    \centering
+    \begin{tabular}{|l|l|l|l|l|}
+        \hline
+        Method   & Default & Fixed & Otsu & Sauvola        \\
+        \hline
+        Resize & \textbf{97.6438\%} & 93.2408\% & 95.8766\% & 95.2875\% \\
+        Avg2D & \textbf{97.5240\%} & 94.8083\% & 95.9964\% & \textbf{96.0064\%} \\
+        \hline
+    \end{tabular}
+    \caption[Test accuracy by downsample and binarization methods.]{Test accuracy by downsample and binarization methods. Binarization is applied after downsampling.}
+    \label{tab:binarization_results}
+\end{table}
+
+Based on this result, we select \textbf{Avg2D and Sauvola} configuration for subsequent experiments. Figure~\ref{fig:origin_avg2d_sauvola} visualizes a representative sample processed using the selected combination.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figs/origin_avg2d_sauvola.png}
+    \caption{Visual comparison of a training sample (Label: 5) and its preprocessing versions.}
+    \label{fig:origin_avg2d_sauvola}
+\end{figure}
+
+
+\subsection{Fixed-Point Conversion}
+
+\textbf{Fixed-point quantization (Q$m$.$n$).}
+To support RTL deployment, all trained parameters are converted from \texttt{float32} to signed 32-bit fixed-point in Q$m$.$n$ format with $m+n=32$ (stored as \texttt{int32}). 
+For a real-valued parameter $x$, quantization uses a fractional scaling factor $2^n$:
+\begin{align}
+q &= \mathrm{sat}\!\left(\mathrm{round}(x\cdot 2^n)\right), \label{eq:quant_q}\\
+\hat{x} &= q\cdot 2^{-n}, \label{eq:quant_xhat}
+\end{align}
+where $\mathrm{sat}(\cdot)$ denotes saturation to the signed 32-bit range $[-2^{31},\,2^{31}-1]$.
+This yields a quantization step size of $\Delta = 2^{-n}$ and an approximate representable range of
+\begin{equation}
+\hat{x} \in \left[-2^{m-1},\; 2^{m-1}-2^{-n}\right], \quad (m=32-n). 
+\label{eq:range}
+\end{equation}
+
+\textbf{Chosen format (Q8.24).}
+Although Q$m$.$n$ can be tuned via a narrow sweep, we adopt a single practical format, \textbf{Q8.24}, for all weights, biases, and inputs. While large-$n$ formats (e.g., Q3.29) minimize parameter reconstruction error, end-to-end RTL accuracy is dominated by intermediate fixed-point effects (MAC growth, rounding, and saturation). \textbf{Q8.24} preserves adequate fractional precision while providing larger integer headroom, improving robustness of intermediate computations and yielding more stable inference outputs.
+
+\textbf{Optional sweep procedure.}
+If desired, Q$m$.$n$ can be selected by sweeping a small set of candidates and evaluating (i) the clipping ratio after $\mathrm{sat}(\cdot)$ and (ii) end-to-end inference agreement between the floating-point model and a fixed-point reference (or RTL simulation), rather than relying solely on parameter reconstruction error.
+
+\pagebreak
+\section{VERIFICATION AND RESULTS}
+\subsection{System verification}
+
+
+This section describes the verification methodology employed to validate the functional correctness of the hardware design. A robust, automated testbed was developed to bridge the gap between high-level algorithmic modeling and low-level RTL implementation.
+
+\subsubsection{Testbed Architecture}
+The verification environment utilizes a "Golden Model" reference flow, as depicted in Figure 14. The architecture consists of the following primary modules:
+
+\begin{itemize}
+    \item \textbf{Python-based Golden Model:} Python is used to implement the reference algorithm and generate test vectors. It serves as the "Ground Truth," producing the \textit{Golden Output} used for comparison.
+    \item \textbf{Input Interface:} The stimuli generated by Python are formatted and fed into the hardware simulation environment.
+    \item \textbf{DUT (Design Under Test):} The RTL implementation (Verilog/SystemVerilog) undergoing verification.
+    \item \textbf{Comparison Engine:} An automated mechanism that performs bit-for-bit checking between the \textit{HW\_result} and the \textit{Golden\_output}.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/TEST_BED.drawio.png} 
+    \caption{Block diagram of the automated verification Testbed.}
+    \label{fig:testbed_diagram}
+\end{figure}
+
+\subsubsection{Verification Methodology}
+The verification process is executed in three distinct stages:
+\begin{enumerate}
+    \item \textbf{Pre-processing:} The Python script generates randomized and corner-case stimuli, exporting them to data files.
+    \item \textbf{RTL Simulation:} The Testbench applies these stimuli to the DUT within a hardware simulator (e.g., Vivado Simulator, ModelSim).
+    \item \textbf{Post-processing \& Validation:} The hardware outputs are collected and compared against the Golden Model. The system generates a "Pass" status only if the hardware results are identical to the reference model across all test cases.
+\end{enumerate}
+\subsection{Module verification}
+\subsubsection{ANN core verification}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/ANN_CORE_Testbed.drawio.png} 
+    \caption[ANN Core Testbed]{Block diagram of the automated verification Testbed.}
+    \label{fig:testbed_ann_diagram}
+\end{figure}
+
+The verification of the Neural Network (NN) core presents unique challenges, particularly regarding numerical precision and data movement. This section details the strategy used to validate the ANN accelerator's functionality.
+
+\subsection*{Bit-True Verification Flow}
+To ensure the hardware implementation matches the algorithmic intent, we adopted a \textit{bit-true} verification methodology. 
+
+\begin{itemize}
+    \item \textbf{Quantization Emulation:} Since the RTL utilizes fixed-point arithmetic , the Python Golden Model was designed to simulate the exact precision, saturation, and rounding modes of the hardware.
+\end{itemize}
+
+As shown in the Testbed architecture (Figure \ref{fig:testbed_ann_diagram}), the \textit{COMPARE} module checks the Hardware Result ($Y_{HW}$) against the Golden Output ($Y_{Golden}$). 
+
+\begin{equation}
+    \mathrm{Error} = \sum \left| Y_{\mathrm{HW}} - Y_{\mathrm{Golden}} \right|
+    \label{eq:error_l1}
+\end{equation}
+
+
+For an ideal digital implementation, the error should be exactly zero. Any non-zero value indicates a logic error in the RTL state machine, a mismatch in the quantization logic, or an issue in the AXI-based memory controller.
+
+\subsubsection{AXI verification}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/AXI_MASTER_TB.drawio.png} 
+    \caption[AXI Master Testbed]{Block diagram of the automated verification Testbed.}
+    \label{fig:testbed_axi_diagram}
+\end{figure}
+The initial phase verifies the \textit{AXI Interface} module's ability to perform memory-mapped data transfers. 
+\begin{itemize}
+    \item \textbf{Input:} A 128 KB data packet generated by Python.
+    \item \textbf{Validation:} The data written to the slave memory (\textit{Slave data}) is compared against the \textit{Golden Output}. This ensures the AXI burst protocols and address incrementing logic are correct.
+\end{itemize}
+\subsubsection{PING PONG buffers verification}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/PIPO_TB.drawio.png} 
+    \caption[Ping Pong Buffers Testbed]{Block diagram of the automated verification Testbed.}
+    \label{fig:testbed_PIPO_diagram}
+\end{figure}
+The DUT integrates the \textit{AXI Master}, the \textit{AXI Controller}, and the \textit{Ping-Pong (PIPO) Buffer}.
+\begin{itemize}
+    \item \textbf{Objective:} To validate the synchronization between the AXI bus and the internal storage. 
+    \item \textbf{Test Scenario:} A 128 KB data stream is pushed through the PIPO mechanism. The test confirms that the controller manages the "ping" and "pong" states correctly without data collisions or throughput bottlenecks.
+\end{itemize}
+\subsubsection{System verification}
+The final verification stage involves the complete ANN core. 
+\begin{itemize}
+    \item \textbf{Input Data:} 10 test images of $14 \times 14$ resolution are fed into the system.
+    \item \textbf{DUT Components:} AXI Master, PIPO, AXI Controller, and the ANN\_WRAPPER.
+    \item \textbf{Evaluation:} The hardware produces 100 logit results (class probabilities). These are compared against the Python \textit{Golden Model} to ensure the mathematical accuracy of the Systolic Array and the quantization logic.
+\end{itemize}
+
+% --- Figures ---
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figs/SYS_TB.drawio.png}
+    \caption{Full System Verification.}
+    \label{fig:sys_TB_tb}
+\end{figure}
+
+\subsubsection*{System-level verification results}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/modelsim_write9.jpg}
+        \caption{RAM write transactions for Image~9 (logits buffer).}
+        \label{fig:modelsim-write9}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/modelsim_result9.jpg}
+        \caption{ModelSim console output: per-class logits for Image~9.}
+        \label{fig:modelsim-result9}
+    \end{subfigure}
+    \caption{End-to-end system simulation in ModelSim.}
+    \label{fig:modelsim-system}
+\end{figure}
+
+Figures~\ref{fig:modelsim-write9}--\ref{fig:modelsim-result9} illustrate a transaction (Image~9) from the end-to-end simulation. In general, the testbench reads an input image from RAM, triggers inference, and writes the 10-class logit vector back to RAM. Figure~\ref{fig:modelsim-write9} shows the sequential RAM writebacks of the output logits; the simulation completed time is denoted as $T_{\mathrm{done}}=43.485~\textit{m}\mathrm{s}$. Figure~\ref{fig:modelsim-result9} reports the corresponding per-class logits printed by the simulator for the same run.
+
+From $T_{\mathrm{done}}$, we compute the effective throughput (FPS) as
+\begin{equation}
+    \mathrm{FPS} = \frac{N}{T_{\mathrm{done}}},
+    \label{eq:fps}
+\end{equation}
+where $N$ is the number of processed images. In our simulation, the system completes $N=10$ images in
+$T_{\mathrm{done}}=43.485~\mathrm{ms}=4.3485\times 10^{-2}~\mathrm{s}$, yielding
+\begin{equation}
+    \mathrm{FPS} = \frac{10}{4.3485\times 10^{-2}} \approx \mathbf{230}~\text{images/s}.
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figs/python_compare9.jpg}
+    \caption{Python bit-true comparison between hardware and software outputs (Image~9).}
+    \label{fig:python-compare9}
+\end{figure}
+
+To validate numerical correctness, we parse the dumped logits and compare them against a fixed-point software golden model using the error metric in \eqref{eq:error_l1}. As shown in Fig.~\ref{fig:python-compare9}, the hardware outputs match the golden results with only negligible LSB-level differences, yielding an average error of 0.00\%. In addition, the predicted class is consistent across all evaluated images, confirming correct end-to-end functionality of the system.
+
+\subsection{FPGA implementation results}
+Following the verification phase, the design was implemented on FPGA ZCU104 using Xilinx Vivado to evaluate its hardware footprint and power efficiency. This section summarizes the utilization and power reports obtained after the \textit{Implementation} stage.
+
+\subsection*{Resource Utilization}
+The hardware resources consumed by each sub-module are detailed in Table \ref{tab:utilization}. The design demonstrates efficient logic mapping, with the \textit{u\_nn\_wrapper} being the primary consumer of logic gates due to its computational nature.
+
+\begin{table}[htbp]
+\centering
+\caption{Hardware Resource Utilization Summary}
+\label{tab:utilization}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Module Name} & \textbf{CLB LUTs} & \textbf{CLB Registers} & \textbf{CARRY8} & \textbf{CLB} \\ \hline
+ANN\_v1\_0\_M00\_AXI (Top) & 1826 & 834 & 848 & 948 \\ \hline
+-- u\_axi\_master & 32 & 102 & 0 & 27 \\ \hline
+-- u\_controller & 78 & 75 & 8 & 40 \\ \hline
+-- u\_nn\_wrapper & 1716 & 657 & 840 & 908 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{Power Consumption and Thermal Analysis}
+The power analysis was derived from the implemented netlist with active constraints. As shown in Figure \ref{fig:power_report}, the total on-chip power is \textbf{13.757 W}.
+
+\begin{itemize}
+    \item \textbf{Dynamic vs. Static Power:} Dynamic power dominates the profile at 13.078 W (95\%), while static device power remains low at 0.679 W (5\%).
+    \item \textbf{I/O Dominance:} Approximately 92\% of the dynamic power is consumed by I/O signals. This is consistent with the high-bandwidth requirements of the AXI Master when fetching image data and weights from external memory.
+    \item \textbf{Thermal Margin:} The junction temperature is reported at $38.5^{\circ}C$, providing a substantial thermal margin of $61.5^{\circ}C$ before reaching the device's limit.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{figs/power.png}
+    \caption{Vivado Power Analysis Report.}
+    \label{fig:power_report}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{figs/resource.png}
+    \caption{Hierarchical Resource Utilization Report.}
+    \label{fig:utilization_report}
+\end{figure}
+\clearpage
+
+\section*{CONCLUSION}
+\addcontentsline{toc}{section}{CONCLUSION}
+This work presented a Verilog-based ANN accelerator integrated with an AXI4 memory-mapped interface to support end-to-end inference with external BRAM. Functional correctness was validated in simulation using a Python golden model with bit-true fixed-point emulation, and the AXI master, ping-pong buffering, and full system were verified through dedicated testbenches. The design was further synthesized and implemented on a Xilinx ZCU104 to obtain post-implementation resource and power estimates.
+
+However, the current implementation could not be reliably deployed on the physical FPGA at the target operating conditions due to implementation constraints, primarily timing closure and design scale (e.g., long critical paths and high bandwidth I/O activity). 
+
+Future work will focus on improving the ANN architecture to achieve timing closure and on-board execution, including deeper pipelining and resource folding, more efficient DSP/adder mapping, and enhanced on-chip buffering to lower external memory traffic and improve overall throughput.
+
+\newpage
+\addcontentsline{toc}{section}{REFERENCES}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

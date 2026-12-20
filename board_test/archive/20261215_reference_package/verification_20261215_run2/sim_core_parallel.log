@@ -1,0 +1,50 @@
+# do verification_20261215_run2/sim_core_parallel.do
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 19:32:23 on Dec 15,2026
+# vlog -work work_run2_core_parallel "+incdir+rtl" "+incdir+rtl/generated" "+incdir+tb" rtl/iris_svm_parallel.v rtl/iris_svm_shared4.v rtl/iris_svm_unfolded.v tb/tb_iris_svm_core.v 
+# ** Note: (vlog-220) 'C:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# -- Compiling module iris_svm_parallel
+# -- Compiling module iris_svm_shared4
+# -- Compiling module iris_svm_unfolded
+# -- Compiling module tb_iris_svm_core
+# 
+# Top level modules:
+# 	tb_iris_svm_core
+# End time: 19:32:23 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# ** Note: (vsim-220) 'C:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -voptargs="+acc" "+VEC=tb/vectors/vectors_folded_q4_12.mem" work_run2_core_parallel.tb_iris_svm_core -GBIT_WIDTH=16 -GARCH_MODE=0 
+# Start time: 19:32:24 on Dec 15,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-220) 'C:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading work.tb_iris_svm_core(fast)
+# Loading work.iris_svm_parallel(fast)
+# Loading work.iris_svm_parallel(fast__1)
+# Loading work.iris_svm_parallel(fast__2)
+# ================================================================
+# ARCH_MODE=0 BIT_WIDTH=16 | CHECKED=181 | SCORE_ERR=0 LABEL_ERR=0 PROTO_ERR=0
+# MEASURED_LATENCY=3 cycles | MEASURED_II=1 cycles
+# TB_VERDICT: PASS
+# ================================================================
+# ** Note: $finish    : tb/tb_iris_svm_core.v(438)
+#    Time: 5970 ns  Iteration: 1  Instance: /tb_iris_svm_core
+# Break in Module tb_iris_svm_core at tb/tb_iris_svm_core.v line 438
+# Stopped at tb/tb_iris_svm_core.v line 438
+# End time: 19:32:26 on Dec 15,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 1

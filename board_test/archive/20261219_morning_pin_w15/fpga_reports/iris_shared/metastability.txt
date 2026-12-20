@@ -1,0 +1,342 @@
+----------------
+; MTBF Summary ;
+----------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 9
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 32.148 ns
+
+
+
++---------------------------------------------------------------------------------------------------------+
+; Synchronizer Summary                                                                                    ;
++-------------+------------------------------------------+----------------------+-------------------------+
+; Source Node ; Synchronization Node                     ; Typical MTBF (Years) ; Included in Design MTBF ;
++-------------+------------------------------------------+----------------------+-------------------------+
+; SW[4]       ; sync_2ff:u_sw|meta[4]                    ; Not Calculated       ; No                      ;
+; KEY[0]      ; reset_sync:u_rst|ff[0]                   ; Not Calculated       ; No                      ;
+; UART_RXD    ; uart_rx:u_rx|sync_2ff:u_sync|meta[0]     ; Not Calculated       ; No                      ;
+; SW[3]       ; sync_2ff:u_sw|meta[3]                    ; Not Calculated       ; No                      ;
+; SW[1]       ; sync_2ff:u_sw|meta[1]                    ; Not Calculated       ; No                      ;
+; SW[2]       ; sync_2ff:u_sw|meta[2]                    ; Not Calculated       ; No                      ;
+; SW[0]       ; sync_2ff:u_sw|meta[0]                    ; Not Calculated       ; No                      ;
+; KEY[1]      ; key_press:u_key1|sync_2ff:u_sync|meta[0] ; Not Calculated       ; No                      ;
+; SW[5]       ; sync_2ff:u_sw|meta[5]                    ; Not Calculated       ; No                      ;
++-------------+------------------------------------------+----------------------+-------------------------+
+
+Synchronizer Chain #1: Worst-Case MTBF is Not Calculated
+===============================================================================
++-------------------------------------------------+
+; Chain Summary                                   ;
++-------------------------+-----------------------+
+; Property                ; Value                 ;
++-------------------------+-----------------------+
+; Source Node             ; SW[4]                 ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[4] ;
+; Typical MTBF (years)    ; Not Calculated        ;
+; Included in Design MTBF ; No                    ;
++-------------------------+-----------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 32.148         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  SW[4]                                                                    ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[4]                                                    ;                ;              ;                  ; 17.044       ;
+;  sync_2ff:u_sw|q[4]                                                       ;                ;              ;                  ; 15.104       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #2: Worst-Case MTBF is Not Calculated
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; KEY[0]                 ;
+; Synchronization Node    ; reset_sync:u_rst|ff[0] ;
+; Typical MTBF (years)    ; Not Calculated         ;
+; Included in Design MTBF ; No                     ;
++-------------------------+------------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 34.976         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  KEY[0]                                                                   ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  reset_sync:u_rst|ff[0]                                                   ;                ;              ;                  ; 19.122       ;
+;  reset_sync:u_rst|ff[1]                                                   ;                ;              ;                  ; 15.854       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #3: Worst-Case MTBF is Not Calculated
+===============================================================================
++----------------------------------------------------------------+
+; Chain Summary                                                  ;
++-------------------------+--------------------------------------+
+; Property                ; Value                                ;
++-------------------------+--------------------------------------+
+; Source Node             ; UART_RXD                             ;
+; Synchronization Node    ; uart_rx:u_rx|sync_2ff:u_sync|meta[0] ;
+; Typical MTBF (years)    ; Not Calculated                       ;
+; Included in Design MTBF ; No                                   ;
++-------------------------+--------------------------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 35.193         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  UART_RXD                                                                 ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  uart_rx:u_rx|sync_2ff:u_sync|meta[0]                                     ;                ;              ;                  ; 19.124       ;
+;  uart_rx:u_rx|sync_2ff:u_sync|q[0]                                        ;                ;              ;                  ; 16.069       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #4: Worst-Case MTBF is Not Calculated
+===============================================================================
++-------------------------------------------------+
+; Chain Summary                                   ;
++-------------------------+-----------------------+
+; Property                ; Value                 ;
++-------------------------+-----------------------+
+; Source Node             ; SW[3]                 ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[3] ;
+; Typical MTBF (years)    ; Not Calculated        ;
+; Included in Design MTBF ; No                    ;
++-------------------------+-----------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 36.014         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  SW[3]                                                                    ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[3]                                                    ;                ;              ;                  ; 19.123       ;
+;  sync_2ff:u_sw|q[3]                                                       ;                ;              ;                  ; 16.891       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #5: Worst-Case MTBF is Not Calculated
+===============================================================================
++-------------------------------------------------+
+; Chain Summary                                   ;
++-------------------------+-----------------------+
+; Property                ; Value                 ;
++-------------------------+-----------------------+
+; Source Node             ; SW[1]                 ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[1] ;
+; Typical MTBF (years)    ; Not Calculated        ;
+; Included in Design MTBF ; No                    ;
++-------------------------+-----------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 36.060         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  SW[1]                                                                    ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[1]                                                    ;                ;              ;                  ; 19.126       ;
+;  sync_2ff:u_sw|q[1]                                                       ;                ;              ;                  ; 16.934       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #6: Worst-Case MTBF is Not Calculated
+===============================================================================
++-------------------------------------------------+
+; Chain Summary                                   ;
++-------------------------+-----------------------+
+; Property                ; Value                 ;
++-------------------------+-----------------------+
+; Source Node             ; SW[2]                 ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[2] ;
+; Typical MTBF (years)    ; Not Calculated        ;
+; Included in Design MTBF ; No                    ;
++-------------------------+-----------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 36.250         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  SW[2]                                                                    ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[2]                                                    ;                ;              ;                  ; 19.125       ;
+;  sync_2ff:u_sw|q[2]                                                       ;                ;              ;                  ; 17.125       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #7: Worst-Case MTBF is Not Calculated
+===============================================================================
++-------------------------------------------------+
+; Chain Summary                                   ;
++-------------------------+-----------------------+
+; Property                ; Value                 ;
++-------------------------+-----------------------+
+; Source Node             ; SW[0]                 ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[0] ;
+; Typical MTBF (years)    ; Not Calculated        ;
+; Included in Design MTBF ; No                    ;
++-------------------------+-----------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 36.780         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  SW[0]                                                                    ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[0]                                                    ;                ;              ;                  ; 19.122       ;
+;  sync_2ff:u_sw|q[0]                                                       ;                ;              ;                  ; 17.658       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #8: Worst-Case MTBF is Not Calculated
+===============================================================================
++--------------------------------------------------------------------+
+; Chain Summary                                                      ;
++-------------------------+------------------------------------------+
+; Property                ; Value                                    ;
++-------------------------+------------------------------------------+
+; Source Node             ; KEY[1]                                   ;
+; Synchronization Node    ; key_press:u_key1|sync_2ff:u_sync|meta[0] ;
+; Typical MTBF (years)    ; Not Calculated                           ;
+; Included in Design MTBF ; No                                       ;
++-------------------------+------------------------------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 36.980         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  KEY[1]                                                                   ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  key_press:u_key1|sync_2ff:u_sync|meta[0]                                 ;                ;              ;                  ; 19.125       ;
+;  key_press:u_key1|sync_2ff:u_sync|q[0]                                    ;                ;              ;                  ; 17.855       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #9: Worst-Case MTBF is Not Calculated
+===============================================================================
++-------------------------------------------------+
+; Chain Summary                                   ;
++-------------------------+-----------------------+
+; Property                ; Value                 ;
++-------------------------+-----------------------+
+; Source Node             ; SW[5]                 ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[5] ;
+; Typical MTBF (years)    ; Not Calculated        ;
+; Included in Design MTBF ; No                    ;
++-------------------------+-----------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                  ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Property                                                                  ; Value          ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; Automatic      ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Not Calculated ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2              ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 37.787         ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25           ;              ;                  ;              ;
+; Source Clock                                                              ;                ;              ;                  ;              ;
+;  Unknown                                                                  ;                ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                ;              ;                  ;              ;
+;  SW[5]                                                                    ;                ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[5]                                                    ;                ;              ;                  ; 18.945       ;
+;  sync_2ff:u_sw|q[5]                                                       ;                ;              ;                  ; 18.842       ;
++---------------------------------------------------------------------------+----------------+--------------+------------------+--------------+
+
+

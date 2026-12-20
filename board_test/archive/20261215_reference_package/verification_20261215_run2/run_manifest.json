@@ -1,0 +1,26 @@
+{
+  "gui_runs": [
+    {
+      "path": "pc_demo_outputs\\20261215_193554_all150\\results.json",
+      "correct": 142,
+      "total": 150,
+      "latency_cycles": 6.0
+    },
+    {
+      "path": "pc_demo_outputs\\20261215_193916_all150\\results.json",
+      "correct": 142,
+      "total": 150,
+      "latency_cycles": 3.0
+    }
+  ],
+  "source_gui_sha256": "fac0c094ee0a118b4f05dff4b0d9bee92658aa49ed691cac0a37390c16b7df7d",
+  "waveform_range_ns": [
+    89600,
+    90200
+  ],
+  "input_cursor_ns": 89810,
+  "output_cursor_ns": 89870,
+  "simulated_latency_ns": 60,
+  "board_final_core": "parallel",
+  "evidence_screenshot": "waveform_zoomed.png"
+}

@@ -1,0 +1,19 @@
+{
+  "architecture": "shared4",
+  "port": "COM3",
+  "mode": "REAL HARDWARE",
+  "seed": 20261215,
+  "expected_latency_cycles": 6,
+  "protocol_checks": [
+    "bad_checksum: PASS (silent reject and valid next frame)",
+    "partial_frame_timeout: PASS (silent reject and valid next frame)",
+    "non_header_noise: PASS (silent reject and valid next frame)"
+  ],
+  "sof_sha256": "2ba4a108a68a54ba19da4bf41b1905deabc136906d2b5032ad9b8c49bae79492",
+  "verdict": "PASS",
+  "valid_transactions": 1462,
+  "rtl_mismatches": 0,
+  "latency_errors": 0,
+  "pc_rtt_mean_ms": 3.2712531463691787,
+  "pc_rtt_max_ms": 51.25419999967562
+}

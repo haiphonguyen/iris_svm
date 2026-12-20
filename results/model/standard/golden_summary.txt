@@ -1,0 +1,3 @@
+q4_4: DATA_W=8 ACC_W=20 | reference rows re-checked=166 mismatches=0 | x quantization mismatches=0 | accuracy test=27/30 all=142/150 | vectors written=250
+q4_8: DATA_W=12 ACC_W=28 | reference rows re-checked=166 mismatches=0 | x quantization mismatches=0 | accuracy test=27/30 all=142/150 | vectors written=250
+q4_12: DATA_W=16 ACC_W=36 | reference rows re-checked=166 mismatches=0 | x quantization mismatches=0 | accuracy test=27/30 all=142/150 | vectors written=250

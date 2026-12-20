@@ -1,0 +1,11 @@
+  Info (213011): Using programming file C:/Users/P1/Documents/Personal/Coursework/2026.1/VHDL/iris_svm/quartus/sof/gpio_scan.sof with checksum 0x00747464 for device EP4CGX150DF31@1
+  Info (209017): Device 1 contains JTAG ID code 0x028040DD
+  Info (209007): Configuration succeeded -- 1 device(s) configured
+reports received: 31 (one every 100 ms)
+RESULT: no JP3 data pin is held low -> the GND wire is on a GND pin (JP3 pin 12 or 30). OK
+
+Date: 2026-12-19. Image: quartus/sof/gpio_scan.sof (rtl/board_tools/gpio_scan.v, Quartus 20.1.1, checksum 0x00747464),
+loaded with Quartus Prime Programmer 25.1std. Adapter: CP210x on COM8. 31 reports over 3 s, all with mask 0.
+Meaning: none of the 35 JP3 data pins (GPIO[0], GPIO[2..35]) is held at 0 V, so the adapter's GND wire is not on a
+data pin. Together with the wire being plugged into the header, it is on JP3 pin 12 or 30 (GND).
+Not proven by this test: that the wire is plugged in at all (a loose wire gives the same result).

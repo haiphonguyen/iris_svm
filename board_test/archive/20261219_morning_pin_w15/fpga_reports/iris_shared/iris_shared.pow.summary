@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Wed Dec 16 21:34:09 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : iris_shared
+Top-level Entity Name : de2i150_top
+Family : Cyclone IV GX
+Device : EP4CGX150DF31C7
+Power Models : Final
+Total Thermal Power Dissipation : 169.61 mW
+Core Dynamic Thermal Power Dissipation : 11.69 mW
+Core Static Thermal Power Dissipation : 118.80 mW
+I/O Thermal Power Dissipation : 39.13 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data

@@ -1,0 +1,14 @@
+# do verification_20261215_run2/sim_core_parallel.do
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# ** Error (suppressible): (vlog-1902) Option "-work_run2_core_parallel" is not a valid option for this tool.
+# Use the -help option for complete vlog usage.
+# Errors: 1, Warnings: 0
+# ** Error: C:/altera_lite/25.1std/questa_fse/win64/vlog failed.
+# Error in macro ./verification_20261215_run2/sim_core_parallel.do line 22
+# C:/altera_lite/25.1std/questa_fse/win64/vlog failed.
+#     while executing
+# "vlog -work_run2_core_parallel work_run2_core_parallel +incdir+rtl +incdir+rtl/generated +incdir+tb \
+#     rtl/iris_svm_parallel.v \
+#     rtl/iris_svm_sh..."
+# 
+# <EOF>

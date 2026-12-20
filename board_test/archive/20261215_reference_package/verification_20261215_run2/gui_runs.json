@@ -1,0 +1,14 @@
+[
+  {
+    "path": "pc_demo_outputs\\20261215_193554_all150\\results.json",
+    "correct": 142,
+    "total": 150,
+    "latency_cycles": 6.0
+  },
+  {
+    "path": "pc_demo_outputs\\20261215_193916_all150\\results.json",
+    "correct": 142,
+    "total": 150,
+    "latency_cycles": 3.0
+  }
+]

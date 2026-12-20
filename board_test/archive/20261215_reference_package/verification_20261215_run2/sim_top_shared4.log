@@ -1,0 +1,60 @@
+# do verification_20261215_run2/sim_top_shared4.do
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 19:33:06 on Dec 15,2026
+# vlog -work work_run2_top_shared4 "+incdir+rtl" "+incdir+rtl/generated" "+incdir+tb" rtl/iris_svm_parallel.v rtl/iris_svm_shared4.v rtl/uart_rx.v rtl/uart_tx.v rtl/hex7seg.v rtl/de2_115_top.v rtl/de2i_150_top.v tb/tb_de2i_150_top.v 
+# ** Note: (vlog-220) 'C:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# -- Compiling module iris_svm_parallel
+# -- Compiling module iris_svm_shared4
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# -- Compiling module hex7seg
+# -- Compiling module de2_115_top
+# -- Compiling module de2i_150_top
+# -- Compiling module tb_de2i_150_top
+# 
+# Top level modules:
+# 	tb_de2i_150_top
+# End time: 19:33:06 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# ** Note: (vsim-220) 'C:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -voptargs="+acc" "+VEC=tb/vectors/vectors_folded_q4_12.mem" work_run2_top_shared4.tb_de2i_150_top -GARCH_SHARED=1 
+# Start time: 19:33:07 on Dec 15,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-220) 'C:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# ** Note: (vopt-143) Recognized 2 FSMs in module "de2_115_top(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "iris_svm_shared4(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "uart_rx(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "uart_tx(fast)".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading work.tb_de2i_150_top(fast)
+# Loading work.de2i_150_top(fast)
+# Loading work.de2_115_top(fast)
+# Loading work.uart_rx(fast)
+# Loading work.uart_tx(fast)
+# Loading work.iris_svm_shared4(fast)
+# Loading work.hex7seg(fast)
+# ================================================================
+# de2i_150_top ARCH_SHARED=1 | ROM_CHECKED=8 | UART_CHECKED=30 | BIST=150+30 | EXP_LAT=6 | ERRORS=0
+# TB_TOP_VERDICT: PASS
+# ================================================================
+# ** Note: $finish    : tb/tb_de2i_150_top.v(302)
+#    Time: 1771510 ns  Iteration: 1  Instance: /tb_de2i_150_top
+# Break in Module tb_de2i_150_top at tb/tb_de2i_150_top.v line 302
+# Stopped at tb/tb_de2i_150_top.v line 302
+# End time: 19:33:10 on Dec 15,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1

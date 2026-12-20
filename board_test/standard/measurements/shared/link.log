@@ -1,0 +1,18 @@
+RTT (write, read): min 1.596 p50 1.994 mean 2.007 p95 2.144 p99 2.699 max 3.272 ms, >10 ms: 0, n=1500
+method write+read                     p50 1.993 p99 2.938 max 4.362 >10 ms 0
+method write+flush+read               p50 1.996 p99 50.628 max 51.694 >10 ms 5
+method write+set timeout+read         p50 4.366 p99 6.155 max 7.907 >10 ms 0
+method write+flush+set timeout+read   p50 4.474 p99 56.897 max 57.838 >10 ms 11
+window  1: 600 answers in 1.208 s -> 497 samples/s, latency p50 1.73 ms p99 2.15 ms
+window  2: 600 answers in 0.602 s -> 997 samples/s, latency p50 1.83 ms p99 2.11 ms
+window  3: 600 answers in 0.527 s -> 1139 samples/s, latency p50 2.57 ms p99 3.01 ms
+window  4: 600 answers in 0.523 s -> 1147 samples/s, latency p50 3.12 ms p99 4.06 ms
+window  6: 600 answers in 0.524 s -> 1146 samples/s, latency p50 4.84 ms p99 6.02 ms
+window  8: 600 answers in 0.524 s -> 1146 samples/s, latency p50 6.73 ms p99 7.11 ms
+window 12: 600 answers in 0.523 s -> 1147 samples/s, latency p50 10.03 ms p99 10.93 ms
+window 16: 600 answers in 0.523 s -> 1148 samples/s, latency p50 13.80 ms p99 14.40 ms
+window 24: 600 answers in 0.524 s -> 1145 samples/s, latency p50 20.76 ms p99 21.08 ms
+window 32: 600 answers in 0.523 s -> 1147 samples/s, latency p50 27.75 ms p99 28.05 ms
+window 48: 600 answers in 0.524 s -> 1146 samples/s, latency p50 41.60 ms p99 42.07 ms
+window 64: 600 answers in 0.523 s -> 1146 samples/s, latency p50 54.82 ms p99 55.52 ms
+answer errors: 0   written board-test\standard\10_final_sw3fix\shared\link.json

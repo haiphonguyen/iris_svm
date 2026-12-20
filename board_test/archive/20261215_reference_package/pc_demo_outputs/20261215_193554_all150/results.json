@@ -1,0 +1,2265 @@
+{
+  "timestamp": "20261215_193554",
+  "mode_desc": "DE2i-150 Hardware (COM3, 115200 8N1)",
+  "detected_arch": "shared4",
+  "dataset_label": "Full UCI Iris Dataset (150 Samples)",
+  "total_samples": 150,
+  "labeled_total": 150,
+  "labeled_correct": 142,
+  "accuracy_pct": 94.6667,
+  "confusion_matrix": [
+    [
+      50,
+      0,
+      0
+    ],
+    [
+      0,
+      45,
+      5
+    ],
+    [
+      0,
+      3,
+      47
+    ]
+  ],
+  "classification_metrics": {
+    "per_class": [
+      {
+        "class_name": "Setosa",
+        "support": 50,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "class_name": "Versicolor",
+        "support": 50,
+        "precision": 0.9375,
+        "recall": 0.9,
+        "f1": 0.9184
+      },
+      {
+        "class_name": "Virginica",
+        "support": 50,
+        "precision": 0.9038,
+        "recall": 0.94,
+        "f1": 0.9216
+      }
+    ],
+    "macro_f1": 0.9467
+  },
+  "rtl_mismatches": 0,
+  "mean_core_latency_cycles": 6.0,
+  "mean_core_latency_ns": 120.0,
+  "uart_wire_time_ms": 1.2153,
+  "mean_pc_rtt_ms": 4.275,
+  "rtt_stats": {
+    "min_ms": 1.4902,
+    "mean_ms": 4.275,
+    "p50_ms": 1.9789,
+    "p95_ms": 2.6238,
+    "p99_ms": 50.7678,
+    "max_ms": 50.7865,
+    "eff_sps": 233.9
+  },
+  "pc_python_cpu_single_us": 0.626,
+  "cpu_speedup_vs_python": 5.2,
+  "quartus_hw_metrics_active_core": {
+    "name": "board_de2i_150_gpio_uart_shared4_q4_12",
+    "pow_exit_code": 0,
+    "fit": {
+      "fitter_status": "Successful - Tue Dec 15 18:27:03 2026",
+      "device": "EP4CGX150DF31C7",
+      "total_les": 1185,
+      "comb_functions": 949,
+      "dedicated_registers": 609,
+      "total_registers": 609,
+      "total_pins": 55,
+      "total_memory_bits": 11008,
+      "embedded_mult_9bit": 8,
+      "total_plls": 0,
+      "m9k_blocks": 2
+    },
+    "hierarchy": {
+      "svm_core": {
+        "les": 391,
+        "regs": 175,
+        "dsp_9bit": 8,
+        "m9ks": 0,
+        "mem_bits": 0
+      },
+      "uart_rx_tx": {
+        "les": 155,
+        "regs": 74,
+        "dsp_9bit": 0,
+        "m9ks": 0,
+        "mem_bits": 0
+      },
+      "bist_rom_m9k": {
+        "les": 0,
+        "regs": 0,
+        "dsp_9bit": 0,
+        "m9ks": 2,
+        "mem_bits": 11008
+      },
+      "hex7seg": {
+        "les": 36,
+        "regs": 0,
+        "dsp_9bit": 0,
+        "m9ks": 0,
+        "mem_bits": 0
+      },
+      "top_control_glue": {
+        "les": 604,
+        "regs": 360,
+        "dsp_9bit": 0,
+        "m9ks": 0,
+        "mem_bits": 0
+      }
+    },
+    "timing": {
+      "slow_85c_fmax_mhz": 54.08,
+      "slow_0c_fmax_mhz": 58.97,
+      "slow_85c_setup_ns": 1.509,
+      "slow_0c_setup_ns": 3.043,
+      "fast_0c_setup_ns": 9.295,
+      "slow_85c_hold_ns": 0.392,
+      "slow_0c_hold_ns": 0.343,
+      "fast_0c_hold_ns": 0.174,
+      "worst_setup_slack_ns": 1.509,
+      "worst_hold_slack_ns": 0.174,
+      "timing_met_50mhz": true,
+      "fully_constrained": true,
+      "critical_path_85c": {}
+    },
+    "power": {
+      "total_thermal_mw": 174.69,
+      "core_dynamic_mw": 13.37,
+      "core_static_mw": 118.81,
+      "io_thermal_mw": 42.5,
+      "confidence": "Low: user provided insufficient toggle rate data"
+    },
+    "utilization_pct": {
+      "les_pct": 0.791,
+      "mult9_pct": 1.111,
+      "mem_bits_pct": 0.166,
+      "pins_pct": 11.579
+    },
+    "efficiency": {
+      "latency_cycles": 6,
+      "ii_cycles": 6,
+      "latency_ns_50mhz": 120.0,
+      "throughput_50mhz_msps": 8.333,
+      "throughput_fmax_msps": 9.013,
+      "throughput_per_le_ksps": 7.032,
+      "area_delay_product_le_ns": 142200.0,
+      "dynamic_energy_per_sample_pj": 1604.4,
+      "total_energy_per_sample_nj": 20.963,
+      "power_efficiency_msps_per_mw_dyn": 0.623
+    }
+  },
+  "samples": [
+    {
+      "sample_idx": 0,
+      "features": [
+        5.1,
+        3.5,
+        1.4,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.5003
+    },
+    {
+      "sample_idx": 1,
+      "features": [
+        4.9,
+        3.0,
+        1.4,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7493
+    },
+    {
+      "sample_idx": 2,
+      "features": [
+        4.7,
+        3.2,
+        1.3,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.5022
+    },
+    {
+      "sample_idx": 3,
+      "features": [
+        4.6,
+        3.1,
+        1.5,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8468
+    },
+    {
+      "sample_idx": 4,
+      "features": [
+        5.0,
+        3.6,
+        1.4,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4271
+    },
+    {
+      "sample_idx": 5,
+      "features": [
+        5.4,
+        3.9,
+        1.7,
+        0.4
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.6238
+    },
+    {
+      "sample_idx": 6,
+      "features": [
+        4.6,
+        3.4,
+        1.4,
+        0.3
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.469
+    },
+    {
+      "sample_idx": 7,
+      "features": [
+        5.0,
+        3.4,
+        1.5,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2836
+    },
+    {
+      "sample_idx": 8,
+      "features": [
+        4.4,
+        2.9,
+        1.4,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7869
+    },
+    {
+      "sample_idx": 9,
+      "features": [
+        4.9,
+        3.1,
+        1.5,
+        0.1
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4409
+    },
+    {
+      "sample_idx": 10,
+      "features": [
+        5.4,
+        3.7,
+        1.5,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8259
+    },
+    {
+      "sample_idx": 11,
+      "features": [
+        4.8,
+        3.4,
+        1.6,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.5105
+    },
+    {
+      "sample_idx": 12,
+      "features": [
+        4.8,
+        3.0,
+        1.4,
+        0.1
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6644
+    },
+    {
+      "sample_idx": 13,
+      "features": [
+        4.3,
+        3.0,
+        1.1,
+        0.1
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.883
+    },
+    {
+      "sample_idx": 14,
+      "features": [
+        5.8,
+        4.0,
+        1.2,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8748
+    },
+    {
+      "sample_idx": 15,
+      "features": [
+        5.7,
+        4.4,
+        1.5,
+        0.4
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.5425
+    },
+    {
+      "sample_idx": 16,
+      "features": [
+        5.4,
+        3.9,
+        1.3,
+        0.4
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4028
+    },
+    {
+      "sample_idx": 17,
+      "features": [
+        5.1,
+        3.5,
+        1.4,
+        0.3
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7641
+    },
+    {
+      "sample_idx": 18,
+      "features": [
+        5.7,
+        3.8,
+        1.7,
+        0.3
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4034
+    },
+    {
+      "sample_idx": 19,
+      "features": [
+        5.1,
+        3.8,
+        1.5,
+        0.3
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2943
+    },
+    {
+      "sample_idx": 20,
+      "features": [
+        5.4,
+        3.4,
+        1.7,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 50.5215
+    },
+    {
+      "sample_idx": 21,
+      "features": [
+        5.1,
+        3.7,
+        1.5,
+        0.4
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.494
+    },
+    {
+      "sample_idx": 22,
+      "features": [
+        4.6,
+        3.6,
+        1.0,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7648
+    },
+    {
+      "sample_idx": 23,
+      "features": [
+        5.1,
+        3.3,
+        1.7,
+        0.5
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6
+    },
+    {
+      "sample_idx": 24,
+      "features": [
+        4.8,
+        3.4,
+        1.9,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9282
+    },
+    {
+      "sample_idx": 25,
+      "features": [
+        5.0,
+        3.0,
+        1.6,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 50.7865
+    },
+    {
+      "sample_idx": 26,
+      "features": [
+        5.0,
+        3.4,
+        1.6,
+        0.4
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3922
+    },
+    {
+      "sample_idx": 27,
+      "features": [
+        5.2,
+        3.5,
+        1.5,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1812
+    },
+    {
+      "sample_idx": 28,
+      "features": [
+        5.2,
+        3.4,
+        1.4,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3676
+    },
+    {
+      "sample_idx": 29,
+      "features": [
+        4.7,
+        3.2,
+        1.6,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 50.6013
+    },
+    {
+      "sample_idx": 30,
+      "features": [
+        4.8,
+        3.1,
+        1.6,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7657
+    },
+    {
+      "sample_idx": 31,
+      "features": [
+        5.4,
+        3.4,
+        1.5,
+        0.4
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8719
+    },
+    {
+      "sample_idx": 32,
+      "features": [
+        5.2,
+        4.1,
+        1.5,
+        0.1
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.0373
+    },
+    {
+      "sample_idx": 33,
+      "features": [
+        5.5,
+        4.2,
+        1.4,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2069
+    },
+    {
+      "sample_idx": 34,
+      "features": [
+        4.9,
+        3.1,
+        1.5,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6802
+    },
+    {
+      "sample_idx": 35,
+      "features": [
+        5.0,
+        3.2,
+        1.2,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.749
+    },
+    {
+      "sample_idx": 36,
+      "features": [
+        5.5,
+        3.5,
+        1.3,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4917
+    },
+    {
+      "sample_idx": 37,
+      "features": [
+        4.9,
+        3.6,
+        1.4,
+        0.1
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2816
+    },
+    {
+      "sample_idx": 38,
+      "features": [
+        4.4,
+        3.0,
+        1.3,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3068
+    },
+    {
+      "sample_idx": 39,
+      "features": [
+        5.1,
+        3.4,
+        1.5,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7126
+    },
+    {
+      "sample_idx": 40,
+      "features": [
+        5.0,
+        3.5,
+        1.3,
+        0.3
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8463
+    },
+    {
+      "sample_idx": 41,
+      "features": [
+        4.5,
+        2.3,
+        1.3,
+        0.3
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3867
+    },
+    {
+      "sample_idx": 42,
+      "features": [
+        4.4,
+        3.2,
+        1.3,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1013
+    },
+    {
+      "sample_idx": 43,
+      "features": [
+        5.0,
+        3.5,
+        1.6,
+        0.6
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9458
+    },
+    {
+      "sample_idx": 44,
+      "features": [
+        5.1,
+        3.8,
+        1.9,
+        0.4
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.5736
+    },
+    {
+      "sample_idx": 45,
+      "features": [
+        4.8,
+        3.0,
+        1.4,
+        0.3
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9384
+    },
+    {
+      "sample_idx": 46,
+      "features": [
+        5.1,
+        3.8,
+        1.6,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9901
+    },
+    {
+      "sample_idx": 47,
+      "features": [
+        4.6,
+        3.2,
+        1.4,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6819
+    },
+    {
+      "sample_idx": 48,
+      "features": [
+        5.3,
+        3.7,
+        1.5,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4447
+    },
+    {
+      "sample_idx": 49,
+      "features": [
+        5.0,
+        3.3,
+        1.4,
+        0.2
+      ],
+      "true_label": 0,
+      "fpga_pred": 0,
+      "ref_pred": 0,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8014
+    },
+    {
+      "sample_idx": 50,
+      "features": [
+        7.0,
+        3.2,
+        4.7,
+        1.4
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7567
+    },
+    {
+      "sample_idx": 51,
+      "features": [
+        6.4,
+        3.2,
+        4.5,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9789
+    },
+    {
+      "sample_idx": 52,
+      "features": [
+        6.9,
+        3.1,
+        4.9,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8067
+    },
+    {
+      "sample_idx": 53,
+      "features": [
+        5.5,
+        2.3,
+        4.0,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1126
+    },
+    {
+      "sample_idx": 54,
+      "features": [
+        6.5,
+        2.8,
+        4.6,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.5221
+    },
+    {
+      "sample_idx": 55,
+      "features": [
+        5.7,
+        2.8,
+        4.5,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.223
+    },
+    {
+      "sample_idx": 56,
+      "features": [
+        6.3,
+        3.3,
+        4.7,
+        1.6
+      ],
+      "true_label": 1,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6283
+    },
+    {
+      "sample_idx": 57,
+      "features": [
+        4.9,
+        2.4,
+        3.3,
+        1.0
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6398
+    },
+    {
+      "sample_idx": 58,
+      "features": [
+        6.6,
+        2.9,
+        4.6,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6753
+    },
+    {
+      "sample_idx": 59,
+      "features": [
+        5.2,
+        2.7,
+        3.9,
+        1.4
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9878
+    },
+    {
+      "sample_idx": 60,
+      "features": [
+        5.0,
+        2.0,
+        3.5,
+        1.0
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.0501
+    },
+    {
+      "sample_idx": 61,
+      "features": [
+        5.9,
+        3.0,
+        4.2,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.978
+    },
+    {
+      "sample_idx": 62,
+      "features": [
+        6.0,
+        2.2,
+        4.0,
+        1.0
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1734
+    },
+    {
+      "sample_idx": 63,
+      "features": [
+        6.1,
+        2.9,
+        4.7,
+        1.4
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9068
+    },
+    {
+      "sample_idx": 64,
+      "features": [
+        5.6,
+        2.9,
+        3.6,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1342
+    },
+    {
+      "sample_idx": 65,
+      "features": [
+        6.7,
+        3.1,
+        4.4,
+        1.4
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9332
+    },
+    {
+      "sample_idx": 66,
+      "features": [
+        5.6,
+        3.0,
+        4.5,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.825
+    },
+    {
+      "sample_idx": 67,
+      "features": [
+        5.8,
+        2.7,
+        4.1,
+        1.0
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6518
+    },
+    {
+      "sample_idx": 68,
+      "features": [
+        6.2,
+        2.2,
+        4.5,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6808
+    },
+    {
+      "sample_idx": 69,
+      "features": [
+        5.6,
+        2.5,
+        3.9,
+        1.1
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.0897
+    },
+    {
+      "sample_idx": 70,
+      "features": [
+        5.9,
+        3.2,
+        4.8,
+        1.8
+      ],
+      "true_label": 1,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.5955
+    },
+    {
+      "sample_idx": 71,
+      "features": [
+        6.1,
+        2.8,
+        4.0,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7239
+    },
+    {
+      "sample_idx": 72,
+      "features": [
+        6.3,
+        2.5,
+        4.9,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4074
+    },
+    {
+      "sample_idx": 73,
+      "features": [
+        6.1,
+        2.8,
+        4.7,
+        1.2
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7644
+    },
+    {
+      "sample_idx": 74,
+      "features": [
+        6.4,
+        2.9,
+        4.3,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1832
+    },
+    {
+      "sample_idx": 75,
+      "features": [
+        6.6,
+        3.0,
+        4.4,
+        1.4
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7419
+    },
+    {
+      "sample_idx": 76,
+      "features": [
+        6.8,
+        2.8,
+        4.8,
+        1.4
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.588
+    },
+    {
+      "sample_idx": 77,
+      "features": [
+        6.7,
+        3.0,
+        5.0,
+        1.7
+      ],
+      "true_label": 1,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4783
+    },
+    {
+      "sample_idx": 78,
+      "features": [
+        6.0,
+        2.9,
+        4.5,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2137
+    },
+    {
+      "sample_idx": 79,
+      "features": [
+        5.7,
+        2.6,
+        3.5,
+        1.0
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.456
+    },
+    {
+      "sample_idx": 80,
+      "features": [
+        5.5,
+        2.4,
+        3.8,
+        1.1
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7597
+    },
+    {
+      "sample_idx": 81,
+      "features": [
+        5.5,
+        2.4,
+        3.7,
+        1.0
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2944
+    },
+    {
+      "sample_idx": 82,
+      "features": [
+        5.8,
+        2.7,
+        3.9,
+        1.2
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6164
+    },
+    {
+      "sample_idx": 83,
+      "features": [
+        6.0,
+        2.7,
+        5.1,
+        1.6
+      ],
+      "true_label": 1,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9131
+    },
+    {
+      "sample_idx": 84,
+      "features": [
+        5.4,
+        3.0,
+        4.5,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4788
+    },
+    {
+      "sample_idx": 85,
+      "features": [
+        6.0,
+        3.4,
+        4.5,
+        1.6
+      ],
+      "true_label": 1,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.13
+    },
+    {
+      "sample_idx": 86,
+      "features": [
+        6.7,
+        3.1,
+        4.7,
+        1.5
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6204
+    },
+    {
+      "sample_idx": 87,
+      "features": [
+        6.3,
+        2.3,
+        4.4,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6679
+    },
+    {
+      "sample_idx": 88,
+      "features": [
+        5.6,
+        3.0,
+        4.1,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6983
+    },
+    {
+      "sample_idx": 89,
+      "features": [
+        5.5,
+        2.5,
+        4.0,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6421
+    },
+    {
+      "sample_idx": 90,
+      "features": [
+        5.5,
+        2.6,
+        4.4,
+        1.2
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.748
+    },
+    {
+      "sample_idx": 91,
+      "features": [
+        6.1,
+        3.0,
+        4.6,
+        1.4
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3208
+    },
+    {
+      "sample_idx": 92,
+      "features": [
+        5.8,
+        2.6,
+        4.0,
+        1.2
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3369
+    },
+    {
+      "sample_idx": 93,
+      "features": [
+        5.0,
+        2.3,
+        3.3,
+        1.0
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 50.4411
+    },
+    {
+      "sample_idx": 94,
+      "features": [
+        5.6,
+        2.7,
+        4.2,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9535
+    },
+    {
+      "sample_idx": 95,
+      "features": [
+        5.7,
+        3.0,
+        4.2,
+        1.2
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8553
+    },
+    {
+      "sample_idx": 96,
+      "features": [
+        5.7,
+        2.9,
+        4.2,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7859
+    },
+    {
+      "sample_idx": 97,
+      "features": [
+        6.2,
+        2.9,
+        4.3,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1058
+    },
+    {
+      "sample_idx": 98,
+      "features": [
+        5.1,
+        2.5,
+        3.0,
+        1.1
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3783
+    },
+    {
+      "sample_idx": 99,
+      "features": [
+        5.7,
+        2.8,
+        4.1,
+        1.3
+      ],
+      "true_label": 1,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9537
+    },
+    {
+      "sample_idx": 100,
+      "features": [
+        6.3,
+        3.3,
+        6.0,
+        2.5
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.677
+    },
+    {
+      "sample_idx": 101,
+      "features": [
+        5.8,
+        2.7,
+        5.1,
+        1.9
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1853
+    },
+    {
+      "sample_idx": 102,
+      "features": [
+        7.1,
+        3.0,
+        5.9,
+        2.1
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6829
+    },
+    {
+      "sample_idx": 103,
+      "features": [
+        6.3,
+        2.9,
+        5.6,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.4902
+    },
+    {
+      "sample_idx": 104,
+      "features": [
+        6.5,
+        3.0,
+        5.8,
+        2.2
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.689
+    },
+    {
+      "sample_idx": 105,
+      "features": [
+        7.6,
+        3.0,
+        6.6,
+        2.1
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9481
+    },
+    {
+      "sample_idx": 106,
+      "features": [
+        4.9,
+        2.5,
+        4.5,
+        1.7
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8403
+    },
+    {
+      "sample_idx": 107,
+      "features": [
+        7.3,
+        2.9,
+        6.3,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 50.5826
+    },
+    {
+      "sample_idx": 108,
+      "features": [
+        6.7,
+        2.5,
+        5.8,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.0405
+    },
+    {
+      "sample_idx": 109,
+      "features": [
+        7.2,
+        3.6,
+        6.1,
+        2.5
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3975
+    },
+    {
+      "sample_idx": 110,
+      "features": [
+        6.5,
+        3.2,
+        5.1,
+        2.0
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.5116
+    },
+    {
+      "sample_idx": 111,
+      "features": [
+        6.4,
+        2.7,
+        5.3,
+        1.9
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.5387
+    },
+    {
+      "sample_idx": 112,
+      "features": [
+        6.8,
+        3.0,
+        5.5,
+        2.1
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3662
+    },
+    {
+      "sample_idx": 113,
+      "features": [
+        5.7,
+        2.5,
+        5.0,
+        2.0
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.5664
+    },
+    {
+      "sample_idx": 114,
+      "features": [
+        5.8,
+        2.8,
+        5.1,
+        2.4
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.037
+    },
+    {
+      "sample_idx": 115,
+      "features": [
+        6.4,
+        3.2,
+        5.3,
+        2.3
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1046
+    },
+    {
+      "sample_idx": 116,
+      "features": [
+        6.5,
+        3.0,
+        5.5,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2888
+    },
+    {
+      "sample_idx": 117,
+      "features": [
+        7.7,
+        3.8,
+        6.7,
+        2.2
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4126
+    },
+    {
+      "sample_idx": 118,
+      "features": [
+        7.7,
+        2.6,
+        6.9,
+        2.3
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4413
+    },
+    {
+      "sample_idx": 119,
+      "features": [
+        6.0,
+        2.2,
+        5.0,
+        1.5
+      ],
+      "true_label": 2,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6701
+    },
+    {
+      "sample_idx": 120,
+      "features": [
+        6.9,
+        3.2,
+        5.7,
+        2.3
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7343
+    },
+    {
+      "sample_idx": 121,
+      "features": [
+        5.6,
+        2.8,
+        4.9,
+        2.0
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4405
+    },
+    {
+      "sample_idx": 122,
+      "features": [
+        7.7,
+        2.8,
+        6.7,
+        2.0
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6169
+    },
+    {
+      "sample_idx": 123,
+      "features": [
+        6.3,
+        2.7,
+        4.9,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.0408
+    },
+    {
+      "sample_idx": 124,
+      "features": [
+        6.7,
+        3.3,
+        5.7,
+        2.1
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8431
+    },
+    {
+      "sample_idx": 125,
+      "features": [
+        7.2,
+        3.2,
+        6.0,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3151
+    },
+    {
+      "sample_idx": 126,
+      "features": [
+        6.2,
+        2.8,
+        4.8,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 50.7678
+    },
+    {
+      "sample_idx": 127,
+      "features": [
+        6.1,
+        3.0,
+        4.9,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.8822
+    },
+    {
+      "sample_idx": 128,
+      "features": [
+        6.4,
+        2.8,
+        5.6,
+        2.1
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.35
+    },
+    {
+      "sample_idx": 129,
+      "features": [
+        7.2,
+        3.0,
+        5.8,
+        1.6
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6916
+    },
+    {
+      "sample_idx": 130,
+      "features": [
+        7.4,
+        2.8,
+        6.1,
+        1.9
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4873
+    },
+    {
+      "sample_idx": 131,
+      "features": [
+        7.9,
+        3.8,
+        6.4,
+        2.0
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9975
+    },
+    {
+      "sample_idx": 132,
+      "features": [
+        6.4,
+        2.8,
+        5.6,
+        2.2
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.0984
+    },
+    {
+      "sample_idx": 133,
+      "features": [
+        6.3,
+        2.8,
+        5.1,
+        1.5
+      ],
+      "true_label": 2,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.7562
+    },
+    {
+      "sample_idx": 134,
+      "features": [
+        6.1,
+        2.6,
+        5.6,
+        1.4
+      ],
+      "true_label": 2,
+      "fpga_pred": 1,
+      "ref_pred": 1,
+      "latency_cycles": 6,
+      "rtt_ms": 1.9601
+    },
+    {
+      "sample_idx": 135,
+      "features": [
+        7.7,
+        3.0,
+        6.1,
+        2.3
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.0219
+    },
+    {
+      "sample_idx": 136,
+      "features": [
+        6.3,
+        3.4,
+        5.6,
+        2.4
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.5144
+    },
+    {
+      "sample_idx": 137,
+      "features": [
+        6.4,
+        3.1,
+        5.5,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.819
+    },
+    {
+      "sample_idx": 138,
+      "features": [
+        6.0,
+        3.0,
+        4.8,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.5214
+    },
+    {
+      "sample_idx": 139,
+      "features": [
+        6.9,
+        3.1,
+        5.4,
+        2.1
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.5299
+    },
+    {
+      "sample_idx": 140,
+      "features": [
+        6.7,
+        3.1,
+        5.6,
+        2.4
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6789
+    },
+    {
+      "sample_idx": 141,
+      "features": [
+        6.9,
+        3.1,
+        5.1,
+        2.3
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.1025
+    },
+    {
+      "sample_idx": 142,
+      "features": [
+        5.8,
+        2.7,
+        5.1,
+        1.9
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6806
+    },
+    {
+      "sample_idx": 143,
+      "features": [
+        6.8,
+        3.2,
+        5.9,
+        2.3
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2795
+    },
+    {
+      "sample_idx": 144,
+      "features": [
+        6.7,
+        3.3,
+        5.7,
+        2.5
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.2639
+    },
+    {
+      "sample_idx": 145,
+      "features": [
+        6.7,
+        3.0,
+        5.2,
+        2.3
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.5535
+    },
+    {
+      "sample_idx": 146,
+      "features": [
+        6.3,
+        2.5,
+        5.0,
+        1.9
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 50.5498
+    },
+    {
+      "sample_idx": 147,
+      "features": [
+        6.5,
+        3.0,
+        5.2,
+        2.0
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 1.6249
+    },
+    {
+      "sample_idx": 148,
+      "features": [
+        6.2,
+        3.4,
+        5.4,
+        2.3
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.3904
+    },
+    {
+      "sample_idx": 149,
+      "features": [
+        5.9,
+        3.0,
+        5.1,
+        1.8
+      ],
+      "true_label": 2,
+      "fpga_pred": 2,
+      "ref_pred": 2,
+      "latency_cycles": 6,
+      "rtt_ms": 2.4069
+    }
+  ]
+}

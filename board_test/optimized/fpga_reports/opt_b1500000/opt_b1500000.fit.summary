@@ -1,0 +1,20 @@
+Fitter Status : Successful - Sat Dec 19 16:17:08 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : opt_b1500000
+Top-level Entity Name : de2i150_top_opt
+Family : Cyclone IV GX
+Device : EP4CGX150DF31C7
+Timing Models : Final
+Total logic elements : 891 / 149,760 ( < 1 % )
+    Total combinational functions : 803 / 149,760 ( < 1 % )
+    Dedicated logic registers : 478 / 149,760 ( < 1 % )
+Total registers : 478
+Total pins : 55 / 508 ( 11 % )
+Total virtual pins : 0
+Total memory bits : 7,936 / 6,635,520 ( < 1 % )
+Embedded Multiplier 9-bit elements : 0 / 720 ( 0 % )
+Total GXB Receiver Channel PCS : 0 / 8 ( 0 % )
+Total GXB Receiver Channel PMA : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PCS : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PMA : 0 / 8 ( 0 % )
+Total PLLs : 0 / 8 ( 0 % )

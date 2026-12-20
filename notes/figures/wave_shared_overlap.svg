@@ -1,0 +1,134 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='980' height='422' viewBox='0 0 980 422'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='10' y='24' font-family='Segoe UI, Arial, sans-serif' font-size='15' font-weight='600' fill='#191919'>iris_svm_shared, OVERLAP=1: next sample accepted in MUL2 (latency 6, II 3)</text>
+<line x1='200.0' y1='50' x2='200.0' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='229.2' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c-1</text>
+<line x1='258.5' y1='50' x2='258.5' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='287.7' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c0</text>
+<line x1='316.9' y1='50' x2='316.9' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='346.2' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c1</text>
+<line x1='375.4' y1='50' x2='375.4' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='404.6' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c2</text>
+<line x1='433.8' y1='50' x2='433.8' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='463.1' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c3</text>
+<line x1='492.3' y1='50' x2='492.3' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='521.5' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c4</text>
+<line x1='550.8' y1='50' x2='550.8' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='580.0' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c5</text>
+<line x1='609.2' y1='50' x2='609.2' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='638.5' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c6</text>
+<line x1='667.7' y1='50' x2='667.7' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='696.9' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c7</text>
+<line x1='726.2' y1='50' x2='726.2' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='755.4' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c8</text>
+<line x1='784.6' y1='50' x2='784.6' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='813.8' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c9</text>
+<line x1='843.1' y1='50' x2='843.1' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='872.3' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c10</text>
+<line x1='901.5' y1='50' x2='901.5' y2='392' stroke='#e5e5e5' stroke-width='1'/>
+<text x='930.8' y='46' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#666666'>c11</text>
+<text x='188' y='76' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>clk</text>
+<path d='M200.0,63.0 L229.2,63.0 L229.2,81.0 L258.5,81.0 L258.5,63.0 L287.7,63.0 L287.7,81.0 L316.9,81.0 L316.9,63.0 L346.2,63.0 L346.2,81.0 L375.4,81.0 L375.4,63.0 L404.6,63.0 L404.6,81.0 L433.8,81.0 L433.8,63.0 L463.1,63.0 L463.1,81.0 L492.3,81.0 L492.3,63.0 L521.5,63.0 L521.5,81.0 L550.8,81.0 L550.8,63.0 L580.0,63.0 L580.0,81.0 L609.2,81.0 L609.2,63.0 L638.5,63.0 L638.5,81.0 L667.7,81.0 L667.7,63.0 L696.9,63.0 L696.9,81.0 L726.2,81.0 L726.2,63.0 L755.4,63.0 L755.4,81.0 L784.6,81.0 L784.6,63.0 L813.8,63.0 L813.8,81.0 L843.1,81.0 L843.1,63.0 L872.3,63.0 L872.3,81.0 L901.5,81.0 L901.5,63.0 L930.8,63.0 L930.8,81.0 L960.0,81.0' fill='none' stroke='#666666' stroke-width='1.2'/>
+<text x='188' y='106' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>valid_in</text>
+<path d='M200.0,111.0 L287.7,111.0 L287.7,93.0 L960.0,93.0' fill='none' stroke='#257de0' stroke-width='2'/>
+<text x='188' y='136' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>ready_in</text>
+<path d='M200.0,123.0 L316.9,123.0 L316.9,141.0 L433.8,141.0 L433.8,123.0 L492.3,123.0 L492.3,141.0 L609.2,141.0 L609.2,123.0 L667.7,123.0 L667.7,141.0 L784.6,141.0 L784.6,123.0 L843.1,123.0 L843.1,141.0 L960.0,141.0' fill='none' stroke='#257de0' stroke-width='2'/>
+<text x='188' y='166' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>controller state</text>
+<path d='M200.0,162.0 L204.0,153.0 L312.9,153.0 L316.9,162.0 L312.9,171.0 L204.0,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='258.5' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>IDLE</text>
+<path d='M316.9,162.0 L320.9,153.0 L371.4,153.0 L375.4,162.0 L371.4,171.0 L320.9,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='346.2' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL0</text>
+<path d='M375.4,162.0 L379.4,153.0 L429.8,153.0 L433.8,162.0 L429.8,171.0 L379.4,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='404.6' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL1</text>
+<path d='M433.8,162.0 L437.8,153.0 L488.3,153.0 L492.3,162.0 L488.3,171.0 L437.8,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='463.1' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL2</text>
+<path d='M492.3,162.0 L496.3,153.0 L546.8,153.0 L550.8,162.0 L546.8,171.0 L496.3,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='521.5' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL0</text>
+<path d='M550.8,162.0 L554.8,153.0 L605.2,153.0 L609.2,162.0 L605.2,171.0 L554.8,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='580.0' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL1</text>
+<path d='M609.2,162.0 L613.2,153.0 L663.7,153.0 L667.7,162.0 L663.7,171.0 L613.2,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='638.5' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL2</text>
+<path d='M667.7,162.0 L671.7,153.0 L722.2,153.0 L726.2,162.0 L722.2,171.0 L671.7,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='696.9' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL0</text>
+<path d='M726.2,162.0 L730.2,153.0 L780.6,153.0 L784.6,162.0 L780.6,171.0 L730.2,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='755.4' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL1</text>
+<path d='M784.6,162.0 L788.6,153.0 L839.1,153.0 L843.1,162.0 L839.1,171.0 L788.6,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='813.8' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL2</text>
+<path d='M843.1,162.0 L847.1,153.0 L897.5,153.0 L901.5,162.0 L897.5,171.0 L847.1,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='872.3' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL0</text>
+<path d='M901.5,162.0 L905.5,153.0 L956.0,153.0 L960.0,162.0 L956.0,171.0 L905.5,171.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='930.8' y='166.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>MUL1</text>
+<text x='188' y='196' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>cls (ROM select)</text>
+<path d='M200.0,192.0 L204.0,183.0 L371.4,183.0 L375.4,192.0 L371.4,201.0 L204.0,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='287.7' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M375.4,192.0 L379.4,183.0 L429.8,183.0 L433.8,192.0 L429.8,201.0 L379.4,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='404.6' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M433.8,192.0 L437.8,183.0 L488.3,183.0 L492.3,192.0 L488.3,201.0 L437.8,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='463.1' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M492.3,192.0 L496.3,183.0 L546.8,183.0 L550.8,192.0 L546.8,201.0 L496.3,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='521.5' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M550.8,192.0 L554.8,183.0 L605.2,183.0 L609.2,192.0 L605.2,201.0 L554.8,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='580.0' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M609.2,192.0 L613.2,183.0 L663.7,183.0 L667.7,192.0 L663.7,201.0 L613.2,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='638.5' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M667.7,192.0 L671.7,183.0 L722.2,183.0 L726.2,192.0 L722.2,201.0 L671.7,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='696.9' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M726.2,192.0 L730.2,183.0 L780.6,183.0 L784.6,192.0 L780.6,201.0 L730.2,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='755.4' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M784.6,192.0 L788.6,183.0 L839.1,183.0 L843.1,192.0 L839.1,201.0 L788.6,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='813.8' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M843.1,192.0 L847.1,183.0 L897.5,183.0 L901.5,192.0 L897.5,201.0 L847.1,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='872.3' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M901.5,192.0 L905.5,183.0 L956.0,183.0 L960.0,192.0 L956.0,201.0 L905.5,201.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='930.8' y='196.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<text x='188' y='226' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>m_valid</text>
+<path d='M200.0,231.0 L375.4,231.0 L375.4,213.0 L960.0,213.0' fill='none' stroke='#257de0' stroke-width='2'/>
+<text x='188' y='256' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>m_cls (products of)</text>
+<path d='M200.0,252.0 L204.0,243.0 L429.8,243.0 L433.8,252.0 L429.8,261.0 L204.0,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='316.9' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M433.8,252.0 L437.8,243.0 L488.3,243.0 L492.3,252.0 L488.3,261.0 L437.8,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='463.1' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M492.3,252.0 L496.3,243.0 L546.8,243.0 L550.8,252.0 L546.8,261.0 L496.3,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='521.5' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M550.8,252.0 L554.8,243.0 L605.2,243.0 L609.2,252.0 L605.2,261.0 L554.8,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='580.0' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M609.2,252.0 L613.2,243.0 L663.7,243.0 L667.7,252.0 L663.7,261.0 L613.2,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='638.5' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M667.7,252.0 L671.7,243.0 L722.2,243.0 L726.2,252.0 L722.2,261.0 L671.7,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='696.9' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M726.2,252.0 L730.2,243.0 L780.6,243.0 L784.6,252.0 L780.6,261.0 L730.2,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='755.4' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M784.6,252.0 L788.6,243.0 L839.1,243.0 L843.1,252.0 L839.1,261.0 L788.6,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='813.8' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M843.1,252.0 L847.1,243.0 L897.5,243.0 L901.5,252.0 L897.5,261.0 L847.1,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='872.3' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M901.5,252.0 L905.5,243.0 L956.0,243.0 L960.0,252.0 L956.0,261.0 L905.5,261.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='930.8' y='256.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<text x='188' y='286' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>a_valid</text>
+<path d='M200.0,291.0 L433.8,291.0 L433.8,273.0 L960.0,273.0' fill='none' stroke='#257de0' stroke-width='2'/>
+<text x='188' y='316' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>a_cls (sum of)</text>
+<path d='M200.0,312.0 L204.0,303.0 L488.3,303.0 L492.3,312.0 L488.3,321.0 L204.0,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='346.2' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M492.3,312.0 L496.3,303.0 L546.8,303.0 L550.8,312.0 L546.8,321.0 L496.3,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='521.5' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M550.8,312.0 L554.8,303.0 L605.2,303.0 L609.2,312.0 L605.2,321.0 L554.8,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='580.0' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M609.2,312.0 L613.2,303.0 L663.7,303.0 L667.7,312.0 L663.7,321.0 L613.2,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='638.5' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M667.7,312.0 L671.7,303.0 L722.2,303.0 L726.2,312.0 L722.2,321.0 L671.7,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='696.9' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M726.2,312.0 L730.2,303.0 L780.6,303.0 L784.6,312.0 L780.6,321.0 L730.2,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='755.4' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<path d='M784.6,312.0 L788.6,303.0 L839.1,303.0 L843.1,312.0 L839.1,321.0 L788.6,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='813.8' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<path d='M843.1,312.0 L847.1,303.0 L897.5,303.0 L901.5,312.0 L897.5,321.0 L847.1,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='872.3' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>1</text>
+<path d='M901.5,312.0 L905.5,303.0 L956.0,303.0 L960.0,312.0 L956.0,321.0 L905.5,321.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='930.8' y='316.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>2</text>
+<text x='188' y='346' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>valid_out</text>
+<path d='M200.0,351.0 L609.2,351.0 L609.2,333.0 L667.7,333.0 L667.7,351.0 L784.6,351.0 L784.6,333.0 L843.1,333.0 L843.1,351.0 L960.0,351.0' fill='none' stroke='#257de0' stroke-width='2'/>
+<text x='188' y='376' font-family='Segoe UI, Arial, sans-serif' font-size='12' text-anchor='end' fill='#191919'>pred_class</text>
+<path d='M200.0,372.0 L204.0,363.0 L956.0,363.0 L960.0,372.0 L956.0,381.0 L204.0,381.0 Z' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='580.0' y='376.0' font-family='Segoe UI, Arial, sans-serif' font-size='11' text-anchor='middle' fill='#191919'>0</text>
+<text x='10' y='420' font-family='Segoe UI, Arial, sans-serif' font-size='10' fill='#666666'>Source: ModelSim simulation, test core_shared_q4_12 (sim/wave/wave_shared_overlap.vcd)</text>
+</svg>

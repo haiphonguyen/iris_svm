@@ -1,0 +1,627 @@
+{
+  "device_capacity": {
+    "device": "EP4CGX150DF31C7",
+    "family": "Cyclone IV GX",
+    "total_les": 149760,
+    "embedded_mult_9bit": 720,
+    "memory_bits": 6635520,
+    "m9k_blocks": 720,
+    "total_pins": 475,
+    "total_plls": 8
+  },
+  "board_builds": {
+    "board_de2i_150_gpio_uart_parallel_q4_12": {
+      "name": "board_de2i_150_gpio_uart_parallel_q4_12",
+      "pow_exit_code": 0,
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 18:26:12 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 2305,
+        "comb_functions": 2149,
+        "dedicated_registers": 849,
+        "total_registers": 849,
+        "total_pins": 55,
+        "total_memory_bits": 11008,
+        "embedded_mult_9bit": 0,
+        "total_plls": 0,
+        "m9k_blocks": 2
+      },
+      "hierarchy": {
+        "svm_core": {
+          "les": 1512,
+          "regs": 415,
+          "dsp_9bit": 0,
+          "m9ks": 0,
+          "mem_bits": 0
+        },
+        "uart_rx_tx": {
+          "les": 154,
+          "regs": 74,
+          "dsp_9bit": 0,
+          "m9ks": 0,
+          "mem_bits": 0
+        },
+        "bist_rom_m9k": {
+          "les": 0,
+          "regs": 0,
+          "dsp_9bit": 0,
+          "m9ks": 2,
+          "mem_bits": 11008
+        },
+        "hex7seg": {
+          "les": 36,
+          "regs": 0,
+          "dsp_9bit": 0,
+          "m9ks": 0,
+          "mem_bits": 0
+        },
+        "top_control_glue": {
+          "les": 603,
+          "regs": 360,
+          "dsp_9bit": 0,
+          "m9ks": 0,
+          "mem_bits": 0
+        }
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 54.25,
+        "slow_0c_fmax_mhz": 59.04,
+        "slow_85c_setup_ns": 1.567,
+        "slow_0c_setup_ns": 3.063,
+        "fast_0c_setup_ns": 9.312,
+        "slow_85c_hold_ns": 0.392,
+        "slow_0c_hold_ns": 0.344,
+        "fast_0c_hold_ns": 0.175,
+        "worst_setup_slack_ns": 1.567,
+        "worst_hold_slack_ns": 0.175,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 175.54,
+        "core_dynamic_mw": 16.88,
+        "core_static_mw": 118.84,
+        "io_thermal_mw": 39.82,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 1.539,
+        "mult9_pct": 0.0,
+        "mem_bits_pct": 0.166,
+        "pins_pct": 11.579
+      },
+      "efficiency": {
+        "latency_cycles": 3,
+        "ii_cycles": 1,
+        "latency_ns_50mhz": 60.0,
+        "throughput_50mhz_msps": 50.0,
+        "throughput_fmax_msps": 54.25,
+        "throughput_per_le_ksps": 21.692,
+        "area_delay_product_le_ns": 138300.0,
+        "dynamic_energy_per_sample_pj": 337.6,
+        "total_energy_per_sample_nj": 3.511,
+        "power_efficiency_msps_per_mw_dyn": 2.962
+      }
+    },
+    "board_de2i_150_gpio_uart_shared4_q4_12": {
+      "name": "board_de2i_150_gpio_uart_shared4_q4_12",
+      "pow_exit_code": 0,
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 18:27:03 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 1185,
+        "comb_functions": 949,
+        "dedicated_registers": 609,
+        "total_registers": 609,
+        "total_pins": 55,
+        "total_memory_bits": 11008,
+        "embedded_mult_9bit": 8,
+        "total_plls": 0,
+        "m9k_blocks": 2
+      },
+      "hierarchy": {
+        "svm_core": {
+          "les": 391,
+          "regs": 175,
+          "dsp_9bit": 8,
+          "m9ks": 0,
+          "mem_bits": 0
+        },
+        "uart_rx_tx": {
+          "les": 155,
+          "regs": 74,
+          "dsp_9bit": 0,
+          "m9ks": 0,
+          "mem_bits": 0
+        },
+        "bist_rom_m9k": {
+          "les": 0,
+          "regs": 0,
+          "dsp_9bit": 0,
+          "m9ks": 2,
+          "mem_bits": 11008
+        },
+        "hex7seg": {
+          "les": 36,
+          "regs": 0,
+          "dsp_9bit": 0,
+          "m9ks": 0,
+          "mem_bits": 0
+        },
+        "top_control_glue": {
+          "les": 604,
+          "regs": 360,
+          "dsp_9bit": 0,
+          "m9ks": 0,
+          "mem_bits": 0
+        }
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 54.08,
+        "slow_0c_fmax_mhz": 58.97,
+        "slow_85c_setup_ns": 1.509,
+        "slow_0c_setup_ns": 3.043,
+        "fast_0c_setup_ns": 9.295,
+        "slow_85c_hold_ns": 0.392,
+        "slow_0c_hold_ns": 0.343,
+        "fast_0c_hold_ns": 0.174,
+        "worst_setup_slack_ns": 1.509,
+        "worst_hold_slack_ns": 0.174,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 174.69,
+        "core_dynamic_mw": 13.37,
+        "core_static_mw": 118.81,
+        "io_thermal_mw": 42.5,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 0.791,
+        "mult9_pct": 1.111,
+        "mem_bits_pct": 0.166,
+        "pins_pct": 11.579
+      },
+      "efficiency": {
+        "latency_cycles": 6,
+        "ii_cycles": 6,
+        "latency_ns_50mhz": 120.0,
+        "throughput_50mhz_msps": 8.333,
+        "throughput_fmax_msps": 9.013,
+        "throughput_per_le_ksps": 7.032,
+        "area_delay_product_le_ns": 142200.0,
+        "dynamic_energy_per_sample_pj": 1604.4,
+        "total_energy_per_sample_nj": 20.963,
+        "power_efficiency_msps_per_mw_dyn": 0.623
+      }
+    }
+  },
+  "core_sweep": {
+    "core_parallel_q4_4": {
+      "name": "core_parallel_q4_4",
+      "arch_mode": 0,
+      "bit_width": 8,
+      "status": "PASS",
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 19:16:30 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 448,
+        "comb_functions": 379,
+        "dedicated_registers": 253,
+        "total_registers": 253,
+        "total_pins": 17,
+        "total_memory_bits": 0,
+        "embedded_mult_9bit": 0,
+        "total_plls": 0,
+        "m9k_blocks": 0
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 85.2,
+        "slow_0c_fmax_mhz": 92.17,
+        "slow_85c_setup_ns": 8.263,
+        "slow_0c_setup_ns": 9.15,
+        "fast_0c_setup_ns": 12.633,
+        "slow_85c_hold_ns": 0.416,
+        "slow_0c_hold_ns": 0.382,
+        "fast_0c_hold_ns": 0.182,
+        "worst_setup_slack_ns": 8.263,
+        "worst_hold_slack_ns": 0.182,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 136.92,
+        "core_dynamic_mw": 4.8,
+        "core_static_mw": 118.71,
+        "io_thermal_mw": 13.41,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 0.299,
+        "mult9_pct": 0.0,
+        "mem_bits_pct": 0.0,
+        "pins_pct": 3.579
+      },
+      "efficiency": {
+        "latency_cycles": 3,
+        "ii_cycles": 1,
+        "latency_ns_50mhz": 60.0,
+        "throughput_50mhz_msps": 50.0,
+        "throughput_fmax_msps": 85.2,
+        "throughput_per_le_ksps": 111.607,
+        "area_delay_product_le_ns": 26880.0,
+        "dynamic_energy_per_sample_pj": 96.0,
+        "total_energy_per_sample_nj": 2.738,
+        "power_efficiency_msps_per_mw_dyn": 10.417
+      }
+    },
+    "core_parallel_q4_8": {
+      "name": "core_parallel_q4_8",
+      "arch_mode": 0,
+      "bit_width": 12,
+      "status": "PASS",
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 19:18:41 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 893,
+        "comb_functions": 826,
+        "dedicated_registers": 420,
+        "total_registers": 420,
+        "total_pins": 17,
+        "total_memory_bits": 0,
+        "embedded_mult_9bit": 0,
+        "total_plls": 0,
+        "m9k_blocks": 0
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 84.04,
+        "slow_0c_fmax_mhz": 90.77,
+        "slow_85c_setup_ns": 8.101,
+        "slow_0c_setup_ns": 8.983,
+        "fast_0c_setup_ns": 12.522,
+        "slow_85c_hold_ns": 0.415,
+        "slow_0c_hold_ns": 0.382,
+        "fast_0c_hold_ns": 0.18,
+        "worst_setup_slack_ns": 8.101,
+        "worst_hold_slack_ns": 0.18,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 135.58,
+        "core_dynamic_mw": 4.24,
+        "core_static_mw": 118.72,
+        "io_thermal_mw": 12.62,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 0.596,
+        "mult9_pct": 0.0,
+        "mem_bits_pct": 0.0,
+        "pins_pct": 3.579
+      },
+      "efficiency": {
+        "latency_cycles": 3,
+        "ii_cycles": 1,
+        "latency_ns_50mhz": 60.0,
+        "throughput_50mhz_msps": 50.0,
+        "throughput_fmax_msps": 84.04,
+        "throughput_per_le_ksps": 55.991,
+        "area_delay_product_le_ns": 53580.0,
+        "dynamic_energy_per_sample_pj": 84.8,
+        "total_energy_per_sample_nj": 2.712,
+        "power_efficiency_msps_per_mw_dyn": 11.792
+      }
+    },
+    "core_parallel_q4_12": {
+      "name": "core_parallel_q4_12",
+      "arch_mode": 0,
+      "bit_width": 16,
+      "status": "PASS",
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 19:19:41 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 1627,
+        "comb_functions": 1551,
+        "dedicated_registers": 583,
+        "total_registers": 583,
+        "total_pins": 17,
+        "total_memory_bits": 0,
+        "embedded_mult_9bit": 0,
+        "total_plls": 0,
+        "m9k_blocks": 0
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 81.68,
+        "slow_0c_fmax_mhz": 88.32,
+        "slow_85c_setup_ns": 7.757,
+        "slow_0c_setup_ns": 8.677,
+        "fast_0c_setup_ns": 12.378,
+        "slow_85c_hold_ns": 0.416,
+        "slow_0c_hold_ns": 0.38,
+        "fast_0c_hold_ns": 0.181,
+        "worst_setup_slack_ns": 7.757,
+        "worst_hold_slack_ns": 0.181,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 142.25,
+        "core_dynamic_mw": 8.52,
+        "core_static_mw": 118.77,
+        "io_thermal_mw": 14.96,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 1.086,
+        "mult9_pct": 0.0,
+        "mem_bits_pct": 0.0,
+        "pins_pct": 3.579
+      },
+      "efficiency": {
+        "latency_cycles": 3,
+        "ii_cycles": 1,
+        "latency_ns_50mhz": 60.0,
+        "throughput_50mhz_msps": 50.0,
+        "throughput_fmax_msps": 81.68,
+        "throughput_per_le_ksps": 30.731,
+        "area_delay_product_le_ns": 97620.0,
+        "dynamic_energy_per_sample_pj": 170.4,
+        "total_energy_per_sample_nj": 2.845,
+        "power_efficiency_msps_per_mw_dyn": 5.869
+      }
+    },
+    "core_shared4_q4_4": {
+      "name": "core_shared4_q4_4",
+      "arch_mode": 1,
+      "bit_width": 8,
+      "status": "PASS",
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 19:20:37 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 319,
+        "comb_functions": 217,
+        "dedicated_registers": 199,
+        "total_registers": 199,
+        "total_pins": 17,
+        "total_memory_bits": 0,
+        "embedded_mult_9bit": 3,
+        "total_plls": 0,
+        "m9k_blocks": 0
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 88.62,
+        "slow_0c_fmax_mhz": 95.73,
+        "slow_85c_setup_ns": 8.716,
+        "slow_0c_setup_ns": 9.554,
+        "fast_0c_setup_ns": 12.993,
+        "slow_85c_hold_ns": 0.393,
+        "slow_0c_hold_ns": 0.345,
+        "fast_0c_hold_ns": 0.176,
+        "worst_setup_slack_ns": 8.716,
+        "worst_hold_slack_ns": 0.176,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 135.44,
+        "core_dynamic_mw": 4.29,
+        "core_static_mw": 118.7,
+        "io_thermal_mw": 12.45,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 0.213,
+        "mult9_pct": 0.417,
+        "mem_bits_pct": 0.0,
+        "pins_pct": 3.579
+      },
+      "efficiency": {
+        "latency_cycles": 6,
+        "ii_cycles": 6,
+        "latency_ns_50mhz": 120.0,
+        "throughput_50mhz_msps": 8.333,
+        "throughput_fmax_msps": 14.77,
+        "throughput_per_le_ksps": 26.123,
+        "area_delay_product_le_ns": 38280.0,
+        "dynamic_energy_per_sample_pj": 514.8,
+        "total_energy_per_sample_nj": 16.253,
+        "power_efficiency_msps_per_mw_dyn": 1.943
+      }
+    },
+    "core_shared4_q4_8": {
+      "name": "core_shared4_q4_8",
+      "arch_mode": 1,
+      "bit_width": 12,
+      "status": "PASS",
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 19:21:27 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 429,
+        "comb_functions": 267,
+        "dedicated_registers": 267,
+        "total_registers": 267,
+        "total_pins": 17,
+        "total_memory_bits": 0,
+        "embedded_mult_9bit": 8,
+        "total_plls": 0,
+        "m9k_blocks": 0
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 96.84,
+        "slow_0c_fmax_mhz": 104.6,
+        "slow_85c_setup_ns": 9.674,
+        "slow_0c_setup_ns": 10.44,
+        "fast_0c_setup_ns": 13.539,
+        "slow_85c_hold_ns": 0.392,
+        "slow_0c_hold_ns": 0.344,
+        "fast_0c_hold_ns": 0.174,
+        "worst_setup_slack_ns": 9.674,
+        "worst_hold_slack_ns": 0.174,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 141.1,
+        "core_dynamic_mw": 5.68,
+        "core_static_mw": 118.72,
+        "io_thermal_mw": 16.7,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 0.286,
+        "mult9_pct": 1.111,
+        "mem_bits_pct": 0.0,
+        "pins_pct": 3.579
+      },
+      "efficiency": {
+        "latency_cycles": 6,
+        "ii_cycles": 6,
+        "latency_ns_50mhz": 120.0,
+        "throughput_50mhz_msps": 8.333,
+        "throughput_fmax_msps": 16.14,
+        "throughput_per_le_ksps": 19.425,
+        "area_delay_product_le_ns": 51480.0,
+        "dynamic_energy_per_sample_pj": 681.6,
+        "total_energy_per_sample_nj": 16.932,
+        "power_efficiency_msps_per_mw_dyn": 1.467
+      }
+    },
+    "core_shared4_q4_12": {
+      "name": "core_shared4_q4_12",
+      "arch_mode": 1,
+      "bit_width": 16,
+      "status": "PASS",
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 19:22:18 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 572,
+        "comb_functions": 357,
+        "dedicated_registers": 347,
+        "total_registers": 347,
+        "total_pins": 17,
+        "total_memory_bits": 0,
+        "embedded_mult_9bit": 8,
+        "total_plls": 0,
+        "m9k_blocks": 0
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 77.06,
+        "slow_0c_fmax_mhz": 84.74,
+        "slow_85c_setup_ns": 7.023,
+        "slow_0c_setup_ns": 8.199,
+        "fast_0c_setup_ns": 11.816,
+        "slow_85c_hold_ns": 0.394,
+        "slow_0c_hold_ns": 0.346,
+        "fast_0c_hold_ns": 0.176,
+        "worst_setup_slack_ns": 7.023,
+        "worst_hold_slack_ns": 0.176,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 141.81,
+        "core_dynamic_mw": 6.39,
+        "core_static_mw": 118.72,
+        "io_thermal_mw": 16.7,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 0.382,
+        "mult9_pct": 1.111,
+        "mem_bits_pct": 0.0,
+        "pins_pct": 3.579
+      },
+      "efficiency": {
+        "latency_cycles": 6,
+        "ii_cycles": 6,
+        "latency_ns_50mhz": 120.0,
+        "throughput_50mhz_msps": 8.333,
+        "throughput_fmax_msps": 12.843,
+        "throughput_per_le_ksps": 14.569,
+        "area_delay_product_le_ns": 68640.0,
+        "dynamic_energy_per_sample_pj": 766.8,
+        "total_energy_per_sample_nj": 17.017,
+        "power_efficiency_msps_per_mw_dyn": 1.304
+      }
+    },
+    "core_unfolded_q4_12": {
+      "name": "core_unfolded_q4_12",
+      "arch_mode": 2,
+      "bit_width": 16,
+      "status": "PASS",
+      "fit": {
+        "fitter_status": "Successful - Tue Dec 15 19:23:17 2026",
+        "device": "EP4CGX150DF31C7",
+        "total_les": 1909,
+        "comb_functions": 1829,
+        "dedicated_registers": 642,
+        "total_registers": 642,
+        "total_pins": 17,
+        "total_memory_bits": 0,
+        "embedded_mult_9bit": 8,
+        "total_plls": 0,
+        "m9k_blocks": 0
+      },
+      "timing": {
+        "slow_85c_fmax_mhz": 78.65,
+        "slow_0c_fmax_mhz": 85.05,
+        "slow_85c_setup_ns": 7.285,
+        "slow_0c_setup_ns": 8.242,
+        "fast_0c_setup_ns": 12.037,
+        "slow_85c_hold_ns": 0.415,
+        "slow_0c_hold_ns": 0.38,
+        "fast_0c_hold_ns": 0.18,
+        "worst_setup_slack_ns": 7.285,
+        "worst_hold_slack_ns": 0.18,
+        "timing_met_50mhz": true,
+        "fully_constrained": true,
+        "critical_path_85c": {}
+      },
+      "power": {
+        "total_thermal_mw": 140.54,
+        "core_dynamic_mw": 6.53,
+        "core_static_mw": 118.76,
+        "io_thermal_mw": 15.25,
+        "confidence": "Low: user provided insufficient toggle rate data"
+      },
+      "utilization_pct": {
+        "les_pct": 1.275,
+        "mult9_pct": 1.111,
+        "mem_bits_pct": 0.0,
+        "pins_pct": 3.579
+      },
+      "efficiency": {
+        "latency_cycles": 5,
+        "ii_cycles": 1,
+        "latency_ns_50mhz": 100.0,
+        "throughput_50mhz_msps": 50.0,
+        "throughput_fmax_msps": 78.65,
+        "throughput_per_le_ksps": 26.192,
+        "area_delay_product_le_ns": 190900.0,
+        "dynamic_energy_per_sample_pj": 130.6,
+        "total_energy_per_sample_nj": 2.811,
+        "power_efficiency_msps_per_mw_dyn": 7.657
+      }
+    }
+  },
+  "cpu_benchmark": {
+    "cpu_platform": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "sklearn_single_sample_us": 293.077,
+    "sklearn_batch150_per_sample_us": 1.84,
+    "numpy_folded_single_us": 4.29,
+    "fpga_parallel_speedup_vs_sklearn_single": 4884.6,
+    "fpga_shared4_speedup_vs_sklearn_single": 2442.3,
+    "fpga_parallel_speedup_vs_numpy_single": 71.5,
+    "fpga_shared4_speedup_vs_numpy_single": 35.7
+  }
+}

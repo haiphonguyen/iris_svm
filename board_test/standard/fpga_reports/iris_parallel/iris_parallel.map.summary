@@ -1,0 +1,18 @@
+Analysis & Synthesis Status : Successful - Sat Dec 19 16:07:09 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : iris_parallel
+Top-level Entity Name : de2i150_top
+Family : Cyclone IV GX
+Total logic elements : 2,223
+    Total combinational functions : 2,031
+    Dedicated logic registers : 847
+Total registers : 847
+Total pins : 55
+Total virtual pins : 0
+Total memory bits : 11,008
+Embedded Multiplier 9-bit elements : 0
+Total GXB Receiver Channel PCS : 0
+Total GXB Receiver Channel PMA : 0
+Total GXB Transmitter Channel PCS : 0
+Total GXB Transmitter Channel PMA : 0
+Total PLLs : 0

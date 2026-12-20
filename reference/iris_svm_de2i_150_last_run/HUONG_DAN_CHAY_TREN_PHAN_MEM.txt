@@ -1,0 +1,33 @@
+================================================================================
+HUONG DAN CHAY IRIS SVM TREN DE2i-150 (USB BLASTER + USB-TO-UART TTL 3.3V)
+================================================================================
+0. CHUAN BI & DAU 3 DAY USB-TO-UART TTL 3.3V VAO THANH GPIO (JP3):
+   - Giai nen vao thu muc KHONG DAU, vi du: C:\iris_svm_de2i_150_uart
+   - Bat POWER=ON, SW19 (RUN/PROG)=RUN, JP2 mac dinh (1-2), cam cap USB Blaster.
+   - Noi dung 3 soi day tu module USB-UART 3.3V (CP2102/CH340/FT232) vao JP3:
+       * Pin 1  (hang 1 trai, GPIO[0] = PIN_G16, FPGA RX) <-- TXD cua USB-UART 3.3V
+       * Pin 2  (hang 1 phai, GPIO[1] = PIN_F17, FPGA TX) --> RXD cua USB-UART 3.3V
+       * Pin 12 (hang 6 phai, GND)                        <-> GND cua USB-UART 3.3V
+       ! CANH BAO: Pin 11 (hang 6 trai) la 5V - KHONG CAM! KHONG noi VCC/5V/3.3V!
+   - (Neu dung cap DB9 RS-232 9 chan: dung .sof trong quartus\output_files\if_using_db9_rs232\)
+
+1. NAP FILE .SOF TRONG QUARTUS PRIME LITE 25.1std:
+   - Tools -> Programmer -> Hardware Setup -> USB-Blaster -> Close -> Mode=JTAG.
+   - Add File -> chon trong quartus\output_files\:
+       * board_de2i_150_gpio_uart_parallel_q4_12.sof (Parallel 12-MAC, 60 ns)
+       * board_de2i_150_gpio_uart_shared4_q4_12.sof  (Shared 4-MAC, 120 ns)
+   - Tich Program/Configure o dong EP4CGX150DF31 -> bam Start -> 100% Successful.
+
+2. CHAY PC DEMO UART & TU DONG XUAT 3 FIGURE (100% GIAO DIEN):
+   - Tren DE2i-150: Gat SW[4]=0 (XUONG) va SW[0]=0 (XUONG), bam KEY[0] Reset.
+   - Nhay dup chuot vao: >>> OPEN_PC_DEMO_UART.bat <<<
+   - Chon "Real DE2i-150 Board (COM Port)" + cong COMx -> bam:
+       * "Run Held-Out Test Set (30 Samples)" -> 90.00% (27/30), Mismatches = 0
+       * "Run Full Iris Dataset (150 Samples)" -> 94.67% (142/150), Mismatches = 0
+   - Bam "Open Exported Figures Folder" de lay 3 bieu do (fig1/fig2/fig3) + report!
+
+3. CHE DO BIST TREN CHIP (KHONG CAN PC):
+   - SW[4]=1, SW[5]=0, SW[3]=0 -> bam KEY[1] -> HEX3..0="P 1 4 2", LEDR=150.
+   - SW[4]=1, SW[5]=1, SW[3]=0 -> bam KEY[1] -> HEX3..0="P 0 2 7", LEDR=30.
+   - Giu SW[4]=1, gat SW[3]=1  -> HEX3..0="L - 0 3" (Parallel) / "L - 0 6" (Shared4).
+================================================================================

@@ -1,0 +1,44 @@
+{
+  "sim_core_parallel.log": "PASS",
+  "sim_core_shared4.log": "PASS",
+  "sim_top_shared4.log": "PASS",
+  "sim_top_parallel_gui.log": "PASS",
+  "parallel": {
+    "architecture": "parallel",
+    "port": "COM3",
+    "mode": "REAL HARDWARE",
+    "seed": 20261215,
+    "expected_latency_cycles": 3,
+    "protocol_checks": [
+      "bad_checksum: PASS (silent reject and valid next frame)",
+      "partial_frame_timeout: PASS (silent reject and valid next frame)",
+      "non_header_noise: PASS (silent reject and valid next frame)"
+    ],
+    "sof_sha256": "618b95f09ccdf5d7f7e3bb4f28d2421a6968c5d93abd032f0c404d383bd17fd4",
+    "verdict": "PASS",
+    "valid_transactions": 1462,
+    "rtl_mismatches": 0,
+    "latency_errors": 0,
+    "pc_rtt_mean_ms": 3.557098837231641,
+    "pc_rtt_max_ms": 55.67590000009659
+  },
+  "shared4": {
+    "architecture": "shared4",
+    "port": "COM3",
+    "mode": "REAL HARDWARE",
+    "seed": 20261215,
+    "expected_latency_cycles": 6,
+    "protocol_checks": [
+      "bad_checksum: PASS (silent reject and valid next frame)",
+      "partial_frame_timeout: PASS (silent reject and valid next frame)",
+      "non_header_noise: PASS (silent reject and valid next frame)"
+    ],
+    "sof_sha256": "2ba4a108a68a54ba19da4bf41b1905deabc136906d2b5032ad9b8c49bae79492",
+    "verdict": "PASS",
+    "valid_transactions": 1462,
+    "rtl_mismatches": 0,
+    "latency_errors": 0,
+    "pc_rtt_mean_ms": 3.2712531463691787,
+    "pc_rtt_max_ms": 51.25419999967562
+  }
+}

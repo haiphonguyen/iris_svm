@@ -1,0 +1,28 @@
+iris_parallel    vectorless {'total': 148.69, 'core_dyn': 0.0, 'core_static': 118.77, 'io': 29.92, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_parallel    6.25%      {'total': 149.17, 'core_dyn': 0.0, 'core_static': 118.77, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_parallel    12.5%      {'total': 149.17, 'core_dyn': 0.0, 'core_static': 118.77, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_parallel    25%        {'total': 149.17, 'core_dyn': 0.0, 'core_static': 118.77, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_parallel    50%        {'total': 149.17, 'core_dyn': 0.0, 'core_static': 118.77, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_shared      vectorless {'total': 149.15, 'core_dyn': 0.0, 'core_static': 118.75, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_shared      6.25%      {'total': 149.15, 'core_dyn': 0.0, 'core_static': 118.75, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_shared      12.5%      {'total': 149.15, 'core_dyn': 0.0, 'core_static': 118.75, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_shared      25%        {'total': 149.15, 'core_dyn': 0.0, 'core_static': 118.75, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+iris_shared      50%        {'total': 149.15, 'core_dyn': 0.0, 'core_static': 118.75, 'io': 30.4, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_par_q4_12   vectorless {'total': 138.31, 'core_dyn': 8.92, 'core_static': 118.77, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_par_q4_12   6.25%      {'total': 142.13, 'core_dyn': 12.77, 'core_static': 118.74, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_par_q4_12   12.5%      {'total': 145.18, 'core_dyn': 15.81, 'core_static': 118.75, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_par_q4_12   25%        {'total': 151.28, 'core_dyn': 21.89, 'core_static': 118.76, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_par_q4_12   50%        {'total': 163.47, 'core_dyn': 34.06, 'core_static': 118.79, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_sh_q4_12    vectorless {'total': 136.06, 'core_dyn': 6.73, 'core_static': 118.71, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_sh_q4_12    6.25%      {'total': 135.6, 'core_dyn': 6.27, 'core_static': 118.71, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_sh_q4_12    12.5%      {'total': 137.02, 'core_dyn': 7.69, 'core_static': 118.71, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_sh_q4_12    25%        {'total': 139.87, 'core_dyn': 10.53, 'core_static': 118.72, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+core_sh_q4_12    50%        {'total': 145.56, 'core_dyn': 16.21, 'core_static': 118.73, 'io': 10.62, 'confidence': 'Low: user provided insufficient toggle rate data'}
+Traceback (most recent call last):
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\scripts\power_mtbf_analysis.py", line 80, in <module>
+    if rep else None,
+    
+  File "C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\scripts\power_mtbf_analysis.py", line 69, in main
+    qsf = RQ.QDIR / p["dir"] / "mtbf_parallel.qsf"
+                                   ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'

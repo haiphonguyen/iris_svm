@@ -1,0 +1,64 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 18:43:22 on Dec 20,2026
+vlog -work build/sim/lib/top_shared "+incdir+tb" "+incdir+rtl/generated/standard/q4_12" "+incdir+rtl/generated/standard/rom" rtl/standard/mul_unit.v rtl/standard/adder_tree4.v rtl/standard/argmax3.v rtl/standard/coef_rom.v rtl/standard/class_score.v rtl/standard/controller.v rtl/standard/iris_svm_parallel.v rtl/standard/iris_svm_shared.v rtl/common/sync_2ff.v rtl/common/reset_sync.v rtl/common/key_press.v rtl/common/uart_rx.v rtl/common/uart_tx.v rtl/standard/frame_parser.v rtl/common/resp_sender.v rtl/common/infer_ctrl.v rtl/common/demo_rom.v rtl/common/bist_rom.v rtl/common/bist_ctrl.v rtl/common/bin2dec.v rtl/common/hex7seg.v rtl/standard/de2i150_top.v tb/standard/tb_de2i150_top.v 
+-- Compiling module mul_unit
+-- Compiling module adder_tree4
+-- Compiling module argmax3
+-- Compiling module coef_rom
+-- Compiling module class_score
+-- Compiling module controller
+-- Compiling module iris_svm_parallel
+-- Compiling module iris_svm_shared
+-- Compiling module sync_2ff
+-- Compiling module reset_sync
+-- Compiling module key_press
+-- Compiling module uart_rx
+-- Compiling module uart_tx
+-- Compiling module frame_parser
+-- Compiling module resp_sender
+-- Compiling module infer_ctrl
+-- Compiling module demo_rom
+-- Compiling module bist_rom
+-- Compiling module bist_ctrl
+-- Compiling module bin2dec
+-- Compiling module hex7seg
+-- Compiling module de2i150_top
+-- Compiling module tb_de2i150_top
+
+Top level modules:
+	tb_de2i150_top
+End time: 18:43:22 on Dec 20,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -lib build/sim/lib/top_shared tb_de2i150_top -do "run -all; quit -f" -GEXP_LAT=6 -GARCH=1 
+# Start time: 18:43:23 on Dec 20,2026
+# Loading build/sim/lib/top_shared.tb_de2i150_top
+# Loading build/sim/lib/top_shared.de2i150_top
+# Loading build/sim/lib/top_shared.reset_sync
+# Loading build/sim/lib/top_shared.sync_2ff
+# Loading build/sim/lib/top_shared.key_press
+# Loading build/sim/lib/top_shared.demo_rom
+# Loading build/sim/lib/top_shared.uart_rx
+# Loading build/sim/lib/top_shared.frame_parser
+# Loading build/sim/lib/top_shared.bist_rom
+# Loading build/sim/lib/top_shared.bist_ctrl
+# Loading build/sim/lib/top_shared.infer_ctrl
+# Loading build/sim/lib/top_shared.resp_sender
+# Loading build/sim/lib/top_shared.uart_tx
+# Loading build/sim/lib/top_shared.bin2dec
+# Loading build/sim/lib/top_shared.hex7seg
+# Loading build/sim/lib/top_shared.iris_svm_shared
+# Loading build/sim/lib/top_shared.controller
+# Loading build/sim/lib/top_shared.coef_rom
+# Loading build/sim/lib/top_shared.mul_unit
+# Loading build/sim/lib/top_shared.adder_tree4
+# Loading build/sim/lib/top_shared.argmax3
+# run -all
+# PASS: tb_de2i150_top 2156 checks, 0 errors
+# ** Note: $finish    : tb/standard/tb_de2i150_top.v(346)
+#    Time: 8000920 ns  Iteration: 1  Instance: /tb_de2i150_top
+# End time: 18:43:27 on Dec 20,2026, Elapsed time: 0:00:04
+# Errors: 0, Warnings: 0

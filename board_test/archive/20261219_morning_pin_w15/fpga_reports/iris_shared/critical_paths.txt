@@ -1,0 +1,166 @@
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Worst setup paths                                                                                                                                                                                       ;
++-------+----------------------------------------------------------+----------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                ; To Node                                                        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------------------------------------------------+----------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 6.915 ; iris_svm_shared:g_shared.u_core|adder_tree4:u_add|sum[0] ; iris_svm_shared:g_shared.u_core|argmax3:u_argmax|pred_class[0] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.076     ; 13.007     ;
+; 6.918 ; iris_svm_shared:g_shared.u_core|adder_tree4:u_add|sum[0] ; iris_svm_shared:g_shared.u_core|argmax3:u_argmax|pred_class[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.076     ; 13.004     ;
+; 7.088 ; iris_svm_shared:g_shared.u_core|adder_tree4:u_add|sum[1] ; iris_svm_shared:g_shared.u_core|argmax3:u_argmax|pred_class[0] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.076     ; 12.834     ;
++-------+----------------------------------------------------------+----------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 1 setup paths (0 violated).  Worst case slack is 6.915 
+
+Tcl Command:
+    report_timing -append -setup -file output_files/critical_paths.txt -panel_name {Worst setup path, detail} -npaths 1 -detail path_only
+
+Options:
+    -setup 
+    -npaths 1 
+    -detail path_only 
+    -panel_name {Worst setup path, detail} 
+    -file {output_files/critical_paths.txt} 
+    -append 
+
+Delay Model:
+    Slow 1200mV 85C Model
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                                                                                        ;
++-------+----------------------------------------------------------+----------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                ; To Node                                                        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------------------------------------------------+----------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 6.915 ; iris_svm_shared:g_shared.u_core|adder_tree4:u_add|sum[0] ; iris_svm_shared:g_shared.u_core|argmax3:u_argmax|pred_class[0] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.076     ; 13.007     ;
++-------+----------------------------------------------------------+----------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+Path #1: Setup slack is 6.915 
+===============================================================================
++-------------------------------------------------------------------------------------+
+; Path Summary                                                                        ;
++--------------------+----------------------------------------------------------------+
+; Property           ; Value                                                          ;
++--------------------+----------------------------------------------------------------+
+; From Node          ; iris_svm_shared:g_shared.u_core|adder_tree4:u_add|sum[0]       ;
+; To Node            ; iris_svm_shared:g_shared.u_core|argmax3:u_argmax|pred_class[0] ;
+; Launch Clock       ; CLOCK_50                                                       ;
+; Latch Clock        ; CLOCK_50                                                       ;
+; Data Arrival Time  ; 16.379                                                         ;
+; Data Required Time ; 23.294                                                         ;
+; Slack              ; 6.915                                                          ;
++--------------------+----------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------+
+; Statistics                                                                            ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+; Property                  ; Value  ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+; Setup Relationship        ; 20.000 ;       ;             ;            ;       ;       ;
+; Clock Skew                ; -0.076 ;       ;             ;            ;       ;       ;
+; Data Delay                ; 13.007 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels    ;        ; 17    ;             ;            ;       ;       ;
+; Physical Delays           ;        ;       ;             ;            ;       ;       ;
+;  Arrival Path             ;        ;       ;             ;            ;       ;       ;
+;   Clock                   ;        ;       ;             ;            ;       ;       ;
+;    Clock Network (Lumped) ;        ; 1     ; 3.372       ; 100        ; 3.372 ; 3.372 ;
+;   Data                    ;        ;       ;             ;            ;       ;       ;
+;    IC                     ;        ; 18    ; 7.486       ; 58         ; 0.000 ; 0.881 ;
+;    Cell                   ;        ; 19    ; 5.289       ; 41         ; 0.000 ; 0.418 ;
+;    uTco                   ;        ; 1     ; 0.232       ; 2          ; 0.232 ; 0.232 ;
+;  Required Path            ;        ;       ;             ;            ;       ;       ;
+;   Clock                   ;        ;       ;             ;            ;       ;       ;
+;    Clock Network (Lumped) ;        ; 1     ; 3.259       ; 100        ; 3.259 ; 3.259 ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                             ;
++----------+---------+----+------+--------+--------------------+----------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location           ; Element                                                        ;
++----------+---------+----+------+--------+--------------------+----------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                    ; launch edge time                                               ;
+; 3.372    ; 3.372   ;    ;      ;        ;                    ; clock path                                                     ;
+;   3.372  ;   3.372 ; R  ;      ;        ;                    ; clock network delay                                            ;
+; 16.379   ; 13.007  ;    ;      ;        ;                    ; data path                                                      ;
+;   3.604  ;   0.232 ;    ; uTco ; 1      ; FF_X72_Y44_N15     ; iris_svm_shared:g_shared.u_core|adder_tree4:u_add|sum[0]       ;
+;   3.604  ;   0.000 ; RR ; CELL ; 4      ; FF_X72_Y44_N15     ; g_shared.u_core|u_add|sum[0]|q                                 ;
+;   4.297  ;   0.693 ; RR ; IC   ; 1      ; LCCOMB_X70_Y44_N24 ; g_shared.u_core|u_argmax|LessThan1~24|datab                    ;
+;   4.715  ;   0.418 ; RR ; CELL ; 1      ; LCCOMB_X70_Y44_N24 ; g_shared.u_core|u_argmax|LessThan1~24|combout                  ;
+;   5.372  ;   0.657 ; RR ; IC   ; 1      ; LCCOMB_X70_Y44_N2  ; g_shared.u_core|u_argmax|LessThan1~25|dataa                    ;
+;   5.789  ;   0.417 ; RR ; CELL ; 1      ; LCCOMB_X70_Y44_N2  ; g_shared.u_core|u_argmax|LessThan1~25|combout                  ;
+;   6.025  ;   0.236 ; RR ; IC   ; 1      ; LCCOMB_X70_Y44_N12 ; g_shared.u_core|u_argmax|LessThan1~26|datab                    ;
+;   6.443  ;   0.418 ; RR ; CELL ; 1      ; LCCOMB_X70_Y44_N12 ; g_shared.u_core|u_argmax|LessThan1~26|combout                  ;
+;   6.868  ;   0.425 ; RR ; IC   ; 1      ; LCCOMB_X71_Y44_N16 ; g_shared.u_core|u_argmax|LessThan1~44|dataa                    ;
+;   7.285  ;   0.417 ; RR ; CELL ; 1      ; LCCOMB_X71_Y44_N16 ; g_shared.u_core|u_argmax|LessThan1~44|combout                  ;
+;   7.486  ;   0.201 ; RR ; IC   ; 1      ; LCCOMB_X71_Y44_N26 ; g_shared.u_core|u_argmax|LessThan1~27|datad                    ;
+;   7.641  ;   0.155 ; RR ; CELL ; 1      ; LCCOMB_X71_Y44_N26 ; g_shared.u_core|u_argmax|LessThan1~27|combout                  ;
+;   7.844  ;   0.203 ; RR ; IC   ; 1      ; LCCOMB_X71_Y44_N28 ; g_shared.u_core|u_argmax|LessThan1~28|datac                    ;
+;   8.131  ;   0.287 ; RR ; CELL ; 1      ; LCCOMB_X71_Y44_N28 ; g_shared.u_core|u_argmax|LessThan1~28|combout                  ;
+;   8.366  ;   0.235 ; RR ; IC   ; 1      ; LCCOMB_X71_Y44_N30 ; g_shared.u_core|u_argmax|LessThan1~29|datab                    ;
+;   8.784  ;   0.418 ; RR ; CELL ; 1      ; LCCOMB_X71_Y44_N30 ; g_shared.u_core|u_argmax|LessThan1~29|combout                  ;
+;   9.024  ;   0.240 ; RR ; IC   ; 1      ; LCCOMB_X71_Y44_N24 ; g_shared.u_core|u_argmax|LessThan1~30|dataa                    ;
+;   9.441  ;   0.417 ; RR ; CELL ; 1      ; LCCOMB_X71_Y44_N24 ; g_shared.u_core|u_argmax|LessThan1~30|combout                  ;
+;   9.641  ;   0.200 ; RR ; IC   ; 1      ; LCCOMB_X71_Y44_N18 ; g_shared.u_core|u_argmax|LessThan1~31|datad                    ;
+;   9.796  ;   0.155 ; RR ; CELL ; 1      ; LCCOMB_X71_Y44_N18 ; g_shared.u_core|u_argmax|LessThan1~31|combout                  ;
+;   10.677 ;   0.881 ; RR ; IC   ; 1      ; LCCOMB_X69_Y45_N24 ; g_shared.u_core|u_argmax|LessThan1~32|datac                    ;
+;   10.964 ;   0.287 ; RR ; CELL ; 1      ; LCCOMB_X69_Y45_N24 ; g_shared.u_core|u_argmax|LessThan1~32|combout                  ;
+;   11.646 ;   0.682 ; RR ; IC   ; 1      ; LCCOMB_X69_Y46_N16 ; g_shared.u_core|u_argmax|LessThan1~33|datad                    ;
+;   11.801 ;   0.155 ; RR ; CELL ; 1      ; LCCOMB_X69_Y46_N16 ; g_shared.u_core|u_argmax|LessThan1~33|combout                  ;
+;   12.039 ;   0.238 ; RR ; IC   ; 1      ; LCCOMB_X69_Y46_N30 ; g_shared.u_core|u_argmax|LessThan1~36|datab                    ;
+;   12.398 ;   0.359 ; RR ; CELL ; 1      ; LCCOMB_X69_Y46_N30 ; g_shared.u_core|u_argmax|LessThan1~36|combout                  ;
+;   13.072 ;   0.674 ; RR ; IC   ; 1      ; LCCOMB_X68_Y44_N8  ; g_shared.u_core|u_argmax|LessThan1~37|datad                    ;
+;   13.227 ;   0.155 ; RR ; CELL ; 1      ; LCCOMB_X68_Y44_N8  ; g_shared.u_core|u_argmax|LessThan1~37|combout                  ;
+;   13.823 ;   0.596 ; RR ; IC   ; 1      ; LCCOMB_X69_Y44_N22 ; g_shared.u_core|u_argmax|LessThan1~40|datac                    ;
+;   14.110 ;   0.287 ; RR ; CELL ; 1      ; LCCOMB_X69_Y44_N22 ; g_shared.u_core|u_argmax|LessThan1~40|combout                  ;
+;   14.985 ;   0.875 ; RR ; IC   ; 1      ; LCCOMB_X69_Y45_N12 ; g_shared.u_core|u_argmax|LessThan1~43|datac                    ;
+;   15.270 ;   0.285 ; RR ; CELL ; 1      ; LCCOMB_X69_Y45_N12 ; g_shared.u_core|u_argmax|LessThan1~43|combout                  ;
+;   15.511 ;   0.241 ; RR ; IC   ; 1      ; LCCOMB_X69_Y45_N2  ; g_shared.u_core|u_argmax|always0~11|dataa                      ;
+;   15.928 ;   0.417 ; RR ; CELL ; 2      ; LCCOMB_X69_Y45_N2  ; g_shared.u_core|u_argmax|always0~11|combout                    ;
+;   16.137 ;   0.209 ; RR ; IC   ; 1      ; LCCOMB_X69_Y45_N26 ; g_shared.u_core|u_argmax|best[0]~2|datad                       ;
+;   16.292 ;   0.155 ; RR ; CELL ; 1      ; LCCOMB_X69_Y45_N26 ; g_shared.u_core|u_argmax|best[0]~2|combout                     ;
+;   16.292 ;   0.000 ; RR ; IC   ; 1      ; FF_X69_Y45_N27     ; g_shared.u_core|u_argmax|pred_class[0]|d                       ;
+;   16.379 ;   0.087 ; RR ; CELL ; 1      ; FF_X69_Y45_N27     ; iris_svm_shared:g_shared.u_core|argmax3:u_argmax|pred_class[0] ;
++----------+---------+----+------+--------+--------------------+----------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                        ;
++----------+---------+----+------+--------+----------------+----------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location       ; Element                                                        ;
++----------+---------+----+------+--------+----------------+----------------------------------------------------------------+
+; 20.000   ; 20.000  ;    ;      ;        ;                ; latch edge time                                                ;
+; 23.296   ; 3.296   ;    ;      ;        ;                ; clock path                                                     ;
+;   23.259 ;   3.259 ; R  ;      ;        ;                ; clock network delay                                            ;
+;   23.296 ;   0.037 ;    ;      ;        ;                ; clock pessimism removed                                        ;
+; 23.276   ; -0.020  ;    ;      ;        ;                ; clock uncertainty                                              ;
+; 23.294   ; 0.018   ;    ; uTsu ; 1      ; FF_X69_Y45_N27 ; iris_svm_shared:g_shared.u_core|argmax3:u_argmax|pred_class[0] ;
++----------+---------+----+------+--------+----------------+----------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Worst hold paths                                                                                                                    ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                 ; To Node                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; 0.391 ; rx_toggle                 ; rx_toggle                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.092      ; 0.669      ;
+; 0.391 ; bist_ctrl:u_bist|finished ; bist_ctrl:u_bist|finished ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.092      ; 0.669      ;
+; 0.391 ; bist_ctrl:u_bist|sub30    ; bist_ctrl:u_bist|sub30    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.092      ; 0.669      ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Worst recovery (reset release) path                                                                                                                           ;
++--------+------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node              ; To Node                                               ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 12.769 ; reset_sync:u_rst|ff[1] ; iris_svm_shared:g_shared.u_core|mul_unit:u_mul3|p[31] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.281     ; 6.726      ;
++--------+------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
++------------------------------------------------------------------------------------------------------------------------------------------------+
+; Worst removal path                                                                                                                             ;
++-------+------------------------+-----------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node              ; To Node                                 ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------------+-----------------------------------------+--------------+-------------+--------------+------------+------------+
+; 5.757 ; reset_sync:u_rst|ff[1] ; iris_svm_shared:g_shared.u_core|x0_r[6] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.096      ; 6.039      ;
++-------+------------------------+-----------------------------------------+--------------+-------------+--------------+------------+------------+

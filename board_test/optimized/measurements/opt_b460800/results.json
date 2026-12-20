@@ -1,0 +1,519 @@
+{
+ "arch": "opt",
+ "proto": "opt",
+ "baud": 460800,
+ "port": "COM8",
+ "date": "2026-12-19T16:18:13",
+ "mock": false,
+ "T1": {
+  "sent": 30,
+  "timeout": 0,
+  "bad": 0,
+  "mismatch": 0,
+  "lat_wrong": 0,
+  "correct": 30,
+  "cm": [
+   [
+    10,
+    0,
+    0
+   ],
+   [
+    0,
+    10,
+    0
+   ],
+   [
+    0,
+    0,
+    10
+   ]
+  ]
+ },
+ "T2": {
+  "passes": [
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   },
+   {
+    "sent": 150,
+    "timeout": 0,
+    "bad": 0,
+    "mismatch": 0,
+    "lat_wrong": 0,
+    "correct": 147,
+    "cm": [
+     [
+      50,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      2
+     ],
+     [
+      0,
+      1,
+      49
+     ]
+    ]
+   }
+  ],
+  "rtt_ms": {
+   "n": 1500,
+   "min": 0.7355,
+   "p50": 0.9738,
+   "mean": 0.9751682,
+   "p95": 1.0896,
+   "p99": 1.1392,
+   "max": 2.3196,
+   "stdev": 0.07912464535208567
+  },
+  "wire_ms": 0.21701388888888887
+ },
+ "T3": {
+  "sent": 500,
+  "timeout": 0,
+  "mismatch": 0,
+  "lat_wrong": 0,
+  "classes": [
+   232,
+   85,
+   183
+  ]
+ },
+ "T4": [
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "bad checksum",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "partial frame + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  },
+  {
+   "case": "noise bytes + 60 ms pause",
+   "answered": 0,
+   "next_ok": true
+  }
+ ],
+ "T5": {
+  "frames": 150,
+  "bytes_received": 600,
+  "answers_correct": 150,
+  "seconds": 0.020303499997680774,
+  "samples_per_s": 7387.888788491353,
+  "line_limit_per_s": 7680.0
+ }
+}

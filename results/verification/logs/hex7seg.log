@@ -1,0 +1,24 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 18:43:08 on Dec 20,2026
+vlog -work build/sim/lib/hex7seg "+incdir+tb" "+incdir+rtl/generated/standard/q4_12" "+incdir+rtl/generated/standard/rom" rtl/common/hex7seg.v tb/common/tb_hex7seg.v 
+-- Compiling module hex7seg
+-- Compiling module tb_hex7seg
+
+Top level modules:
+	tb_hex7seg
+End time: 18:43:08 on Dec 20,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -lib build/sim/lib/hex7seg tb_hex7seg -do "run -all; quit -f" 
+# Start time: 18:43:09 on Dec 20,2026
+# Loading build/sim/lib/hex7seg.tb_hex7seg
+# Loading build/sim/lib/hex7seg.hex7seg
+# run -all
+# PASS: tb_hex7seg 32 checks, 0 errors
+# ** Note: $finish    : tb/common/tb_hex7seg.v(50)
+#    Time: 32 ns  Iteration: 0  Instance: /tb_hex7seg
+# End time: 18:43:10 on Dec 20,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

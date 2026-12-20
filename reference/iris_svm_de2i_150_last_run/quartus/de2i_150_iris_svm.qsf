@@ -1,0 +1,138 @@
+# ============================================================================
+# Quartus Prime Project Settings for Terasic DE2i-150 (EP4CGX150DF31C7)
+# Pin assignments verified against DE2i-150_FPGA_System_manual.pdf
+# (Tables 3-2, 3-3, 3-4, 3-5, 3-6, 3-15)
+# Note: Quartus QSF parser requires comments on standalone lines.
+# ============================================================================
+
+# Target Cyclone IV GX FPGA device, top-level entity, and output directory
+set_global_assignment -name FAMILY "Cyclone IV GX"
+set_global_assignment -name DEVICE EP4CGX150DF31C7
+set_global_assignment -name TOP_LEVEL_ENTITY de2i_150_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+# Commercial temperature range (0..85 C) and Cyclone IV GX nominal supply (1.2 V)
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+
+# Default architecture parameter: 0 = Parallel (12 MAC), 1 = Shared (4 MAC)
+set_parameter -name ARCH_SHARED 0
+
+# Verilog include search paths for RTL and auto-generated coefficient/ROM headers
+set_global_assignment -name SEARCH_PATH ../rtl
+set_global_assignment -name SEARCH_PATH ../rtl/generated
+
+# RTL source files (SVM cores, 8N1 UART, 7-seg decoder, top wrapper) and 50 MHz SDC
+set_global_assignment -name VERILOG_FILE ../rtl/iris_svm_parallel.v
+set_global_assignment -name VERILOG_FILE ../rtl/iris_svm_shared4.v
+set_global_assignment -name VERILOG_FILE ../rtl/uart_rx.v
+set_global_assignment -name VERILOG_FILE ../rtl/uart_tx.v
+set_global_assignment -name VERILOG_FILE ../rtl/hex7seg.v
+set_global_assignment -name VERILOG_FILE ../rtl/de2_115_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/de2i_150_top.v
+set_global_assignment -name SDC_FILE de2i_150_iris_svm.sdc
+
+# 50 MHz Oscillator Clock (Table 3-6, PIN_AJ16, 3.3-V LVTTL)
+set_location_assignment PIN_AJ16 -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+
+# RS-232 UART via ZT3232 DB9 transceiver (Table 3-15, PIN_B27 RX / PIN_H24 TX, 3.3-V LVTTL)
+set_location_assignment PIN_G16  -to UART_RXD
+set_location_assignment PIN_F17  -to UART_TXD
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_RXD
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_TXD
+
+# Push-buttons KEY[0]=reset (PIN_AA26), KEY[1]=demo trigger (PIN_AE25) (Table 3-3, 2.5 V)
+set_location_assignment PIN_AA26 -to KEY[0]
+set_location_assignment PIN_AE25 -to KEY[1]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to KEY[1]
+
+# Slide switches SW[0]=UART/ROM, SW[3:1]=ROM idx/lat, SW[4]=BIST, SW[5]=30/150 (Table 3-2, 2.5 V)
+set_location_assignment PIN_V28  -to SW[0]
+set_location_assignment PIN_U30  -to SW[1]
+set_location_assignment PIN_V21  -to SW[2]
+set_location_assignment PIN_W15  -to SW[3]
+set_location_assignment PIN_AB30 -to SW[4]
+set_location_assignment PIN_U21  -to SW[5]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[0]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[1]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[2]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[3]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[4]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[5]
+
+# Green LEDs LEDG[2:0]=class one-hot, [3]=valid, [4]=shared4, [5]=ROM mode, [6]=RX toggle, [7]=checksum err (Table 3-4, 2.5 V)
+set_location_assignment PIN_AA25 -to LEDG[0]
+set_location_assignment PIN_AB25 -to LEDG[1]
+set_location_assignment PIN_F27  -to LEDG[2]
+set_location_assignment PIN_F26  -to LEDG[3]
+set_location_assignment PIN_W26  -to LEDG[4]
+set_location_assignment PIN_Y22  -to LEDG[5]
+set_location_assignment PIN_Y25  -to LEDG[6]
+set_location_assignment PIN_AA22 -to LEDG[7]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDG[*]
+
+# Red LEDs LEDR[7:0]=running 8-bit inference counter (Table 3-4, 2.5 V)
+set_location_assignment PIN_T23  -to LEDR[0]
+set_location_assignment PIN_T24  -to LEDR[1]
+set_location_assignment PIN_V27  -to LEDR[2]
+set_location_assignment PIN_W25  -to LEDR[3]
+set_location_assignment PIN_T21  -to LEDR[4]
+set_location_assignment PIN_T26  -to LEDR[5]
+set_location_assignment PIN_R25  -to LEDR[6]
+set_location_assignment PIN_T27  -to LEDR[7]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDR[*]
+
+# 7-Segment Display HEX0: predicted class digit 0/1/2 (Table 3-5, 2.5 V)
+set_location_assignment PIN_E15  -to HEX0[0]
+set_location_assignment PIN_E12  -to HEX0[1]
+set_location_assignment PIN_G11  -to HEX0[2]
+set_location_assignment PIN_F11  -to HEX0[3]
+set_location_assignment PIN_F16  -to HEX0[4]
+set_location_assignment PIN_D16  -to HEX0[5]
+set_location_assignment PIN_F14  -to HEX0[6]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to HEX0[*]
+
+# 7-Segment Display HEX1: dash '-' separator (Table 3-5, 2.5 V)
+set_location_assignment PIN_G14  -to HEX1[0]
+set_location_assignment PIN_B13  -to HEX1[1]
+set_location_assignment PIN_G13  -to HEX1[2]
+set_location_assignment PIN_F12  -to HEX1[3]
+set_location_assignment PIN_G12  -to HEX1[4]
+set_location_assignment PIN_J9   -to HEX1[5]
+set_location_assignment PIN_G10  -to HEX1[6]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to HEX1[*]
+
+# 7-Segment Display HEX2: letter 'C' prefix or BIST hundreds digit (Table 3-5, 2.5 V)
+set_location_assignment PIN_G8   -to HEX2[0]
+set_location_assignment PIN_G7   -to HEX2[1]
+set_location_assignment PIN_F7   -to HEX2[2]
+set_location_assignment PIN_AG30 -to HEX2[3]
+set_location_assignment PIN_F6   -to HEX2[4]
+set_location_assignment PIN_F4   -to HEX2[5]
+set_location_assignment PIN_F10  -to HEX2[6]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to HEX2[*]
+
+# 7-Segment Display HEX3: BIST status 'P'/'E'/'L' (Table 3-5, 2.5 V)
+set_location_assignment PIN_D10  -to HEX3[0]
+set_location_assignment PIN_D7   -to HEX3[1]
+set_location_assignment PIN_E6   -to HEX3[2]
+set_location_assignment PIN_E4   -to HEX3[3]
+set_location_assignment PIN_E3   -to HEX3[4]
+set_location_assignment PIN_D5   -to HEX3[5]
+set_location_assignment PIN_D4   -to HEX3[6]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to HEX3[*]
+
+# Top-level Quartus design partition settings
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+
+# Internal weak pull-up keeps GPIO UART_RXD cleanly HIGH when idle
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to UART_RXD

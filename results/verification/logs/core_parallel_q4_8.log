@@ -1,0 +1,37 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 18:42:47 on Dec 20,2026
+vlog -work build/sim/lib/core_parallel_q4_8 "+incdir+tb" "+incdir+rtl/generated/standard/q4_8" "+incdir+rtl/generated/standard/rom" rtl/standard/mul_unit.v rtl/standard/adder_tree4.v rtl/standard/argmax3.v rtl/standard/coef_rom.v rtl/standard/class_score.v rtl/standard/controller.v rtl/standard/iris_svm_parallel.v rtl/standard/iris_svm_shared.v tb/standard/tb_iris_core.v 
+-- Compiling module mul_unit
+-- Compiling module adder_tree4
+-- Compiling module argmax3
+-- Compiling module coef_rom
+-- Compiling module class_score
+-- Compiling module controller
+-- Compiling module iris_svm_parallel
+-- Compiling module iris_svm_shared
+-- Compiling module tb_iris_core
+
+Top level modules:
+	tb_iris_core
+End time: 18:42:48 on Dec 20,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -lib build/sim/lib/core_parallel_q4_8 "+VEC=tb/vectors/standard/vectors_q4_8.mem" tb_iris_core -do "run -all; quit -f" -GDATA_W=12 -GEXP_LAT=3 -GEXP_II=1 -GARCH=0 
+# Start time: 18:42:48 on Dec 20,2026
+# Loading build/sim/lib/core_parallel_q4_8.tb_iris_core
+# Loading build/sim/lib/core_parallel_q4_8.iris_svm_parallel
+# Loading build/sim/lib/core_parallel_q4_8.class_score
+# Loading build/sim/lib/core_parallel_q4_8.coef_rom
+# Loading build/sim/lib/core_parallel_q4_8.mul_unit
+# Loading build/sim/lib/core_parallel_q4_8.adder_tree4
+# Loading build/sim/lib/core_parallel_q4_8.argmax3
+# run -all
+# INFO: ARCH=0 OVERLAP=1 DATA_W=12 outputs=558 latency=3 II=1
+# PASS: tb_iris_core 2245 checks, 0 errors
+# ** Note: $finish    : tb/standard/tb_iris_core.v(222)
+#    Time: 13200 ns  Iteration: 1  Instance: /tb_iris_core
+# End time: 18:42:49 on Dec 20,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

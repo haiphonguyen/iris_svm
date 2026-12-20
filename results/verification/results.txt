@@ -1,0 +1,40 @@
+mul_unit_w16                   PASS: tb_mul_unit 2039 checks, 0 errors
+mul_unit_w4_exhaustive         PASS: tb_mul_unit 270 checks, 0 errors
+adder_tree4                    PASS: tb_adder_tree4 4026 checks, 0 errors
+argmax3                        PASS: tb_argmax3 11059 checks, 0 errors
+coef_rom_q4_4                  PASS: tb_coef_rom 21 checks, 0 errors
+coef_rom_q4_8                  PASS: tb_coef_rom 21 checks, 0 errors
+coef_rom_q4_12                 PASS: tb_coef_rom 21 checks, 0 errors
+controller_overlap0            PASS: tb_controller 1392 checks, 0 errors
+controller_overlap1            PASS: tb_controller 1392 checks, 0 errors
+core_parallel_q4_4             PASS: tb_iris_core 2245 checks, 0 errors   [ARCH=0 OVERLAP=1 DATA_W=8 outputs=558 latency=3 II=1]
+core_shared_q4_4               PASS: tb_iris_core 2249 checks, 0 errors   [ARCH=1 OVERLAP=1 DATA_W=8 outputs=559 latency=6 II=3]
+core_parallel_q4_8             PASS: tb_iris_core 2245 checks, 0 errors   [ARCH=0 OVERLAP=1 DATA_W=12 outputs=558 latency=3 II=1]
+core_shared_q4_8               PASS: tb_iris_core 2249 checks, 0 errors   [ARCH=1 OVERLAP=1 DATA_W=12 outputs=559 latency=6 II=3]
+core_parallel_q4_12            PASS: tb_iris_core 2245 checks, 0 errors   [ARCH=0 OVERLAP=1 DATA_W=16 outputs=558 latency=3 II=1]
+core_shared_q4_12              PASS: tb_iris_core 2249 checks, 0 errors   [ARCH=1 OVERLAP=1 DATA_W=16 outputs=559 latency=6 II=3]
+core_shared_overlap0_q4_12     PASS: tb_iris_core 2253 checks, 0 errors   [ARCH=1 OVERLAP=0 DATA_W=16 outputs=560 latency=6 II=4]
+sync_2ff                       PASS: tb_sync_2ff 302 checks, 0 errors
+reset_sync                     PASS: tb_reset_sync 81 checks, 0 errors
+key_press                      PASS: tb_key_press 35 checks, 0 errors
+key_press_debounce             PASS: tb_key_press 42 checks, 0 errors
+uart_tx                        PASS: tb_uart_tx 147615 checks, 0 errors
+uart_rx                        PASS: tb_uart_rx 73 checks, 0 errors
+frame_parser                   PASS: tb_frame_parser 97 checks, 0 errors
+resp_sender                    PASS: tb_resp_sender 346 checks, 0 errors
+hex7seg                        PASS: tb_hex7seg 32 checks, 0 errors
+demo_rom                       PASS: tb_demo_rom 56 checks, 0 errors
+bist_rom                       PASS: tb_bist_rom 1112 checks, 0 errors
+bist_ctrl                      PASS: tb_bist_ctrl 30 checks, 0 errors   [expected correct 150-sweep=142 30-sweep=27]
+bin2dec                        PASS: tb_bin2dec 768 checks, 0 errors
+infer_ctrl                     PASS: tb_infer_ctrl 76 checks, 0 errors
+top_parallel                   PASS: tb_de2i150_top 2156 checks, 0 errors
+top_shared                     PASS: tb_de2i150_top 2156 checks, 0 errors
+board_io_test                  PASS: tb_board_io_test 66 checks, 0 errors
+lockstep_ref_parallel          PASS: tb_lockstep_ref 3050 checks, 0 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
+lockstep_ref_shared            PASS: tb_lockstep_ref 3050 checks, 0 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
+opt_core                       PASS: tb_iris_svm_diff 23251 checks, 0 errors
+opt_top                        PASS: tb_de2i150_top_opt 817 checks, 0 errors
+gpio_scan                      PASS: tb_gpio_scan 1178 checks, 0 errors
+pin_finder                     PASS: tb_pin_finder 6 checks, 0 errors
+39 tests, 39 passed, 0 failed

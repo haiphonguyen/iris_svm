@@ -1,0 +1,5 @@
+Reproducibility check (sim/check_reproducible.py), clean folder: C:\Users\P1\AppData\Local\Temp\repro_sj6t81ps
+copied sources only; generated folders absent: True
+1. gen_data.py + gen_opt_data.py exit 0; generated files differing from the project: none
+2. run_all.py exit 0; 39 tests, 39 passed, 0 failed; results.txt identical to the project's: True
+OVERALL: PASS

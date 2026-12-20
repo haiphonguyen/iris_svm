@@ -1,0 +1,220 @@
+{
+ "power": {
+  "iris_parallel": {
+   "vectorless": {
+    "total": 178.96,
+    "core_dyn": 19.56,
+    "core_static": 118.84,
+    "io": 40.56,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 179.89,
+    "core_dyn": 28.85,
+    "core_static": 118.84,
+    "io": 32.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 185.24,
+    "core_dyn": 32.86,
+    "core_static": 118.85,
+    "io": 33.53,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 195.96,
+    "core_dyn": 40.89,
+    "core_static": 118.88,
+    "io": 36.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 217.38,
+    "core_dyn": 56.93,
+    "core_static": 118.92,
+    "io": 41.53,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  },
+  "iris_shared": {
+   "vectorless": {
+    "total": 169.61,
+    "core_dyn": 11.69,
+    "core_static": 118.8,
+    "io": 39.13,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 167.51,
+    "core_dyn": 16.52,
+    "core_static": 118.79,
+    "io": 32.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 171.22,
+    "core_dyn": 18.89,
+    "core_static": 118.8,
+    "io": 33.53,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 178.64,
+    "core_dyn": 23.62,
+    "core_static": 118.81,
+    "io": 36.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 193.48,
+    "core_dyn": 33.1,
+    "core_static": 118.85,
+    "io": 41.53,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  },
+  "core_par_q4_12": {
+   "vectorless": {
+    "total": 138.31,
+    "core_dyn": 8.92,
+    "core_static": 118.77,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 142.13,
+    "core_dyn": 12.77,
+    "core_static": 118.74,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 145.18,
+    "core_dyn": 15.81,
+    "core_static": 118.75,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 151.28,
+    "core_dyn": 21.89,
+    "core_static": 118.76,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 163.47,
+    "core_dyn": 34.06,
+    "core_static": 118.79,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  },
+  "core_sh_q4_12": {
+   "vectorless": {
+    "total": 136.06,
+    "core_dyn": 6.73,
+    "core_static": 118.71,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 135.6,
+    "core_dyn": 6.27,
+    "core_static": 118.71,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 137.02,
+    "core_dyn": 7.69,
+    "core_static": 118.71,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 139.87,
+    "core_dyn": 10.53,
+    "core_static": 118.72,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 145.56,
+    "core_dyn": 16.21,
+    "core_static": 118.73,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ "mtbf": {
+  "compile_exit": 0,
+  "design_mtbf": "1e+09 years or 3.15e+16 seconds",
+  "settling_ns": 33.99,
+  "n_chains": 9,
+  "per_100ps": "9.9",
+  "chains": [
+   {
+    "source": "SW[3]",
+    "node": "sync_2ff:u_sw|meta[3]",
+    "mtbf_years": "Greater than 1 Billion"
+   },
+   {
+    "source": "SW[2]",
+    "node": "sync_2ff:u_sw|meta[2]",
+    "mtbf_years": "Greater than 1 Billion"
+   },
+   {
+    "source": "SW[1]",
+    "node": "sync_2ff:u_sw|meta[1]",
+    "mtbf_years": "Greater than 1 Billion"
+   },
+   {
+    "source": "KEY[0]",
+    "node": "reset_sync:u_rst|ff[0]",
+    "mtbf_years": "Greater than 1 Billion"
+   },
+   {
+    "source": "SW[4]",
+    "node": "sync_2ff:u_sw|meta[4]",
+    "mtbf_years": "Greater than 1 Billion"
+   },
+   {
+    "source": "UART_RXD",
+    "node": "uart_rx:u_rx|sync_2ff:u_sync|meta[0]",
+    "mtbf_years": "Greater than 1 Billion"
+   },
+   {
+    "source": "KEY[1]",
+    "node": "key_press:u_key1|sync_2ff:u_sync|meta[0]",
+    "mtbf_years": "Greater than 1 Billion"
+   },
+   {
+    "source": "SW[0]",
+    "node": "sync_2ff:u_sw|meta[0]",
+    "mtbf_years": "Greater than 1 Billion"
+   },
+   {
+    "source": "SW[5]",
+    "node": "sync_2ff:u_sw|meta[5]",
+    "mtbf_years": "Greater than 1 Billion"
+   }
+  ],
+  "metrics": {
+   "name": "mtbf_parallel",
+   "le": "2,186",
+   "regs": "847",
+   "mult": "0",
+   "mem": "11,008",
+   "pins": "55",
+   "fmax": "75.0 MHz",
+   "setup": 6.666,
+   "hold": 0.174,
+   "power": "174.98 mW",
+   "dyn": "16.32 mW",
+   "crit": []
+  }
+ }
+}

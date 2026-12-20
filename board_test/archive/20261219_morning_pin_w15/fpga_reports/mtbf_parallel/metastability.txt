@@ -1,0 +1,345 @@
+----------------
+; MTBF Summary ;
+----------------
+Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+Number of Synchronizer Chains Found: 9
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
+Worst Case Available Settling Time: 33.990 ns
+
+Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+  - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 9.9
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Synchronizer Summary                                                                                      ;
++-------------+------------------------------------------+------------------------+-------------------------+
+; Source Node ; Synchronization Node                     ; Typical MTBF (Years)   ; Included in Design MTBF ;
++-------------+------------------------------------------+------------------------+-------------------------+
+; SW[3]       ; sync_2ff:u_sw|meta[3]                    ; Greater than 1 Billion ; Yes                     ;
+; SW[2]       ; sync_2ff:u_sw|meta[2]                    ; Greater than 1 Billion ; Yes                     ;
+; SW[1]       ; sync_2ff:u_sw|meta[1]                    ; Greater than 1 Billion ; Yes                     ;
+; KEY[0]      ; reset_sync:u_rst|ff[0]                   ; Greater than 1 Billion ; Yes                     ;
+; SW[4]       ; sync_2ff:u_sw|meta[4]                    ; Greater than 1 Billion ; Yes                     ;
+; UART_RXD    ; uart_rx:u_rx|sync_2ff:u_sync|meta[0]     ; Greater than 1 Billion ; Yes                     ;
+; KEY[1]      ; key_press:u_key1|sync_2ff:u_sync|meta[0] ; Greater than 1 Billion ; Yes                     ;
+; SW[0]       ; sync_2ff:u_sw|meta[0]                    ; Greater than 1 Billion ; Yes                     ;
+; SW[5]       ; sync_2ff:u_sw|meta[5]                    ; Greater than 1 Billion ; Yes                     ;
++-------------+------------------------------------------+------------------------+-------------------------+
+
+Synchronizer Chain #1: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; SW[3]                  ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[3]  ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 33.990                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  SW[3]                                                                    ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[3]                                                    ;                        ;              ;                  ; 17.974       ;
+;  sync_2ff:u_sw|q[3]                                                       ;                        ;              ;                  ; 16.016       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #2: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; SW[2]                  ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[2]  ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 35.215                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  SW[2]                                                                    ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[2]                                                    ;                        ;              ;                  ; 18.810       ;
+;  sync_2ff:u_sw|q[2]                                                       ;                        ;              ;                  ; 16.405       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #3: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; SW[1]                  ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[1]  ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 35.625                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  SW[1]                                                                    ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[1]                                                    ;                        ;              ;                  ; 18.944       ;
+;  sync_2ff:u_sw|q[1]                                                       ;                        ;              ;                  ; 16.681       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #4: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; KEY[0]                 ;
+; Synchronization Node    ; reset_sync:u_rst|ff[0] ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 35.785                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  KEY[0]                                                                   ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  reset_sync:u_rst|ff[0]                                                   ;                        ;              ;                  ; 18.449       ;
+;  reset_sync:u_rst|ff[1]                                                   ;                        ;              ;                  ; 17.336       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #5: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; SW[4]                  ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[4]  ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 36.196                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  SW[4]                                                                    ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[4]                                                    ;                        ;              ;                  ; 18.945       ;
+;  sync_2ff:u_sw|q[4]                                                       ;                        ;              ;                  ; 17.251       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #6: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++----------------------------------------------------------------+
+; Chain Summary                                                  ;
++-------------------------+--------------------------------------+
+; Property                ; Value                                ;
++-------------------------+--------------------------------------+
+; Source Node             ; UART_RXD                             ;
+; Synchronization Node    ; uart_rx:u_rx|sync_2ff:u_sync|meta[0] ;
+; Typical MTBF (years)    ; Greater than 1 Billion               ;
+; Included in Design MTBF ; Yes                                  ;
++-------------------------+--------------------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 36.303                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  UART_RXD                                                                 ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  uart_rx:u_rx|sync_2ff:u_sync|meta[0]                                     ;                        ;              ;                  ; 18.947       ;
+;  uart_rx:u_rx|sync_2ff:u_sync|q[0]                                        ;                        ;              ;                  ; 17.356       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #7: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------------------------+
+; Chain Summary                                                      ;
++-------------------------+------------------------------------------+
+; Property                ; Value                                    ;
++-------------------------+------------------------------------------+
+; Source Node             ; KEY[1]                                   ;
+; Synchronization Node    ; key_press:u_key1|sync_2ff:u_sync|meta[0] ;
+; Typical MTBF (years)    ; Greater than 1 Billion                   ;
+; Included in Design MTBF ; Yes                                      ;
++-------------------------+------------------------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 37.040                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  KEY[1]                                                                   ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  key_press:u_key1|sync_2ff:u_sync|meta[0]                                 ;                        ;              ;                  ; 19.126       ;
+;  key_press:u_key1|sync_2ff:u_sync|q[0]                                    ;                        ;              ;                  ; 17.914       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #8: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; SW[0]                  ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[0]  ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 37.528                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  SW[0]                                                                    ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[0]                                                    ;                        ;              ;                  ; 19.123       ;
+;  sync_2ff:u_sw|q[0]                                                       ;                        ;              ;                  ; 18.405       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #9: Typical MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; SW[5]                  ;
+; Synchronization Node    ; sync_2ff:u_sw|meta[5]  ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 2                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 38.069                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLOCK_50                                                                 ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  SW[5]                                                                    ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  sync_2ff:u_sw|meta[5]                                                    ;                        ;              ;                  ; 18.945       ;
+;  sync_2ff:u_sw|q[5]                                                       ;                        ;              ;                  ; 19.124       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+

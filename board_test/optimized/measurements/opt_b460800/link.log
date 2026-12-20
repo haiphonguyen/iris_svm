@@ -1,0 +1,14 @@
+RTT (write, read): min 0.773 p50 0.995 mean 0.997 p95 1.085 p99 1.132 max 2.177 ms, >10 ms: 0, n=1500
+window  1: 600 answers in 0.600 s -> 1000 samples/s, latency p50 0.79 ms p99 0.99 ms
+window  2: 600 answers in 0.302 s -> 1989 samples/s, latency p50 0.81 ms p99 1.06 ms
+window  3: 600 answers in 0.225 s -> 2670 samples/s, latency p50 0.87 ms p99 1.44 ms
+window  4: 600 answers in 0.188 s -> 3196 samples/s, latency p50 1.06 ms p99 1.57 ms
+window  6: 600 answers in 0.138 s -> 4356 samples/s, latency p50 1.21 ms p99 1.84 ms
+window  8: 600 answers in 0.113 s -> 5317 samples/s, latency p50 1.29 ms p99 2.97 ms
+window 12: 600 answers in 0.109 s -> 5516 samples/s, latency p50 1.98 ms p99 3.25 ms
+window 16: 600 answers in 0.108 s -> 5562 samples/s, latency p50 2.58 ms p99 4.60 ms
+window 24: 600 answers in 0.112 s -> 5375 samples/s, latency p50 4.22 ms p99 6.30 ms
+window 32: 600 answers in 0.110 s -> 5461 samples/s, latency p50 5.65 ms p99 7.36 ms
+window 48: 600 answers in 0.121 s -> 4955 samples/s, latency p50 9.58 ms p99 11.76 ms
+window 64: 600 answers in 0.113 s -> 5325 samples/s, latency p50 11.88 ms p99 13.33 ms
+answer errors: 0   written board-test\optimized\board\opt_b460800\link.json

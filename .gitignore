@@ -1,0 +1,14 @@
+# Generated, rebuilt by the scripts (see README.md): Quartus projects, simulation libraries, env check
+build/
+# Simulator by-products written to the working folder
+transcript
+*.wlf
+wlft*
+work/
+# Python caches
+__pycache__/
+*.pyc
+# Too large for GitHub (> 100 MB per file); kept only on the local disk
+board_test/archive/20261215_reference_package/videos/
+# Week-2 survey workspace: virtual environment, downloaded repos and builds (about 10 GB)
+reference/week2/

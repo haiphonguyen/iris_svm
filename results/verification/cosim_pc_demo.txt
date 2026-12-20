@@ -1,0 +1,18 @@
+Co-simulation of the reference PC program with de2i150_top (sim/cosim_pc_demo.py)
+154 frames: 150 Iris samples + 4 out-of-range/edge inputs
+
+ARCH=0 (parallel): testbench PASS: tb_pc_link 154 checks, 0 errors
+  answers rejected by decode_response_frame: 0
+  class differs from the PC program's Q4.12 reference: 0 (the GUI expects 0)
+  latency byte different from 3: 0
+  accuracy as the GUI would report it: 142/150 (all 150), test-set confusion [[10, 0, 0], [0, 8, 2], [0, 1, 9]]
+  verdict: PASS
+
+ARCH=1 (shared): testbench PASS: tb_pc_link 154 checks, 0 errors
+  answers rejected by decode_response_frame: 0
+  class differs from the PC program's Q4.12 reference: 0 (the GUI expects 0)
+  latency byte different from 6: 0
+  accuracy as the GUI would report it: 142/150 (all 150), test-set confusion [[10, 0, 0], [0, 8, 2], [0, 1, 9]]
+  verdict: PASS
+
+OVERALL: PASS

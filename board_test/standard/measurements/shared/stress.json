@@ -1,0 +1,12 @@
+{
+ "proto": "std",
+ "baud": 115200,
+ "frames": 45000,
+ "wrong": 0,
+ "missing": 0,
+ "seconds": 39.60168089999934,
+ "samples_per_s": 1136.3154032181687,
+ "bytes_on_wire": 630000,
+ "fer_upper95": 6.666666666666667e-05,
+ "fer": 0.0
+}

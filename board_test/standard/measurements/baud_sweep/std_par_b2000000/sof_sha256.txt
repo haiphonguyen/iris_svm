@@ -1,0 +1,1 @@
+88333c6e89e054ace596f59f4535e3887b0ec9064e24ff6469edcdc8d5b91e75 *quartus/opt/std_par_b2000000/output_files/std_par_b2000000.sof

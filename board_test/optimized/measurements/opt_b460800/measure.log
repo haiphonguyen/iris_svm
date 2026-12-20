@@ -1,0 +1,19 @@
+=== Iris SVM on DE2i-150, OPT core, COM8 ===
+T1 30 held-out samples : 30/30 correct, 0 differ from the integer model, 0 timeouts, CM [[10, 0, 0], [0, 10, 0], [0, 0, 10]]
+T2 150 samples, pass  1: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass  2: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass  3: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass  4: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass  5: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass  6: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass  7: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass  8: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass  9: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+T2 150 samples, pass 10: 147/150 correct, 0 differ, 0 timeouts, 0 wrong latency bytes
+   round trip (ms): min 0.736  median 0.974  mean 0.975  p95 1.090  p99 1.139  max 2.320  (n=1500; wire time 0.217)
+T3 500 random/corner vectors (full input range): 0 differ from the model, 0 timeouts, classes [232, 85, 183]
+T4 bad checksum                : 20 trials, 0 answered, next valid frame correct in 20/20
+T4 partial frame + 60 ms pause : 10 trials, 0 answered, next valid frame correct in 10/10
+T4 noise bytes + 60 ms pause   : 10 trials, 0 answered, next valid frame correct in 10/10
+T5 burst of 150 frames: 600/600 bytes back, 150/150 answers correct, 20.3 ms -> 7388 samples/s (line limit 7680 samples/s)
+RESULT: PASS (0 problems)   data: C:\Users\P1\Documents\Personal\Coursework\2026.1\VHDL\iris_svm\board-test\optimized\board\opt_b460800

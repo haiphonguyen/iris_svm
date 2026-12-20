@@ -1,0 +1,7 @@
+UART echo test, 2026-12-19 (board_io_test.sof, checksum 0x0074DDE8, programmed with Quartus Prime Programmer 25.1std.0 Build 1129)
+Adapter: Silicon Labs CP210x USB to UART Bridge (COM8), 115200 8N1, wired to GPIO header JP3.
+4 bytes sent; 4 received; MATCH b'IRIS'
+4 bytes sent; 4 received; MATCH b'U\xaa\x00\xff'
+256 bytes sent; 256 received; MATCH (all byte values 0x00..0xFF)
+Conclusion: PC TXD -> FPGA RX (GPIO[0], PIN_G16) and FPGA TX (GPIO[1], PIN_F17) -> PC RXD work.
+This test does not prove the GND wire: the board and the adapter also share ground through the PC's USB ports.

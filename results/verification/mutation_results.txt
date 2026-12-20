@@ -1,0 +1,47 @@
+mul_unsigned_weight          CAUGHT   mul_unit_w16             weight treated as unsigned | FAIL: tb_mul_unit 2039 checks, 1506 errors
+mul_ignores_enable           CAUGHT   mul_unit_w16             product not held when en=0 | FAIL: tb_mul_unit 2039 checks, 10 errors
+adder_zero_extend            CAUGHT   adder_tree4              sign extension replaced by zero extension | FAIL: tb_adder_tree4 4026 checks, 991 errors
+adder_no_bias                CAUGHT   adder_tree4              bias forgotten | FAIL: tb_adder_tree4 4026 checks, 2005 errors
+argmax_tie_rule              CAUGHT   argmax3                  tie s0 = s1 goes to class 1 | FAIL: tb_argmax3 11059 checks, 33 errors
+argmax_unsigned              CAUGHT   argmax3                  score 0 compared as unsigned | FAIL: tb_argmax3 11059 checks, 1125 errors
+coef_swapped_class           CAUGHT   coef_rom_q4_12           class 1 uses a class 2 weight | FAIL: tb_coef_rom 21 checks, 1 errors
+ctrl_overlap_inverted        CAUGHT   controller_overlap1      overlap logic inverted | FAIL: tb_controller 1392 checks, 393 errors
+ctrl_wrong_class             CAUGHT   controller_overlap1      MUL1 selects class 0 | FAIL: tb_controller 1392 checks, 85 errors
+parallel_valid_skips_stage   CAUGHT   core_parallel_q4_12      valid runs one stage ahead of data | FAIL: tb_iris_core 2249 checks, 1821 errors   [ARCH=0 OVERLAP=1 DATA_W=16 outputs=559 latency=2 II=1]
+parallel_wrong_feature       CAUGHT   core_parallel_q4_12      feature 3 replaced by feature 2 | FAIL: tb_iris_core 2245 checks, 1787 errors   [ARCH=0 OVERLAP=1 DATA_W=16 outputs=558 latency=3 II=1]
+shared_wrong_score_reg       CAUGHT   core_shared_q4_12        class 0 sum written into s1_r | FAIL: tb_iris_core 2249 checks, 754 errors   [ARCH=1 OVERLAP=1 DATA_W=16 outputs=559 latency=6 II=3]
+shared_bias_not_aligned      CAUGHT   core_shared_q4_12        bias taken from the ROM one cycle too late | FAIL: tb_iris_core 2249 checks, 1852 errors   [ARCH=1 OVERLAP=1 DATA_W=16 outputs=559 latency=6 II=3]
+shared_overlap_breaks_ii     CAUGHT   core_shared_q4_12        overlap disabled: II becomes 4 | FAIL: tb_iris_core 2253 checks, 2 errors   [ARCH=1 OVERLAP=1 DATA_W=16 outputs=560 latency=6 II=4]
+sync_one_stage               CAUGHT   sync_2ff                 only one flip-flop | FAIL: tb_sync_2ff 302 checks, 264 errors
+reset_release_immediate      CAUGHT   reset_sync               reset released after one edge | FAIL: tb_reset_sync 81 checks, 20 errors
+key_pulse_not_cleared        CAUGHT   key_press                pulse stays high after a press (level, not edge) | FAIL: tb_key_press 35 checks, 29 errors
+key_no_debounce              CAUGHT   key_press_debounce       debounce filter bypassed: glitches give pulses | FAIL: tb_key_press 42 checks, 7 errors
+tx_msb_first                 CAUGHT   uart_tx                  wrong end of the frame drives the line | FAIL: tb_uart_tx 147615 checks, 45136 errors
+tx_short_stop                CAUGHT   uart_tx                  stop bit not sent | FAIL: tb_uart_tx 147615 checks, 7395 errors
+rx_sample_at_edge            CAUGHT   uart_rx                  bits sampled at their edge, not their middle | FAIL: tb_uart_rx 62 checks, 55 errors
+rx_level_start               CAUGHT   uart_rx                  start detected on low level | FAIL: tb_uart_rx 73 checks, 2 errors
+rx_ignores_stop              CAUGHT   uart_rx                  frame error not detected | FAIL: tb_uart_rx 75 checks, 4 errors
+parser_no_checksum           CAUGHT   frame_parser             checksum ignored | FAIL: tb_frame_parser 97 checks, 19 errors
+parser_no_timeout            CAUGHT   frame_parser             partial frame never dropped | FAIL: tb_frame_parser 97 checks, 4 errors
+parser_byte_order            CAUGHT   frame_parser             little-endian instead of big-endian | FAIL: tb_frame_parser 97 checks, 37 errors
+sender_bad_checksum          CAUGHT   resp_sender              answer checksum wrong | FAIL: tb_resp_sender 346 checks, 18 errors
+ctrl_latency_off_by_one      CAUGHT   infer_ctrl               latency reported one cycle short | FAIL: tb_infer_ctrl 76 checks, 7 errors
+ctrl_ignores_sender_busy     CAUGHT   infer_ctrl               answers may overlap | FAIL: tb_infer_ctrl 76 checks, 1 errors
+ctrl_send_too_early          CAUGHT   top_parallel             answer sent in the capture cycle: resp_sender latches the OLD class | FAIL: tb_de2i150_top 2156 checks, 28 errors
+hex_slide_bit_order          CAUGHT   hex7seg                  digit 2 copied in L5.28 bit order (a = MSB) | FAIL: tb_hex7seg 32 checks, 1 errors
+rom_index_shifted            CAUGHT   demo_rom                 SW[3:1] selects the next sample | FAIL: tb_demo_rom 56 checks, 27 errors
+bist_rom_address_off         CAUGHT   bist_rom                 self-test reads the next sample | FAIL: tb_bist_rom 1112 checks, 556 errors
+bist_skip_last               CAUGHT   bist_ctrl                sweep stops one sample early | FAIL: tb_bist_ctrl 30 checks, 12 errors   [expected correct 150-sweep=142 30-sweep=27]
+bist_mismatch_never          CAUGHT   bist_ctrl                a wrong answer never raises the mismatch flag | FAIL: tb_bist_ctrl 30 checks, 1 errors   [expected correct 150-sweep=142 30-sweep=27]
+bist_subset_not_latched      CAUGHT   bist_ctrl                SW[5] (30-sample subset) ignored | FAIL: tb_bist_ctrl 30 checks, 4 errors   [expected correct 150-sweep=142 30-sweep=27]
+bin2dec_tens_boundary        CAUGHT   bin2dec                  10, 20, ... shown with the wrong tens digit | FAIL: tb_bin2dec 768 checks, 46 errors
+ctrl_priority_lost_request   CAUGHT   infer_ctrl               UART request dropped when a self-test request is taken | FAIL: tb_infer_ctrl 76 checks, 2 errors
+ctrl_bist_counted            CAUGHT   infer_ctrl               self-test results counted as user inferences | FAIL: tb_infer_ctrl 76 checks, 6 errors
+top_demo_wrong_feature       CAUGHT   top_parallel             demo mode feeds the wrong feature (the bug the reference testbench missed) | FAIL: tb_de2i150_top 2156 checks, 8 errors
+top_key_in_pc_mode           CAUGHT   top_parallel             KEY[1] works in PC mode | FAIL: tb_de2i150_top 2156 checks, 2 errors
+top_frame_any_mode           CAUGHT   top_parallel             frames accepted outside PC mode | FAIL: tb_de2i150_top 2156 checks, 4 errors
+top_digits_swapped           CAUGHT   top_parallel             self-test score shown as 124 instead of 142 | FAIL: tb_de2i150_top 2156 checks, 4 errors
+lockstep_led6                CAUGHT   lockstep_ref_parallel    LEDG[6] differs from the board-tested build in self-test mode | FAIL: tb_lockstep_ref 3050 checks, 1 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
+lockstep_latency_byte        CAUGHT   lockstep_ref_shared      latency byte differs from the board-tested build | FAIL: tb_lockstep_ref 3050 checks, 741 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
+io_led_shifted               CAUGHT   board_io_test            LEDs one position off | FAIL: tb_board_io_test 66 checks, 20 errors
+46 mutants, 46 caught, 0 missed

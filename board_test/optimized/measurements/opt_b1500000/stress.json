@@ -1,0 +1,12 @@
+{
+ "proto": "opt",
+ "baud": 1500000,
+ "frames": 45000,
+ "wrong": 0,
+ "missing": 0,
+ "seconds": 2.107376199997816,
+ "samples_per_s": 21353.567531059067,
+ "bytes_on_wire": 450000,
+ "fer_upper95": 6.666666666666667e-05,
+ "fer": 0.0
+}

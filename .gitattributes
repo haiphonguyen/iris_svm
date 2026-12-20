@@ -1,0 +1,7 @@
+# Shell scripts must keep LF line endings or bash fails
+*.sh text eol=lf
+# Quartus bitstreams and media are binary
+*.sof binary
+*.mp4 binary
+*.mov binary
+*.docx binary

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "V:\pc_demo\iris_fpga_gui.py", line 1068, in <module>
+    main()
+  File "V:\pc_demo\iris_fpga_gui.py", line 1063, in main
+    IrisFpgaGuiApp(root)
+  File "V:\pc_demo\iris_fpga_gui.py", line 719, in __init__
+    self._build_ui()
+  File "V:\pc_demo\iris_fpga_gui.py", line 774, in _build_ui
+    self.log_box = scrolledtext.ScrolledText(res_lf, font=("Consolas", 9.5), wrap="none")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\tkinter\scrolledtext.py", line 27, in __init__
+    Text.__init__(self, self.frame, **kw)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\tkinter\__init__.py", line 3660, in __init__
+    Widget.__init__(self, master, 'text', cnf, kw)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\tkinter\__init__.py", line 2661, in __init__
+    self.tk.call(
+_tkinter.TclError: expected integer but got "9.5"
