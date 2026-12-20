@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import report_data as D
+import report_board as RB
 from docx_writer import Doc, run, escape
 
 ROOT = Path(__file__).resolve().parents[2]   # project root (this file is in report/project_report/)
@@ -77,11 +78,6 @@ def build(pages=None):
     q = D.quartus_rows()
     sim_rows, sim_summary = D.sim_results()
     mut_rows, mut_summary = D.mutation_results()
-    runs = D.board_runs()
-    par, sh = runs["parallel"], runs["shared4"]
-    raw_p, raw_s = D.raw_uart("parallel"), D.raw_uart("shared4")
-    rob_p, rob_s = D.robustness("parallel"), D.robustness("shared4")
-    prog_p, prog_s = D.programmer_log("parallel"), D.programmer_log("shared4")
     pkg = D.board_package_metrics()
     pkg_p = pkg["board_de2i_150_gpio_uart_parallel_q4_12"]
     pkg_s = pkg["board_de2i_150_gpio_uart_shared4_q4_12"]
@@ -90,6 +86,7 @@ def build(pages=None):
     cp_p, cp_s = D.critical_path("iris_parallel"), D.critical_path("iris_shared")
     total_checks = sum(r["checks"] for r in sim_rows)
     lock = D.lockstep_info()
+    M = RB.load()                                   # board measurement and optimization study
 
     def child(h, name):
         for c in h["__children__"]:
@@ -125,13 +122,11 @@ def build(pages=None):
         "to a PC program, a stand-alone ROM demonstration and an on-chip self-test over all 150 samples.")
     d.p("Every module has a self-checking testbench (%s, %s checks), 46 of 46 deliberately injected one-line RTL "
         "bugs are detected, and both cores match an integer reference model bit for bit on 250 vectors in three word "
-        "lengths. On the board, both cores classified the 150 Iris samples with 142 correct answers (94.67 %%) and "
-        "no answer different from the fixed-point model, over %d UART transactions per core. The core computes a "
-        "result in 60 ns (parallel) or 120 ns (shared) at 50 MHz, while the measured PC round trip has a median of "
-        "%.2f ms, dominated by the 115200-baud link. Quartus reports %s logic elements for the parallel board "
-        "image and %s logic elements with 8 embedded 9-bit multipliers for the shared one, both meeting 50 MHz."
+        "lengths. Quartus reports %s logic elements for the parallel board image and %s logic elements with 8 "
+        "embedded 9-bit multipliers for the shared one, both meeting 50 MHz. "
         % (sim_summary.replace(" tests, ", " test configurations, ").split(",")[0], f"{total_checks:,}",
-           raw_p["n"], raw_p["rtt_med"], q["iris_parallel"]["le"], q["iris_shared"]["le"]))
+           q["iris_parallel"]["le"], q["iris_shared"]["le"]) + RB.abstract_board(M))
+    d.p(RB.abstract_opt(M))
 
     d.front_heading("PROJECT SCHEDULE")
     d.p("Table {T:resp} lists the responsibilities agreed at the start of the project, and Table {T:plan} the eight-week plan "
@@ -165,9 +160,10 @@ def build(pages=None):
         ["6", "PC communication path; fit, timing and programming of the board.", "Completed: board images meet "
          "timing at 50 MHz; both architectures run on the board."],
         ["7", "Measure latency, II, throughput and communication overhead on both cores.", "Completed on the board "
-         "(Chapter 7): 150-sample runs and robustness runs for both cores."],
+         "(Chapter 8): accuracy, latency, round trip, throughput, error handling and a 45,000-frame run for both "
+         "cores."],
         ["8", "Freeze code and coefficients, repeat the workflow, final report, slides, rehearsal.",
-         "Completed: final design revision, regression and this report."],
+         "Completed: final design revision, regression, optimization study (Chapter 9) and this report."],
     ], [0.6, 3.6, 3.3], caption="Eight-week work plan and status", label="plan")
     d.section_break(fmt="lowerRoman", start=1)         # ends the front-matter section
 
@@ -213,6 +209,8 @@ def build(pages=None):
         "switches and keys, and as an on-chip self-test.",
         "Report latency, throughput, resources, timing and estimated power with the tool, device and conditions "
         "under which they were obtained.",
+        "Identify what limits accuracy, area and end-to-end speed, and evaluate an optimized variant with "
+        "measurements before and after on the same board.",
     ])
     d.p("Training and coefficient export are done on the PC. The FPGA performs inference only. Communication time "
         "and core computation time are reported separately.")
@@ -221,8 +219,8 @@ def build(pages=None):
         "Chapter 3 gives the background: the classifier, fixed-point arithmetic and the hardware concepts used. "
         "Chapter 4 lists the numbered requirements. Chapter 5 covers the model and the PC software: data, training, "
         "quantization, coefficient export, test vectors and the PC program. Chapter 6 describes the hardware "
-        "architecture and the RTL modules. Chapter 7 presents the verification, and Chapter 8 the implementation "
-        "and on-board results. The conclusion summarizes the work.")
+        "architecture and the RTL modules. Chapter 7 presents the verification, Chapter 8 the implementation "
+        "and on-board results, and Chapter 9 the optimization study. The conclusion summarizes the work.")
 
     # ============================================================ chapter 2
     d.h(1, "Chapter 2: Survey of Related Work and Platforms")
@@ -352,7 +350,7 @@ def build(pages=None):
         "Table {T:board} gives the figures used in this report.")
     d.table([
         ["Item", "Terasic DE2i-150 (used)", "Source"],
-        ["FPGA", "Cyclone IV GX EP4CGX150DF31C7", "Quartus device; programmer log: JTAG ID %s" % prog_p["jtag"]],
+        ["FPGA", "Cyclone IV GX EP4CGX150DF31C7", "Quartus device; programmer log: JTAG ID %s" % M["P"]["parallel"]["jtag"]],
         ["Logic elements / memory / multipliers", "149,760 LEs / 6,635,520 bits (720 M9K) / 720 9-bit elements "
          "(360 18x18)", "Quartus Fitter device summary"],
         ["Clock", "50 MHz oscillator, PIN_AJ16", "Manual p.36"],
@@ -1100,86 +1098,10 @@ def build(pages=None):
         "Q4.4. Q4.12 is used on the board for its margin; with other coefficients the narrower formats must be "
         "re-checked.",
     ])
-    d.h(2, "8.5. On-board results")
-    d.p("Both architectures were programmed into the DE2i-150 over JTAG; the programmer reports device %s with "
-        "JTAG ID %s and a successful configuration. The PC communicates with the board through a CP210x "
-        "USB-to-UART adapter on header JP3 at 115200 8N1 and uses the team's PC program for the classification "
-        "runs and a script for the robustness runs. The board images were those of the initial version; since the "
-        "final version produces identical outputs at every board pin (Section 7.5), the results apply to both."
-        % (prog_p["device"].split("@")[0], prog_p["jtag"]))
-    d.h(3, "8.5.1. Classification over the full data set")
-    cmet = par["classification_metrics"]["per_class"]
-    d.figure(FIG / "fig_board_confusion.png", "Confusion matrices returned by the board for all 150 samples", 5.6, label="confusion")
-    d.table([
-        ["Class", "Precision", "Recall", "F1", "Samples"],
-        *[[c["class_name"].lower(), "%.4f" % c["precision"], "%.4f" % c["recall"], "%.4f" % c["f1"], str(c["support"])]
-          for c in cmet],
-        ["Macro average", "", "", "%.4f" % par["classification_metrics"]["macro_f1"], "150"],
-    ], [1.8, 1.4, 1.4, 1.4, 1.2], caption="Per-class metrics measured on the board (identical for both cores)")
-    d.p("Both cores returned %d correct answers out of 150 (%.2f %%) and %d answers that differ from the Q4.12 "
-        "integer model of the PC program, with a measured core latency of %d and %d cycles (%d and %d ns at 50 MHz). "
-        "The eight errors are the same for both cores and match the floating-point model: five versicolor samples "
-        "classified as virginica and three virginica as versicolor (Figure {F:confusion}). Setosa is separated perfectly. "
-        "The 150 samples include the 120 training samples, so 94.67 %% is not an independent test accuracy; on "
-        "the 30 held-out samples the model gives 27/30." % (
-            par["labeled_correct"], par["accuracy_pct"], par["rtl_mismatches"] + sh["rtl_mismatches"],
-            int(par["mean_core_latency_cycles"]), int(sh["mean_core_latency_cycles"]),
-            int(par["mean_core_latency_ns"]), int(sh["mean_core_latency_ns"])))
-    d.figure(FIG / "fig_petal_scatter.png", "Classes returned by the board in the petal plane; circles mark the "
-             "eight errors", 5.2)
-    d.h(3, "8.5.2. Robustness of the link")
-    d.p("A scripted run sent, for each core, the data set three times, 1,005 fixed-point vectors (5 directed "
-        "extremes such as -32768 and 32767 in all features, and 1,000 random vectors from a fixed seed), three "
-        "corrupted-frame cases and three port reconnections. Every answer was compared with the PC program's "
-        "Q4.12 model and every latency byte with the expected value.")
-    d.table([
-        ["Item", "Parallel", "Shared"],
-        ["Valid transactions", str(raw_p["n"]), str(raw_s["n"])],
-        ["Answers different from the Q4.12 model", str(raw_p["mismatch"]), str(raw_s["mismatch"])],
-        ["Latency byte (cycles)", ", ".join(map(str, raw_p["lat"])), ", ".join(map(str, raw_s["lat"]))],
-        ["Data set repeated 3 times", "142/150 each time", "142/150 each time"],
-        ["Bad checksum / partial frame / noise bytes", "no answer; next frame correct", "no answer; next frame correct"],
-        ["Verdict", rob_p["verdict"], rob_s["verdict"]],
-    ], [3.2, 2.4, 2.4], caption="Board robustness run")
-    d.h(3, "8.5.3. Latency and round-trip time")
-    d.figure(FIG / "fig_board_rtt.png", "Distribution of the PC round-trip time measured on the board", 6.0)
-    d.table([
-        ["Quantity", "Parallel", "Shared"],
-        ["Core latency (on chip, measured)", "3 cycles = 60 ns", "6 cycles = 120 ns"],
-        ["UART wire time, 14 bytes at 115200", "1.215 ms", "1.215 ms"],
-        ["PC round trip, 150-sample run: min / median / p95 / max",
-         "%.3f / %.3f / %.3f / %.3f ms" % (par["rtt_stats"]["min_ms"], par["rtt_stats"]["p50_ms"], par["rtt_stats"]["p95_ms"], par["rtt_stats"]["max_ms"]),
-         "%.3f / %.3f / %.3f / %.3f ms" % (sh["rtt_stats"]["min_ms"], sh["rtt_stats"]["p50_ms"], sh["rtt_stats"]["p95_ms"], sh["rtt_stats"]["max_ms"])],
-        ["PC round trip, robustness run: median / mean / max",
-         "%.3f / %.3f / %.1f ms" % (raw_p["rtt_med"], raw_p["rtt_mean"], raw_p["rtt_max"]),
-         "%.3f / %.3f / %.1f ms" % (raw_s["rtt_med"], raw_s["rtt_mean"], raw_s["rtt_max"])],
-        ["Requests slower than 5 ms (robustness run)", "%d of %d" % (raw_p["over5"], raw_p["n"]),
-         "%d of %d" % (raw_s["over5"], raw_s["n"])],
-    ], [3.4, 2.3, 2.6], caption="Latency budget measured on the board", font_size=18)
-    d.p("The round trip is never shorter than about 1.5 ms, while the core needs 60 or 120 ns: more than 99.99 % of the time "
-        "per request is spent in the serial link, the USB adapter and the operating system. The few requests above "
-        "5 ms come from the PC side (scheduling, USB polling); the distribution of the fast requests is the same "
-        "for both cores. The architecture therefore does not change the end-to-end rate of this demonstration; "
-        "it matters when samples arrive faster than one per cycle, for example from an on-chip sensor interface.")
-    d.h(3, "8.5.4. Stand-alone and self-test modes")
-    d.p("The stand-alone ROM mode and the on-chip self-test are verified in simulation: the system testbench "
-        "checks all 8 ROM samples and both sweeps (P142 with LEDR = 150, P027 with LEDR = 30, L-03 / L-06), and the "
-        "lockstep test shows the same displays as the initial version at every checkpoint. The self-test feeds the same 150 samples "
-        "through the same core as the PC runs above, so its expected score of 142 agrees with the board "
-        "measurements of Section 8.5.1.")
-    d.h(2, "8.6. Discussion")
-    d.bullets([
-        "**Accuracy** is limited by the linear model, not by the hardware: float, Q4.4, Q4.8 and Q4.12 give the same "
-        "labels, and the board returned exactly the fixed-point labels.",
-        "**Architecture:** the shared core saves about 60 % of the core logic at Q4.12 for one third of the "
-        "throughput; either core is far faster than the 115200-baud link.",
-        "**Verification:** the integer model, the scoreboard, the mutation check and the lockstep comparison together "
-        "make every claim of equality testable; the initially missed injected bug of Section 7.6 shows why checking only the output "
-        "class is not enough.",
-        "**Limitations:** the 94.67 % accuracy includes the training samples (27/30 on the held-out set); the "
-        "stand-alone and self-test modes are verified in simulation; power figures are tool estimates, not "
-        "measurements.",
-    ])
+    RB.board_sections(d, d.h, M)
+
+    # ============================================================ chapter 9
+    RB.optimization_chapter(d, d.h, M)
 
     # ============================================================ conclusion
     d.h(1, "Conclusion")
@@ -1192,14 +1114,13 @@ def build(pages=None):
         "per cycle) and a shared core that reuses four multipliers (latency 6, one sample every 3 cycles). Every "
         "module has a self-checking testbench; the cores match an integer model bit for bit in three word lengths, "
         "all 46 injected bugs are detected, and a lockstep simulation shows that the board-level behaviour is "
-        "identical to that of the build run on the board.")
-    d.p("On the board, both cores classified all 150 samples with 142 correct answers and no difference from the "
-        "fixed-point model over %d transactions per core. The core needs 60 or 120 ns per sample, while the PC round "
-        "trip is about 2 ms, dominated by the serial link." % raw_p["n"])
-    d.p("Future work: reduce the twelve multiplications to eight by computing score differences, replace the "
-        "constant multipliers by shift-and-add networks, and add a pipeline stage before the argmax (the current "
-        "critical path), each evaluated with before/after measurements; and extend the board interface to stream "
-        "samples faster than the serial link allows.")
+        "identical to that of the initial version of the design.")
+    d.p(RB.conclusion_board(M))
+    d.p(RB.conclusion_opt(M))
+    d.p("Future work: issue one sample per cycle on the on-chip request path and connect the classifier to the "
+        "PCIe link between the FPGA and the on-board processor, where the core speed would matter; pack several "
+        "samples per frame on the serial link; and agree within the team whether the optimized model and "
+        "protocol replace the standard ones.")
 
     # ============================================================ references
     d.h(1, "References")
@@ -1253,7 +1174,9 @@ def build(pages=None):
     d.h(1, "Appendix A: Tools and Board Set-up")
     d.table([
         ["Tool", "Version", "Use"],
-        ["Quartus Prime Lite", "20.1.1 Build 720", "synthesis, fitting, timing analysis, power estimate, programming"],
+        ["Quartus Prime Lite", "20.1.1 Build 720", "synthesis, fitting, timing analysis, power estimate"],
+        ["Quartus Prime Programmer", "25.1std Build 1129", "programming the board over JTAG (USB-Blaster)"],
+        ["USB-to-UART adapter", "CP2102, 3.3 V logic", "serial link between the PC and header JP3"],
         ["ModelSim Intel FPGA Starter Edition", "2020.1", "all simulations"],
         ["Python", "3.13", "data generator, integer reference model, regression, mutation and figures"],
         ["scikit-learn / NumPy", "1.9.1 / 2.5.5", "training and audit of the model"],
@@ -1270,6 +1193,8 @@ def build(pages=None):
     ])
     d.p("Stand-alone mode: SW4 = 0, SW0 = 1, choose a sample with SW[3:1] and press KEY1. Self-test: SW4 = 1, "
         "SW5 = 0 (150 samples) or 1 (30 samples), press KEY1; SW3 = 1 shows the measured core latency.")
+    d.p("The optimized variant of Chapter 9 uses the same switches, keys and displays; its PC link runs at "
+        "1.5 Mbaud with 6-byte request frames (four signed 8-bit features).")
 
     # final section properties: arabic page numbers from 1
     final = ('<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter1"/><w:pgSz w:w="11906" w:h="16838"/>'
@@ -1330,17 +1255,17 @@ file nào trong dự án, mở bằng Word không bị hỏi cập nhật trư�
 chỉ có một phần, để Phong biết trước khi nộp và khi bị hỏi.
 
 ## 1. Kết quả trên board
-1. Số đo trên board (mục 8.5) lấy từ file nạp của **phiên bản đầu (initial version)**, tức gói `reference/iris_svm_de2i_150_last_run`.
-   File nạp của bản cuối (final version, `build/quartus/sof/iris_*.sof`) chưa từng chạy trên board. Báo cáo ghi một câu ở 8.5:
-   "board images were those of the initial version; ... the results apply to both", dựa trên mô phỏng lockstep
-   (mục 7.5: mọi LED, HEX và byte UART giống hệt). Nếu thầy hỏi, đây là câu trả lời; muốn bỏ câu đó thì sửa
-   `report/project_report/build_report.py`, nhưng khi đó báo cáo sẽ ngầm nói bản cuối đã chạy trên board, điều này không đúng.
-2. Chế độ ROM độc lập và tự kiểm tra (BIST, "P142") chưa thao tác trên board, chỉ kiểm chứng bằng mô phỏng.
-   Báo cáo ghi "verified in simulation".
-3. Không có ảnh chụp board, ảnh HEX hay ảnh màn hình chương trình PC. Hai video có trong `result/Video demo/`
-   nhưng máy không có ffmpeg nên chưa cắt được khung hình.
-4. Thông lượng của core shared (II 3) chỉ đo trong mô phỏng. Trên board không đo được II vì UART là nút cổ chai,
-   và board chạy bản đầu (II 6).
+1. Mục 8.5 dùng số đo ngày 19/12/2026 trên chính file nạp của bản cuối (parallel và shared, 115200 baud):
+   `board_test/standard/`. Kết quả lần chạy 15/12 bằng file nạp của gói tham khảo không còn trong báo cáo
+   (vẫn lưu ở `board_test/archive/20261215_reference_package/`).
+2. Chế độ độc lập và BIST: Phong xác nhận bằng mắt trên ảnh parallel (P142, L-03, một mẫu độc lập) và trên ảnh
+   optimized (P147, P030, L-03, 3 mẫu). Chưa thao tác tay trên ảnh shared; P027 của standard chưa xem trên board.
+3. Không có ảnh chụp board hay HEX trong báo cáo. Video của buổi sáng 19/12 ở
+   `board_test/archive/20261219_morning_pin_w15/measurements/videos/`; phần đo chiều 19/12 không quay video.
+4. Thông lượng của core shared (II 3) chỉ đo trong mô phỏng; trên board UART là nút cổ chai.
+5. Chương 9 (tối ưu) trình bày bản optimized là phương án đã đánh giá. Bản này đổi mô hình (LDA, phần của Vũ),
+   khung UART và baud (chương trình PC). Nhóm cần thống nhất trước khi coi đây là bản nộp chính.
+6. Lỗi bảng chân SW3 trong manual (W15, thực tế C2) không được nhắc trong báo cáo theo yêu cầu của Phong.
 
 ## 2. Khảo sát (chương 2)
 5. Dòng 1-7 của bảng bài báo và bảng repo lấy nguyên từ báo cáo nhóm cũ, chưa đối chiếu lại nguồn. Với từng mục,
@@ -1361,8 +1286,10 @@ chỉ có một phần, để Phong biết trước khi nộp và khi bị hỏi
    nhạy, không phải cách nhóm đã chọn C; báo cáo ghi rõ C = 1 là mặc định.
 9b. Q4.4 và Q4.8 giữ đủ nhãn trên 150 mẫu nhưng không có bảo đảm (sai số điểm lớn hơn khoảng cách nhỏ nhất);
    chỉ Q4.12 có bảo đảm. Báo cáo đã ghi rõ.
-10. Fmax của top giảm từ 107 MHz (top cũ, trước khi đổi giao diện) xuống 73 MHz; đường tới hạn là phép so sánh
-    36 bit trong `argmax3`. Báo cáo chỉ nêu số cuối và đường tới hạn.
+10. Fmax của top giảm từ 107 MHz (top cũ, trước khi đổi giao diện) xuống 73-86 MHz tùy lần build; đường tới hạn là
+    phép so sánh 36 bit trong `argmax3`. Bản optimized (chương 9) rút phép so sánh còn 17 bit, Fmax 115-138 MHz.
+10b. Chương 9: độ chính xác trung bình trên 200 lần chia có thiên lệch nhẹ do chọn mô hình trên cùng các lần chia;
+    công suất và năng lượng mỗi lần phân loại là ước lượng của công cụ.
 
 ## 4. Hình thức
 11. Mục lục, danh mục bảng và hình có số trang tính theo bản dàn trang của LibreOffice. Nếu Word dàn trang khác

@@ -1,6 +1,6 @@
 """Figures and summary tables from a board measurement (board/board_measure.py output).
 
-Usage:  python analysis/plot_board_results.py board_test/archive/20261219_morning_pin_w15/measurements
+Usage:  python analysis/plot_board_results.py <measurement dir> [<dir with sim/transcript_<arch>.log>]
 Reads   <dir>/<arch>/{results.json,samples.csv} (accuracy, latency, error handling; board_measure.py)
         <dir>/<arch>/link.json (round-trip time, host method, throughput; board_link_metrics.py)
 Writes  <dir>/figures/*.png (confusion matrices, latency, round-trip time, time budget, throughput) and <dir>/summary.json (numbers used by the measurement report)
@@ -40,6 +40,7 @@ def stats(v):
 
 def main():
     d = Path(sys.argv[1])
+    simd = Path(sys.argv[2]) if len(sys.argv) > 2 else d / "sim"   # simulation transcripts (same RTL)
     out = d / "figures"
     out.mkdir(exist_ok=True)
     data = {a: load(d, a) for a in ARCHS}
@@ -210,7 +211,7 @@ def main():
     for a in ARCHS:
         vals = [int(x["lat"]) for x in data[a][1] if x["lat"] != ""]
         lat_cnt[a] = {v: vals.count(v) for v in sorted(set(vals))}
-        t = (d / "sim" / ("transcript_%s.log" % a)).read_text(errors="replace")
+        t = (simd / ("transcript_%s.log" % a)).read_text(errors="replace")
         m = re.search(r"Core latency = (\d+) ns = (\d+) clock cycles", t)
         sim_ns[a] = int(m.group(1)) if m else None
         summ[a]["latency"] = dict(board_counts=lat_cnt[a], answers=len(vals), sim_ns=sim_ns[a])

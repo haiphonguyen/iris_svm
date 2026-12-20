@@ -5,17 +5,17 @@ file nào trong dự án, mở bằng Word không bị hỏi cập nhật trư�
 chỉ có một phần, để Phong biết trước khi nộp và khi bị hỏi.
 
 ## 1. Kết quả trên board
-1. Số đo trên board (mục 8.5) lấy từ file nạp của **phiên bản đầu (initial version)**, tức gói `reference/iris_svm_de2i_150_last_run`.
-   File nạp của bản cuối (final version, `build/quartus/sof/iris_*.sof`) chưa từng chạy trên board. Báo cáo ghi một câu ở 8.5:
-   "board images were those of the initial version; ... the results apply to both", dựa trên mô phỏng lockstep
-   (mục 7.5: mọi LED, HEX và byte UART giống hệt). Nếu thầy hỏi, đây là câu trả lời; muốn bỏ câu đó thì sửa
-   `report/project_report/build_report.py`, nhưng khi đó báo cáo sẽ ngầm nói bản cuối đã chạy trên board, điều này không đúng.
-2. Chế độ ROM độc lập và tự kiểm tra (BIST, "P142") chưa thao tác trên board, chỉ kiểm chứng bằng mô phỏng.
-   Báo cáo ghi "verified in simulation".
-3. Không có ảnh chụp board, ảnh HEX hay ảnh màn hình chương trình PC. Hai video có trong `board_test/archive/20261215_reference_package/videos/`
-   nhưng máy không có ffmpeg nên chưa cắt được khung hình.
-4. Thông lượng của core shared (II 3) chỉ đo trong mô phỏng. Trên board không đo được II vì UART là nút cổ chai,
-   và board chạy bản đầu (II 6).
+1. Mục 8.5 dùng số đo ngày 19/12/2026 trên chính file nạp của bản cuối (parallel và shared, 115200 baud):
+   `board_test/standard/`. Kết quả lần chạy 15/12 bằng file nạp của gói tham khảo không còn trong báo cáo
+   (vẫn lưu ở `board_test/archive/20261215_reference_package/`).
+2. Chế độ độc lập và BIST: Phong xác nhận bằng mắt trên ảnh parallel (P142, L-03, một mẫu độc lập) và trên ảnh
+   optimized (P147, P030, L-03, 3 mẫu). Chưa thao tác tay trên ảnh shared; P027 của standard chưa xem trên board.
+3. Không có ảnh chụp board hay HEX trong báo cáo. Video của buổi sáng 19/12 ở
+   `board_test/archive/20261219_morning_pin_w15/measurements/videos/`; phần đo chiều 19/12 không quay video.
+4. Thông lượng của core shared (II 3) chỉ đo trong mô phỏng; trên board UART là nút cổ chai.
+5. Chương 9 (tối ưu) trình bày bản optimized là phương án đã đánh giá. Bản này đổi mô hình (LDA, phần của Vũ),
+   khung UART và baud (chương trình PC). Nhóm cần thống nhất trước khi coi đây là bản nộp chính.
+6. Lỗi bảng chân SW3 trong manual (W15, thực tế C2) không được nhắc trong báo cáo theo yêu cầu của Phong.
 
 ## 2. Khảo sát (chương 2)
 5. Dòng 1-7 của bảng bài báo và bảng repo lấy nguyên từ báo cáo nhóm cũ, chưa đối chiếu lại nguồn. Với từng mục,
@@ -36,8 +36,10 @@ chỉ có một phần, để Phong biết trước khi nộp và khi bị hỏi
    nhạy, không phải cách nhóm đã chọn C; báo cáo ghi rõ C = 1 là mặc định.
 9b. Q4.4 và Q4.8 giữ đủ nhãn trên 150 mẫu nhưng không có bảo đảm (sai số điểm lớn hơn khoảng cách nhỏ nhất);
    chỉ Q4.12 có bảo đảm. Báo cáo đã ghi rõ.
-10. Fmax của top giảm từ 107 MHz (top cũ, trước khi đổi giao diện) xuống 73 MHz; đường tới hạn là phép so sánh
-    36 bit trong `argmax3`. Báo cáo chỉ nêu số cuối và đường tới hạn.
+10. Fmax của top giảm từ 107 MHz (top cũ, trước khi đổi giao diện) xuống 73-86 MHz tùy lần build; đường tới hạn là
+    phép so sánh 36 bit trong `argmax3`. Bản optimized (chương 9) rút phép so sánh còn 17 bit, Fmax 115-138 MHz.
+10b. Chương 9: độ chính xác trung bình trên 200 lần chia có thiên lệch nhẹ do chọn mô hình trên cùng các lần chia;
+    công suất và năng lượng mỗi lần phân loại là ước lượng của công cụ.
 
 ## 4. Hình thức
 11. Mục lục, danh mục bảng và hình có số trang tính theo bản dàn trang của LibreOffice. Nếu Word dàn trang khác

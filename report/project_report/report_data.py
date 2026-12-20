@@ -39,7 +39,7 @@ def mutation_results():
 
 def quartus_rows():
     rows = {}
-    files = [ROOT / "results" / "fpga" / "standard" / "results_summary.md", ROOT / "results" / "fpga" / "standard" / "results_partial.md"]
+    files = [ROOT / "results" / "fpga" / "standard" / f for f in ("results_summary.md", "results_ref_pkgsdc.md", "results_partial.md")]
     text = "\n".join(f.read_text() for f in files if f.exists())
     for line in text.splitlines():
         if line.startswith("| ") and not line.startswith("| Project") and not line.startswith("|---"):

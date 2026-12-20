@@ -22,7 +22,6 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle
 ROOT = Path(__file__).resolve().parents[2]   # project root (this file is in report/project_report/)
 OUT = ROOT / "report" / "project_report" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
-RES = ROOT / "board_test" / "archive" / "20261215_reference_package"
 
 # Palette (dataviz reference palette, first three categorical slots + text inks)
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
@@ -400,20 +399,20 @@ def fig_board_resources():
     save(fig, "fig_board_resources.png")
 
 
-def board_runs():
-    runs = {}
-    for d in sorted((RES / "pc_demo_outputs").iterdir()):
-        j = json.loads((d / "results.json").read_text())
-        runs[j["detected_arch"]] = j
-    return runs
+BOARD = ROOT / "board_test" / "standard" / "measurements"     # board measurement of 19 Dec 2026
+ARCHS = ("parallel", "shared")
+
+
+def board_results(arch):
+    return json.loads((BOARD / arch / "results.json").read_text())
 
 
 def fig_board_confusion():
-    runs = board_runs()
     fig, axs = plt.subplots(1, 2, figsize=(7.6, 3.3))
     names = ["setosa", "versicolor", "virginica"]
-    for ax, arch in zip(axs, ("parallel", "shared4")):
-        cm = runs[arch]["confusion_matrix"]
+    for ax, arch in zip(axs, ARCHS):
+        r = board_results(arch)
+        cm = r["T2"]["passes"][0]["cm"]
         ax.imshow(cm, cmap="Blues", vmin=0, vmax=60)
         for i in range(3):
             for j in range(3):
@@ -425,34 +424,24 @@ def fig_board_confusion():
         ax.set_yticklabels(names, fontsize=7.5)
         ax.set_xlabel("class returned by the FPGA")
         ax.set_ylabel("true class")
-        ax.set_title("%s core: %d/%d correct" % ("parallel" if arch == "parallel" else "shared",
-                                                runs[arch]["labeled_correct"], runs[arch]["total_samples"]),
-                     fontsize=9, color=INK)
+        ax.set_title("%s core: %d/150 correct" % (arch, r["T2"]["passes"][0]["correct"]), fontsize=9, color=INK)
         for s in ax.spines.values():
             s.set_visible(False)
-    fig.text(0.5, -0.03, "DE2i-150, all 150 Iris samples sent from the PC over UART; "
-                         "0 answers differ from the Q4.12 integer model for either core.",
-             ha="center", fontsize=7, color=INK2)
+    fig.text(0.5, -0.03, "DE2i-150, all 150 Iris samples sent from the PC over UART (first of ten identical passes); "
+                         "0 answers differ from the Q4.12 integer model.", ha="center", fontsize=7, color=INK2)
     fig.tight_layout()
     save(fig, "fig_board_confusion.png")
 
 
-def raw_rtts(arch):
-    out = []
-    for l in (RES / "verification_20261215_run2" / ("raw_uart_%s.jsonl" % arch)).read_text().splitlines():
-        out.append(json.loads(l)["rtt_ms"])
-    return out
-
-
 def fig_board_rtt():
     fig, ax = plt.subplots(figsize=(7.6, 3.0))
-    bins = [1.4 + 0.05 * i for i in range(30)]
-    for arch, col, name in (("parallel", BLUE, "parallel"), ("shared4", ORANGE, "shared")):
-        r = raw_rtts(arch)
+    bins = [1.5 + 0.05 * i for i in range(30)]
+    for arch, col in (("parallel", BLUE), ("shared", ORANGE)):
+        r = json.loads((BOARD / arch / "link.json").read_text())["rtt_ms"]
         inside = [v for v in r if v < bins[-1]]
         ax.hist(inside, bins=bins, histtype="step", lw=1.6, color=col,
-                label="%s: n=%d, median %.3f ms, %d > %.1f ms (max %.1f)" % (
-                    name, len(r), statistics.median(r), len(r) - len(inside), bins[-1], max(r)))
+                label="%s: n=%d, median %.3f ms, %d > %.2f ms (max %.2f)" % (
+                    arch, len(r), statistics.median(r), len(r) - len(inside), bins[-1], max(r)))
     ax.axvline(14 * 10 / 115200 * 1000, color=INK2, ls="--", lw=0.9)
     ax.text(14 * 10 / 115200 * 1000 + 0.02, ax.get_ylim()[1] * 0.9, "wire time\n1.215 ms", fontsize=7, color=INK2)
     ax.set_xlabel("PC round-trip time per request (ms)")
@@ -460,31 +449,34 @@ def fig_board_rtt():
     ax.grid(axis="y", color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     ax.legend(frameon=False, fontsize=7, loc="upper right")
-    fig.text(0.5, -0.04, "Every request of the robustness run: data set x3, 1005 fixed-point vectors, "
-                         "protocol and reconnect checks.",
+    fig.text(0.5, -0.04, "1500 requests per core, one at a time (write the request, read the 4-byte answer).",
              ha="center", fontsize=7, color=INK2)
     fig.tight_layout()
     save(fig, "fig_board_rtt.png")
 
 
 def fig_petal_scatter():
-    runs = board_runs()
-    s = runs["parallel"]["samples"]
+    import csv
+    feats = ml()["features"]
+    rows = [r for r in csv.DictReader(open(BOARD / "parallel" / "samples.csv", newline=""))
+            if r["test"] == "T2_all150" and r["rep"] == "0"]
+    pred = {int(r["sample"]): int(r["pred"]) for r in rows}
+    label = {int(r["sample"]): int(r["label"]) for r in rows}
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
     names = ["setosa", "versicolor", "virginica"]
     for c, col in zip(range(3), (BLUE, ORANGE, AQUA)):
-        pts = [r for r in s if r["fpga_pred"] == c]
-        ax.scatter([r["features"][2] for r in pts], [r["features"][3] for r in pts], s=16, color=col,
+        pts = [i for i in pred if pred[i] == c]
+        ax.scatter([feats[i][2] for i in pts], [feats[i][3] for i in pts], s=16, color=col,
                    edgecolor="white", linewidth=0.6, label="predicted %s" % names[c], zorder=2)
-    wrong = [r for r in s if r["fpga_pred"] != r["true_label"]]
-    ax.scatter([r["features"][2] for r in wrong], [r["features"][3] for r in wrong], s=70, facecolor="none",
+    wrong = [i for i in pred if pred[i] != label[i]]
+    ax.scatter([feats[i][2] for i in wrong], [feats[i][3] for i in wrong], s=70, facecolor="none",
                edgecolor=INK, linewidth=1.1, label="wrong (%d)" % len(wrong), zorder=3)
     ax.set_xlabel("petal length (cm)")
     ax.set_ylabel("petal width (cm)")
     ax.grid(color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     ax.legend(frameon=False, fontsize=7.5, loc="upper left")
-    fig.text(0.5, -0.03, "Predictions returned by the board (parallel run); the model also uses both sepal "
+    fig.text(0.5, -0.03, "Predictions returned by the board (parallel core); the model also uses both sepal "
                          "features, so this 2-D view does not show the decision boundary.",
              ha="center", fontsize=7, color=INK2)
     fig.tight_layout()
