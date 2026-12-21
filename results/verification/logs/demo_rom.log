@@ -1,24 +1,24 @@
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-Start time: 18:43:10 on Dec 20,2026
+Start time: 11:20:44 on Dec 21,2026
 vlog -work build/sim/lib/demo_rom "+incdir+tb" "+incdir+rtl/generated/standard/q4_12" "+incdir+rtl/generated/standard/rom" rtl/common/demo_rom.v tb/common/tb_demo_rom.v 
 -- Compiling module demo_rom
 -- Compiling module tb_demo_rom
 
 Top level modules:
 	tb_demo_rom
-End time: 18:43:10 on Dec 20,2026, Elapsed time: 0:00:00
+End time: 11:20:44 on Dec 21,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 Reading pref.tcl
 
 # 2020.1
 
 # vsim -c -lib build/sim/lib/demo_rom tb_demo_rom -do "run -all; quit -f" 
-# Start time: 18:43:11 on Dec 20,2026
+# Start time: 11:20:45 on Dec 21,2026
 # Loading build/sim/lib/demo_rom.tb_demo_rom
 # Loading build/sim/lib/demo_rom.demo_rom
 # run -all
 # PASS: tb_demo_rom 56 checks, 0 errors
 # ** Note: $finish    : tb/common/tb_demo_rom.v(32)
 #    Time: 8 ns  Iteration: 0  Instance: /tb_demo_rom
-# End time: 18:43:11 on Dec 20,2026, Elapsed time: 0:00:00
+# End time: 11:20:46 on Dec 21,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0

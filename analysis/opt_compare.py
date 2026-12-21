@@ -10,6 +10,7 @@ Sources (all produced earlier in the study):
 Output: board_test/comparison_figures/*.png, board_test/comparison_data.json
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -25,7 +26,9 @@ BT = ROOT / "board_test"
 FIG = BT / "comparison_figures"
 FIG.mkdir(parents=True, exist_ok=True)
 STD, OPT, SH, GREY = "#2a6f97", "#c8553d", "#7aa6c2", "#8a8a8a"
+OSH = "#e3a08f"                                  # optimized design with the shared core
 FINAL = "opt_b1500000"
+FINAL_SH = "opt_shared_b1500000"                 # simulated and compiled, not measured on the board
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "axes.axisbelow": True})
 
@@ -112,33 +115,35 @@ def main():
 
     # ---------- F3: core attribution (one change per step) ----------
     steps = [("att_c0_std16", "standard\n16 bit"), ("att_c1_std8", "+ 8 bit"),
-             ("att_c2_lda8", "+ LDA"), ("att_c3_opt8", "+ diff.\nform")]
-    mets = [("le", "Logic elements"), ("regs", "Registers"), ("fmax", "Fmax (MHz)"), ("dyn", "Core dynamic power (mW, vectorless)")]
-    fig, axs = plt.subplots(1, 4, figsize=(10, 3.0))
+             ("att_c2_lda8", "+ LDA"), ("att_c3_opt8", "+ diff.\nform"),
+             ("att_c4_opt8_shared", "shared\nversion")]
+    mets = [("le", "Logic elements"), ("regs", "Registers"), ("mult", "9-bit multipliers"), ("fmax", "Fmax (MHz)"),
+            ("dyn", "Dynamic power (mW, vectorless)")]
+    fig, axs = plt.subplots(1, 5, figsize=(12.6, 3.0))
     for ax, (k, title) in zip(axs, mets):
         v = [num(qo[s][k]) for s, _ in steps]
-        ax.bar(range(4), v, color=[STD, GREY, GREY, OPT], width=0.62)
+        ax.bar(range(5), v, color=[STD, GREY, GREY, OPT, OSH], width=0.62)
         for i, x in enumerate(v):
-            ax.text(i, x * 1.02, ("%.0f" if x >= 20 else "%.2f") % x, ha="center", fontsize=7)
-        ax.set_xticks(range(4), [l for _, l in steps], fontsize=6.3)
+            ax.text(i, x * 1.02 + (0.05 if x == 0 else 0), ("%.2f" if k == "dyn" else "%.0f") % x, ha="center", fontsize=7)
+        ax.set_xticks(range(5), [l for _, l in steps], fontsize=6)
         ax.set_title(title, fontsize=8.5)
         ax.set_ylim(0, max(v) * 1.18)
-    fig.suptitle("Core alone (registered I/O, virtual pins): effect of each change, applied one after another", fontsize=9)
+    fig.suptitle("Core alone (registered I/O, virtual pins): each change applied one after another, and the shared version of the result", fontsize=9)
     save(fig, "f03_core_attribution.png")
 
     # ---------- F4: whole board image ----------
     fin = qo[FINAL]
     imgs = [("Standard\nparallel", qs["iris_parallel"], STD), ("Standard\nshared", qs["iris_shared"], SH),
-            ("Optimized\n1.5 Mbaud", fin, OPT)]
+            ("Optimized\nparallel", fin, OPT), ("Optimized\nshared", qo[FINAL_SH], OSH)]
     mets = [("le", "Logic elements"), ("regs", "Registers"), ("mult", "9-bit multipliers"), ("mem", "Memory bits"),
             ("fmax", "Fmax (MHz)")]
-    fig, axs = plt.subplots(1, 5, figsize=(11, 2.8))
+    fig, axs = plt.subplots(1, 5, figsize=(13, 2.8))
     for ax, (k, title) in zip(axs, mets):
         v = [num(m[k]) or 0 for _, m, _ in imgs]
-        ax.bar(range(3), v, color=[c for *_, c in imgs], width=0.62)
+        ax.bar(range(4), v, color=[c for *_, c in imgs], width=0.62)
         for i, x in enumerate(v):
             ax.text(i, x * 1.02 + (0.1 if x == 0 else 0), "%.0f" % x, ha="center", fontsize=7)
-        ax.set_xticks(range(3), [l for l, *_ in imgs], fontsize=7)
+        ax.set_xticks(range(4), [l for l, *_ in imgs], fontsize=6.5)
         ax.set_title(title, fontsize=8.5)
         ax.set_ylim(0, max(max(v) * 1.18, 1))
     fig.suptitle("Whole board image (UART, self-test, displays and core), Quartus 20.1.1, EP4CGX150DF31C7", fontsize=9)
@@ -209,29 +214,39 @@ def main():
         fig, ax = plt.subplots(figsize=(6.4, 3.2))
         rates = ["vectorless", "6.25%", "12.5%", "25%", "50%"]
         for n, col, lab in (("iris_parallel", STD, "standard parallel"), ("iris_shared", SH, "standard shared"),
-                            (FINAL, OPT, "optimized")):
+                            (FINAL, OPT, "optimized parallel"), (FINAL_SH, OSH, "optimized shared")):
             if n in pw:
                 ax.plot(range(5), [pw[n][r]["core_dyn"] for r in rates], "o-", color=col, label=lab)
         ax.set_xticks(range(5), rates)
         ax.set_xlabel("Toggle-rate assumption of the Power Analyzer")
-        ax.set_ylabel("Core dynamic power (mW)")
-        ax.set_title("Board image, core dynamic power: Quartus estimate, NOT measured", fontsize=8.5)
+        ax.set_ylabel("Dynamic power of the FPGA logic (mW)")
+        ax.set_title("Whole board design (classifier, UART, self-test, display): Quartus estimate", fontsize=8.5)
         ax.legend(fontsize=7.5)
         save(fig, "f07_power_estimate.png")
 
     # ---------- F8: where the time goes (throughput hierarchy, log scale) ----------
-    fig, ax = plt.subplots(figsize=(6.6, 3.0))
-    lv = [("Core alone\n(II = 1, 50 MHz)", 50e6), ("On-chip request path\n(8 cycles/sample)", 50e6 / 7.93),
-          ("UART 1.5 Mbaud\nwire limit (6 B)", 25000), ("Measured burst\n1.5 Mbaud", bopt[FINAL]["stress"]["samples_per_s"]),
-          ("Standard measured\n115200 baud", bstd["parallel"]["stress"]["samples_per_s"])]
-    ax.barh(range(len(lv)), [v for _, v in lv], color=[GREY, GREY, GREY, OPT, STD], height=0.6)
-    for i, (_, v) in enumerate(lv):
-        ax.text(v * 1.15, i, "{:,.0f} /s".format(v), va="center", fontsize=7.5)
-    ax.set_yticks(range(len(lv)), [l for l, _ in lv], fontsize=7.5)
-    ax.set_xscale("log"); ax.set_xlim(500, 1e9)
+    logs = ROOT / "results" / "verification" / "logs"
+    cyc = {int(x): int(c) for x, c in re.findall(r"RESULT OPT=1 ARCH=(\d): (\d+) cycles", (logs / "run_opt.log").read_text())}
+    shm = bopt.get(FINAL_SH, {}).get("stress")               # board measurement, once it exists
+    lv = [("Core alone, 50 MHz", 50e6, 25e6), ("On-chip request path", 50e6 * 150 / cyc[0], 50e6 * 150 / cyc[1]),
+          ("UART 1.5 Mbaud\nwire limit (6 B)", 25000, 25000),
+          ("Sustained rate through the PC,\n1.5 Mbaud", bopt[FINAL]["stress"]["samples_per_s"], shm and shm["samples_per_s"])]
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    for i, (_, p, q) in enumerate(lv):
+        ax.barh(i - 0.19, p, color=OPT, height=0.34, label="optimized parallel" if i == 0 else None)
+        ax.text(p * 1.15, i - 0.19, "{:,.0f} /s".format(p), va="center", fontsize=7)
+        if q:
+            ax.barh(i + 0.19, q, color=OSH, height=0.34, label="optimized shared" if i == 0 else None)
+            ax.text(q * 1.15, i + 0.19, "{:,.0f} /s".format(q), va="center", fontsize=7)
+    v = bstd["parallel"]["stress"]["samples_per_s"]
+    ax.barh(len(lv), v, color=STD, height=0.34, label="standard parallel")
+    ax.text(v * 1.15, len(lv), "{:,.0f} /s".format(v), va="center", fontsize=7)
+    ax.set_yticks(range(len(lv) + 1), [l for l, *_ in lv] + ["Sustained rate through the PC,\nstandard, 115,200 baud"], fontsize=7.2)
+    ax.set_xscale("log"); ax.set_xlim(500, 2e9)
     ax.invert_yaxis()
     ax.set_xlabel("Samples per second (log scale)")
     ax.set_title("Throughput at each level: the link, not the logic, sets the limit", fontsize=8.5)
+    ax.legend(fontsize=7, loc="lower right")
     save(fig, "f08_throughput_hierarchy.png")
 
     (BT / "comparison_data.json").write_text(json.dumps(data, indent=1, default=str))

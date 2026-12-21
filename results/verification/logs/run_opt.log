@@ -1,13 +1,9 @@
-Reading pref.tcl
-
-# 2020.1
-
-# do sim/opt/run_opt.do
-# rtl/sys/sync_2ff.v rtl/sys/reset_sync.v rtl/sys/key_press.v rtl/sys/uart_rx.v rtl/sys/uart_tx.v rtl/sys/resp_sender.v rtl/sys/infer_ctrl.v rtl/sys/demo_rom.v rtl/sys/hex7seg.v rtl/sys/bist_rom.v rtl/sys/bist_ctrl.v rtl/sys/bin2dec.v
-# rtl/opt/frame_parser8.v rtl/opt/diff_score.v rtl/opt/decide3.v rtl/opt/iris_svm_diff.v rtl/opt/de2i150_top_opt.v
+# do sim/do/optimized/run_opt.do
+# rtl/common/sync_2ff.v rtl/common/reset_sync.v rtl/common/key_press.v rtl/common/uart_rx.v rtl/common/uart_tx.v rtl/common/resp_sender.v rtl/common/infer_ctrl.v rtl/common/demo_rom.v rtl/common/hex7seg.v rtl/common/bist_rom.v rtl/common/bist_ctrl.v rtl/common/bin2dec.v
+# rtl/optimized/frame_parser8.v rtl/optimized/diff_score.v rtl/optimized/decide3.v rtl/optimized/iris_svm_diff.v rtl/optimized/iris_svm_diff_shared.v rtl/optimized/de2i150_top_opt.v
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 16:31:51 on Dec 19,2026
-# vlog -work work_opt "+incdir+rtl/opt/data" "+incdir+rtl/opt" "+incdir+tb" rtl/sys/sync_2ff.v rtl/sys/reset_sync.v rtl/sys/key_press.v rtl/sys/uart_rx.v rtl/sys/uart_tx.v rtl/sys/resp_sender.v rtl/sys/infer_ctrl.v rtl/sys/demo_rom.v rtl/sys/hex7seg.v rtl/sys/bist_rom.v rtl/sys/bist_ctrl.v rtl/sys/bin2dec.v rtl/opt/frame_parser8.v rtl/opt/diff_score.v rtl/opt/decide3.v rtl/opt/iris_svm_diff.v rtl/opt/de2i150_top_opt.v tb/opt/tb_iris_svm_diff.v tb/opt/tb_de2i150_top_opt.v tb/opt/tb_bist_cycles.v 
+# Start time: 11:22:19 on Dec 21,2026
+# vlog -work build/sim/lib/work_opt "+incdir+rtl/generated/optimized/rom" "+incdir+rtl/generated/optimized" "+incdir+tb" rtl/common/sync_2ff.v rtl/common/reset_sync.v rtl/common/key_press.v rtl/common/uart_rx.v rtl/common/uart_tx.v rtl/common/resp_sender.v rtl/common/infer_ctrl.v rtl/common/demo_rom.v rtl/common/hex7seg.v rtl/common/bist_rom.v rtl/common/bist_ctrl.v rtl/common/bin2dec.v rtl/optimized/frame_parser8.v rtl/optimized/diff_score.v rtl/optimized/decide3.v rtl/optimized/iris_svm_diff.v rtl/optimized/iris_svm_diff_shared.v rtl/optimized/de2i150_top_opt.v tb/optimized/tb_iris_svm_diff.v tb/optimized/tb_iris_svm_diff_shared.v tb/optimized/tb_de2i150_top_opt.v tb/optimized/tb_bist_cycles.v 
 # -- Compiling module sync_2ff
 # -- Compiling module reset_sync
 # -- Compiling module key_press
@@ -24,84 +20,153 @@ Reading pref.tcl
 # -- Compiling module diff_score
 # -- Compiling module decide3
 # -- Compiling module iris_svm_diff
+# -- Compiling module iris_svm_diff_shared
 # -- Compiling module de2i150_top_opt
 # -- Compiling module tb_iris_svm_diff
+# -- Compiling module tb_iris_svm_diff_shared
 # -- Compiling module tb_de2i150_top_opt
 # -- Compiling module tb_bist_cycles
 # 
 # Top level modules:
 # 	tb_iris_svm_diff
+# 	tb_iris_svm_diff_shared
 # 	tb_de2i150_top_opt
 # 	tb_bist_cycles
-# End time: 16:31:52 on Dec 19,2026, Elapsed time: 0:00:01
+# End time: 11:22:19 on Dec 21,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vsim -c -onfinish stop -lib work_opt tb_iris_svm_diff 
-# Start time: 16:31:52 on Dec 19,2026
-# Loading work_opt.tb_iris_svm_diff
-# Loading work_opt.iris_svm_diff
-# Loading work_opt.diff_score
-# Loading work_opt.decide3
+# vsim -c -onfinish stop -lib build/sim/lib/work_opt tb_iris_svm_diff 
+# Start time: 11:22:19 on Dec 21,2026
+# Loading build/sim/lib/work_opt.tb_iris_svm_diff
+# Loading build/sim/lib/work_opt.iris_svm_diff
+# Loading build/sim/lib/work_opt.diff_score
+# Loading build/sim/lib/work_opt.decide3
 # vectors 5809, sent 5811, gap cycles 4351
 # PASS: tb_iris_svm_diff 23251 checks, 0 errors
-# ** Note: $finish    : tb/opt/tb_iris_svm_diff.v(119)
+# ** Note: $finish    : tb/optimized/tb_iris_svm_diff.v(119)
 #    Time: 203971 ns  Iteration: 0  Instance: /tb_iris_svm_diff
-# Break in Module tb_iris_svm_diff at tb/opt/tb_iris_svm_diff.v line 119
-# Stopped at tb/opt/tb_iris_svm_diff.v line 119
-# End time: 16:31:52 on Dec 19,2026, Elapsed time: 0:00:00
+# Break in Module tb_iris_svm_diff at tb/optimized/tb_iris_svm_diff.v line 119
+# Stopped at tb/optimized/tb_iris_svm_diff.v line 119
+# End time: 11:22:19 on Dec 21,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vsim -c -onfinish stop -lib work_opt tb_de2i150_top_opt 
-# Start time: 16:31:52 on Dec 19,2026
-# Loading work_opt.tb_de2i150_top_opt
-# Loading work_opt.de2i150_top_opt
-# Loading work_opt.reset_sync
-# Loading work_opt.sync_2ff
-# Loading work_opt.key_press
-# Loading work_opt.demo_rom
-# Loading work_opt.uart_rx
-# Loading work_opt.frame_parser8
-# Loading work_opt.bist_rom
-# Loading work_opt.bist_ctrl
-# Loading work_opt.infer_ctrl
-# Loading work_opt.iris_svm_diff
-# Loading work_opt.diff_score
-# Loading work_opt.decide3
-# Loading work_opt.resp_sender
-# Loading work_opt.uart_tx
-# Loading work_opt.bin2dec
-# Loading work_opt.hex7seg
+# vsim -c -onfinish stop -lib build/sim/lib/work_opt tb_de2i150_top_opt 
+# Start time: 11:22:19 on Dec 21,2026
+# Loading build/sim/lib/work_opt.tb_de2i150_top_opt
+# Loading build/sim/lib/work_opt.de2i150_top_opt
+# Loading build/sim/lib/work_opt.reset_sync
+# Loading build/sim/lib/work_opt.sync_2ff
+# Loading build/sim/lib/work_opt.key_press
+# Loading build/sim/lib/work_opt.demo_rom
+# Loading build/sim/lib/work_opt.uart_rx
+# Loading build/sim/lib/work_opt.frame_parser8
+# Loading build/sim/lib/work_opt.bist_rom
+# Loading build/sim/lib/work_opt.bist_ctrl
+# Loading build/sim/lib/work_opt.infer_ctrl
+# Loading build/sim/lib/work_opt.resp_sender
+# Loading build/sim/lib/work_opt.uart_tx
+# Loading build/sim/lib/work_opt.bin2dec
+# Loading build/sim/lib/work_opt.hex7seg
+# Loading build/sim/lib/work_opt.iris_svm_diff
+# Loading build/sim/lib/work_opt.diff_score
+# Loading build/sim/lib/work_opt.decide3
 # correct: 147/150, 30/30
 # PASS: tb_de2i150_top_opt 817 checks, 0 errors
-# ** Note: $finish    : tb/opt/tb_de2i150_top_opt.v(200)
+# ** Note: $finish    : tb/optimized/tb_de2i150_top_opt.v(203)
 #    Time: 5146210 ns  Iteration: 1  Instance: /tb_de2i150_top_opt
-# Break in Module tb_de2i150_top_opt at tb/opt/tb_de2i150_top_opt.v line 200
-# Stopped at tb/opt/tb_de2i150_top_opt.v line 200
-# End time: 16:31:54 on Dec 19,2026, Elapsed time: 0:00:02
+# Break in Module tb_de2i150_top_opt at tb/optimized/tb_de2i150_top_opt.v line 203
+# Stopped at tb/optimized/tb_de2i150_top_opt.v line 203
+# End time: 11:22:21 on Dec 21,2026, Elapsed time: 0:00:02
 # Errors: 0, Warnings: 0
-# vsim -c -onfinish stop -lib work_opt tb_bist_cycles -GOPT=1 
-# Start time: 16:31:54 on Dec 19,2026
-# Loading work_opt.tb_bist_cycles
-# Loading work_opt.de2i150_top_opt
-# Loading work_opt.reset_sync
-# Loading work_opt.sync_2ff
-# Loading work_opt.key_press
-# Loading work_opt.demo_rom
-# Loading work_opt.uart_rx
-# Loading work_opt.frame_parser8
-# Loading work_opt.bist_rom
-# Loading work_opt.bist_ctrl
-# Loading work_opt.infer_ctrl
-# Loading work_opt.iris_svm_diff
-# Loading work_opt.diff_score
-# Loading work_opt.decide3
-# Loading work_opt.resp_sender
-# Loading work_opt.uart_tx
-# Loading work_opt.bin2dec
-# Loading work_opt.hex7seg
+# vsim -c -onfinish stop -lib build/sim/lib/work_opt tb_bist_cycles -GOPT=1 
+# Start time: 11:22:21 on Dec 21,2026
+# Loading build/sim/lib/work_opt.tb_bist_cycles
+# Loading build/sim/lib/work_opt.de2i150_top_opt
+# Loading build/sim/lib/work_opt.reset_sync
+# Loading build/sim/lib/work_opt.sync_2ff
+# Loading build/sim/lib/work_opt.key_press
+# Loading build/sim/lib/work_opt.demo_rom
+# Loading build/sim/lib/work_opt.uart_rx
+# Loading build/sim/lib/work_opt.frame_parser8
+# Loading build/sim/lib/work_opt.bist_rom
+# Loading build/sim/lib/work_opt.bist_ctrl
+# Loading build/sim/lib/work_opt.infer_ctrl
+# Loading build/sim/lib/work_opt.resp_sender
+# Loading build/sim/lib/work_opt.uart_tx
+# Loading build/sim/lib/work_opt.bin2dec
+# Loading build/sim/lib/work_opt.hex7seg
+# Loading build/sim/lib/work_opt.iris_svm_diff
+# Loading build/sim/lib/work_opt.diff_score
+# Loading build/sim/lib/work_opt.decide3
 # RESULT OPT=1 ARCH=0: 1189 cycles for 150 samples = 7.93 cycles/sample -> 6.31 M samples/s at 50 MHz
-# ** Note: $finish    : tb/opt/tb_bist_cycles.v(27)
+# ** Note: $finish    : tb/optimized/tb_bist_cycles.v(27)
 #    Time: 24450 ns  Iteration: 2  Instance: /tb_bist_cycles
-# Break in Module tb_bist_cycles at tb/opt/tb_bist_cycles.v line 27
-# Stopped at tb/opt/tb_bist_cycles.v line 27
-# End time: 16:31:55 on Dec 19,2026, Elapsed time: 0:00:01
+# Break in Module tb_bist_cycles at tb/optimized/tb_bist_cycles.v line 27
+# Stopped at tb/optimized/tb_bist_cycles.v line 27
+# End time: 11:22:22 on Dec 21,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop -lib build/sim/lib/work_opt tb_iris_svm_diff_shared 
+# Start time: 11:22:22 on Dec 21,2026
+# Loading build/sim/lib/work_opt.tb_iris_svm_diff_shared
+# Loading build/sim/lib/work_opt.iris_svm_diff_shared
+# Loading build/sim/lib/work_opt.decide3
+# vectors 5809, sent 5811, gap cycles 4351
+# PASS: tb_iris_svm_diff_shared 26154 checks, 0 errors
+# ** Note: $finish    : tb/optimized/tb_iris_svm_diff_shared.v(124)
+#    Time: 276951 ns  Iteration: 0  Instance: /tb_iris_svm_diff_shared
+# Break in Module tb_iris_svm_diff_shared at tb/optimized/tb_iris_svm_diff_shared.v line 124
+# Stopped at tb/optimized/tb_iris_svm_diff_shared.v line 124
+# End time: 11:22:22 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop -lib build/sim/lib/work_opt tb_de2i150_top_opt -GEXP_LAT=5 -GARCH=1 
+# Start time: 11:22:22 on Dec 21,2026
+# Loading build/sim/lib/work_opt.tb_de2i150_top_opt
+# Loading build/sim/lib/work_opt.de2i150_top_opt
+# Loading build/sim/lib/work_opt.reset_sync
+# Loading build/sim/lib/work_opt.sync_2ff
+# Loading build/sim/lib/work_opt.key_press
+# Loading build/sim/lib/work_opt.demo_rom
+# Loading build/sim/lib/work_opt.uart_rx
+# Loading build/sim/lib/work_opt.frame_parser8
+# Loading build/sim/lib/work_opt.bist_rom
+# Loading build/sim/lib/work_opt.bist_ctrl
+# Loading build/sim/lib/work_opt.infer_ctrl
+# Loading build/sim/lib/work_opt.resp_sender
+# Loading build/sim/lib/work_opt.uart_tx
+# Loading build/sim/lib/work_opt.bin2dec
+# Loading build/sim/lib/work_opt.hex7seg
+# Loading build/sim/lib/work_opt.iris_svm_diff_shared
+# Loading build/sim/lib/work_opt.decide3
+# correct: 147/150, 30/30
+# PASS: tb_de2i150_top_opt 817 checks, 0 errors
+# ** Note: $finish    : tb/optimized/tb_de2i150_top_opt.v(203)
+#    Time: 5152290 ns  Iteration: 1  Instance: /tb_de2i150_top_opt
+# Break in Module tb_de2i150_top_opt at tb/optimized/tb_de2i150_top_opt.v line 203
+# Stopped at tb/optimized/tb_de2i150_top_opt.v line 203
+# End time: 11:22:25 on Dec 21,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop -lib build/sim/lib/work_opt tb_bist_cycles -GARCH=1 -GOPT=1 
+# Start time: 11:22:25 on Dec 21,2026
+# Loading build/sim/lib/work_opt.tb_bist_cycles
+# Loading build/sim/lib/work_opt.de2i150_top_opt
+# Loading build/sim/lib/work_opt.reset_sync
+# Loading build/sim/lib/work_opt.sync_2ff
+# Loading build/sim/lib/work_opt.key_press
+# Loading build/sim/lib/work_opt.demo_rom
+# Loading build/sim/lib/work_opt.uart_rx
+# Loading build/sim/lib/work_opt.frame_parser8
+# Loading build/sim/lib/work_opt.bist_rom
+# Loading build/sim/lib/work_opt.bist_ctrl
+# Loading build/sim/lib/work_opt.infer_ctrl
+# Loading build/sim/lib/work_opt.resp_sender
+# Loading build/sim/lib/work_opt.uart_tx
+# Loading build/sim/lib/work_opt.bin2dec
+# Loading build/sim/lib/work_opt.hex7seg
+# Loading build/sim/lib/work_opt.iris_svm_diff_shared
+# Loading build/sim/lib/work_opt.decide3
+# RESULT OPT=1 ARCH=1: 1489 cycles for 150 samples = 9.93 cycles/sample -> 5.04 M samples/s at 50 MHz
+# ** Note: $finish    : tb/optimized/tb_bist_cycles.v(27)
+#    Time: 30450 ns  Iteration: 2  Instance: /tb_bist_cycles
+# Break in Module tb_bist_cycles at tb/optimized/tb_bist_cycles.v line 27
+# Stopped at tb/optimized/tb_bist_cycles.v line 27
+# End time: 11:22:25 on Dec 21,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 #  quit -f

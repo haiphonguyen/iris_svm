@@ -294,5 +294,79 @@
    "io": 10.62,
    "confidence": "Low: user provided insufficient toggle rate data"
   }
+ },
+ "opt_shared_b1500000": {
+  "vectorless": {
+   "total": 166.06,
+   "core_dyn": 7.6,
+   "core_static": 118.78,
+   "io": 39.68,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "6.25%": {
+   "total": 161.14,
+   "core_dyn": 10.17,
+   "core_static": 118.77,
+   "io": 32.2,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "12.5%": {
+   "total": 163.91,
+   "core_dyn": 11.6,
+   "core_static": 118.77,
+   "io": 33.54,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "25%": {
+   "total": 169.44,
+   "core_dyn": 14.46,
+   "core_static": 118.78,
+   "io": 36.2,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "50%": {
+   "total": 180.51,
+   "core_dyn": 20.17,
+   "core_static": 118.81,
+   "io": 41.54,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  }
+ },
+ "att_c4_opt8_shared": {
+  "vectorless": {
+   "total": 133.06,
+   "core_dyn": 3.75,
+   "core_static": 118.69,
+   "io": 10.62,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "6.25%": {
+   "total": 132.91,
+   "core_dyn": 3.6,
+   "core_static": 118.69,
+   "io": 10.62,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "12.5%": {
+   "total": 133.36,
+   "core_dyn": 4.05,
+   "core_static": 118.69,
+   "io": 10.62,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "25%": {
+   "total": 134.27,
+   "core_dyn": 4.95,
+   "core_static": 118.69,
+   "io": 10.62,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "50%": {
+   "total": 136.08,
+   "core_dyn": 6.76,
+   "core_static": 118.7,
+   "io": 10.62,
+   "confidence": "Low: user provided insufficient toggle rate data"
+  }
  }
 }

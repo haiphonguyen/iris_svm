@@ -238,5 +238,35 @@
   "dyn": "3.49 mW",
   "crit": [],
   "exit": 0
+ },
+ "opt_shared_b1500000": {
+  "name": "opt_shared_b1500000",
+  "le": "716",
+  "regs": "446",
+  "mult": "4",
+  "mem": "7,936",
+  "pins": "55",
+  "fmax": "140.94 MHz",
+  "setup": 12.905,
+  "hold": 0.175,
+  "power": "166.06 mW",
+  "dyn": "7.60 mW",
+  "crit": [],
+  "exit": 0
+ },
+ "att_c4_opt8_shared": {
+  "name": "att_c4_opt8_shared",
+  "le": "232",
+  "regs": "215",
+  "mult": "4",
+  "mem": "0",
+  "pins": "1",
+  "fmax": "152.23 MHz",
+  "setup": 13.431,
+  "hold": 0.18,
+  "power": "133.06 mW",
+  "dyn": "3.75 mW",
+  "crit": [],
+  "exit": 0
  }
 }

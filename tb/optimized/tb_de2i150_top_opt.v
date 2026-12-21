@@ -9,6 +9,7 @@
 //   T6 stand-alone: all 8 ROM slots (SW[3:1]) give " C-k" with the model class
 `timescale 1ns/1ps
 module tb_de2i150_top_opt;
+    parameter  ARCH = 0, EXP_LAT = 3;       // shared core: ARCH = 1, EXP_LAT = 5
     localparam CPB = 16, TIMEOUT = 2000, DEB = 4;
 
     reg        clk = 1'b0;
@@ -21,7 +22,7 @@ module tb_de2i150_top_opt;
 
     `include "tb_util.vh"
 
-    de2i150_top_opt #(.CLK_FREQ(50_000_000), .BAUD(50_000_000 / CPB),
+    de2i150_top_opt #(.ARCH(ARCH), .CLK_FREQ(50_000_000), .BAUD(50_000_000 / CPB),
                       .RX_TIMEOUT(TIMEOUT), .DEBOUNCE(DEB)) dut (
         .CLOCK_50(clk), .KEY(KEY), .SW(SW), .UART_RXD(rxd), .UART_TXD(txd),
         .LEDG(LEDG), .LEDR(LEDR), .HEX0(HEX0), .HEX1(HEX1), .HEX2(HEX2), .HEX3(HEX3)
@@ -104,7 +105,7 @@ module tb_de2i150_top_opt;
             check(g0 & g1 & g2 & g3, 1, "PC got 4 bytes");
             check(r0, 8'h55, "answer header");
             check(r1, spred[i], "answer class");
-            check(r2, 3, "answer latency");
+            check(r2, EXP_LAT, "answer latency");
             check(r3, r1 ^ r2, "answer checksum");
         end
     endtask
@@ -179,7 +180,7 @@ module tb_de2i150_top_opt;
         check_hex(P, good150 / 100, (good150 / 10) % 10, good150 % 10, "T4 P + correct");
         SW[3] = 1'b1;
         repeat (10) @(posedge clk);
-        check_hex(L, DASH, 0, 3, "T4 L-03");
+        check_hex(L, DASH, 0, EXP_LAT, "T4 L-nn");
         SW[3] = 1'b0;
         // T5
         SW[5] = 1'b1;

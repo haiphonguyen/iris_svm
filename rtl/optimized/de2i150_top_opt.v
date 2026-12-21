@@ -1,13 +1,16 @@
 // de2i150_top_opt: optimized Iris classifier on the DE2i-150 (EP4CGX150DF31C7).
 // Same board interface, modes, displays and LEDs as de2i150_top (see that file), except:
-//   - core     : iris_svm_diff (LDA model, 8-bit Q4.4, two difference scores, 8 products)
+//   - core     : ARCH = 0 iris_svm_diff (LDA model, 8-bit Q4.4, two difference scores, 8 products)
+//                ARCH = 1 iris_svm_diff_shared (same model, 4 shared multipliers, latency 5)
+//                The images measured on the board on 2026-12-19 are ARCH = 0; ARCH = 1 is simulated only.
 //   - PC frame : AA x0 x1 x2 x3 XOR, 6 bytes, x signed 8-bit Q4.4 (frame_parser8)
 //   - BAUD     : set per build (the standard design is fixed at 115200)
-//   - self-test: "P147" on all 150 samples, "P030" on the 30 test samples, "L-03" latency
+//   - self-test: "P147" on all 150 samples, "P030" on the 30 test samples, "L-03" (ARCH 1: "L-05")
 // Answer frame to the PC is unchanged: 55 class latency class^latency.
 // The ROM modules are the standard ones; the opt project points their include path to
 // rtl/generated/optimized/rom (Q4.4 values sign-extended to 16 bits, gold class of the optimized model).
 module de2i150_top_opt #(
+    parameter ARCH       = 0,            // 0: parallel core, 1: shared core
     parameter CLK_FREQ   = 50_000_000,
     parameter BAUD       = 115_200,
     parameter RX_TIMEOUT = 1_000_000,    // 20 ms without a byte drops a partial frame
@@ -124,13 +127,25 @@ module de2i150_top_opt #(
     // ---------------- SVM core ----------------
     // infer_ctrl keeps 16-bit ports; the sources hold sign-extended Q4.4, so the low
     // 8 bits are the whole value (the upper bits are copies of bit 7).
-    iris_svm_diff #(.DATA_W(DATA_W), .DIFF_W(DIFF_W), .ACC_W(ACC_W)) u_core (
-        .clk(CLOCK_50), .rst_n(rst_n),
-        .valid_in(core_valid), .ready_in(core_ready),
-        .x0(cx0[DATA_W-1:0]), .x1(cx1[DATA_W-1:0]), .x2(cx2[DATA_W-1:0]), .x3(cx3[DATA_W-1:0]),
-        .valid_out(core_valid_out), .pred_class(core_class),
-        .d0(core_d0), .d1(core_d1)
-    );
+    generate
+        if (ARCH == 0) begin : g_parallel
+            iris_svm_diff #(.DATA_W(DATA_W), .DIFF_W(DIFF_W), .ACC_W(ACC_W)) u_core (
+                .clk(CLOCK_50), .rst_n(rst_n),
+                .valid_in(core_valid), .ready_in(core_ready),
+                .x0(cx0[DATA_W-1:0]), .x1(cx1[DATA_W-1:0]), .x2(cx2[DATA_W-1:0]), .x3(cx3[DATA_W-1:0]),
+                .valid_out(core_valid_out), .pred_class(core_class),
+                .d0(core_d0), .d1(core_d1)
+            );
+        end else begin : g_shared
+            iris_svm_diff_shared #(.DATA_W(DATA_W), .DIFF_W(DIFF_W), .ACC_W(ACC_W)) u_core (
+                .clk(CLOCK_50), .rst_n(rst_n),
+                .valid_in(core_valid), .ready_in(core_ready),
+                .x0(cx0[DATA_W-1:0]), .x1(cx1[DATA_W-1:0]), .x2(cx2[DATA_W-1:0]), .x3(cx3[DATA_W-1:0]),
+                .valid_out(core_valid_out), .pred_class(core_class),
+                .d0(core_d0), .d1(core_d1)
+            );
+        end
+    endgenerate
 
     // ---------------- UART transmit path ----------------
     wire       tx_start, tx_done, tx_busy;
@@ -200,7 +215,7 @@ module de2i150_top_opt #(
     assign LEDG[1] = bist_mode ? (bist_finished &&  bist_mismatch) : (has_result && (res_class == 2'd1));
     assign LEDG[2] = bist_mode ? bist_running                       : (has_result && (res_class == 2'd2));
     assign LEDG[3] = bist_mode ? bist_finished                      : has_result;
-    assign LEDG[4] = 1'b0;                 // parallel-type core
+    assign LEDG[4] = (ARCH != 0);          // 0: parallel, 1: shared
     assign LEDG[5] = bist_mode | sw_s[0];
     assign LEDG[6] = bist_mode ? test30 : rx_toggle;
     assign LEDG[7] = chk_flag;

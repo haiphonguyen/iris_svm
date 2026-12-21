@@ -1,24 +1,24 @@
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-Start time: 18:42:36 on Dec 20,2026
+Start time: 11:20:22 on Dec 21,2026
 vlog -work build/sim/lib/argmax3 "+incdir+tb" "+incdir+rtl/generated/standard/q4_12" "+incdir+rtl/generated/standard/rom" rtl/standard/argmax3.v tb/standard/tb_argmax3.v 
 -- Compiling module argmax3
 -- Compiling module tb_argmax3
 
 Top level modules:
 	tb_argmax3
-End time: 18:42:36 on Dec 20,2026, Elapsed time: 0:00:00
+End time: 11:20:22 on Dec 21,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 Reading pref.tcl
 
 # 2020.1
 
 # vsim -c -lib build/sim/lib/argmax3 tb_argmax3 -do "run -all; quit -f" 
-# Start time: 18:42:37 on Dec 20,2026
+# Start time: 11:20:23 on Dec 21,2026
 # Loading build/sim/lib/argmax3.tb_argmax3
 # Loading build/sim/lib/argmax3.argmax3
 # run -all
 # PASS: tb_argmax3 11059 checks, 0 errors
 # ** Note: $finish    : tb/standard/tb_argmax3.v(88)
 #    Time: 88540 ns  Iteration: 1  Instance: /tb_argmax3
-# End time: 18:42:37 on Dec 20,2026, Elapsed time: 0:00:00
+# End time: 11:20:23 on Dec 21,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0

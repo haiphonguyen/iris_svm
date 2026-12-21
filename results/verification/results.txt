@@ -35,6 +35,10 @@ lockstep_ref_parallel          PASS: tb_lockstep_ref 3050 checks, 0 errors   [14
 lockstep_ref_shared            PASS: tb_lockstep_ref 3050 checks, 0 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
 opt_core                       PASS: tb_iris_svm_diff 23251 checks, 0 errors
 opt_top                        PASS: tb_de2i150_top_opt 817 checks, 0 errors
+opt_shared_core                PASS: tb_iris_svm_diff_shared 26154 checks, 0 errors
+opt_shared_top                 PASS: tb_de2i150_top_opt 817 checks, 0 errors
+opt_sequence_parallel          PASS: tb_opt_sequence 42671 checks, 0 errors
+opt_sequence_shared            PASS: tb_opt_sequence 42671 checks, 0 errors
 gpio_scan                      PASS: tb_gpio_scan 1178 checks, 0 errors
 pin_finder                     PASS: tb_pin_finder 6 checks, 0 errors
-39 tests, 39 passed, 0 failed
+43 tests, 43 passed, 0 failed

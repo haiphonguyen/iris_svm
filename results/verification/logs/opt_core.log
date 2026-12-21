@@ -1,5 +1,5 @@
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-Start time: 19:13:52 on Dec 20,2026
+Start time: 11:21:18 on Dec 21,2026
 vlog -work build/sim/lib/opt_core "+incdir+tb" "+incdir+rtl/generated/optimized/rom" "+incdir+rtl/generated/optimized" rtl/optimized/diff_score.v rtl/optimized/decide3.v rtl/optimized/iris_svm_diff.v tb/optimized/tb_iris_svm_diff.v 
 -- Compiling module diff_score
 -- Compiling module decide3
@@ -8,14 +8,14 @@ vlog -work build/sim/lib/opt_core "+incdir+tb" "+incdir+rtl/generated/optimized/
 
 Top level modules:
 	tb_iris_svm_diff
-End time: 19:13:53 on Dec 20,2026, Elapsed time: 0:00:01
+End time: 11:21:18 on Dec 21,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 Reading pref.tcl
 
 # 2020.1
 
 # vsim -c -lib build/sim/lib/opt_core tb_iris_svm_diff -do "run -all; quit -f" 
-# Start time: 19:13:53 on Dec 20,2026
+# Start time: 11:21:19 on Dec 21,2026
 # Loading build/sim/lib/opt_core.tb_iris_svm_diff
 # Loading build/sim/lib/opt_core.iris_svm_diff
 # Loading build/sim/lib/opt_core.diff_score
@@ -25,5 +25,5 @@ Reading pref.tcl
 # PASS: tb_iris_svm_diff 23251 checks, 0 errors
 # ** Note: $finish    : tb/optimized/tb_iris_svm_diff.v(119)
 #    Time: 203971 ns  Iteration: 0  Instance: /tb_iris_svm_diff
-# End time: 19:13:54 on Dec 20,2026, Elapsed time: 0:00:01
+# End time: 11:21:20 on Dec 21,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0

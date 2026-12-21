@@ -2,6 +2,7 @@
 // Same idea as core_synth_wrap: one register on every core input and output, all ports
 // virtual pins. s0_q/s1_q carry d0/d1 (the optimized core has two scores, not three).
 module core_opt_wrap #(
+    parameter ARCH   = 0,                // 0: iris_svm_diff, 1: iris_svm_diff_shared
     parameter DATA_W = 8,
     parameter DIFF_W = 9,
     parameter ACC_W  = 17
@@ -31,8 +32,17 @@ module core_opt_wrap #(
         end
     end
 
-    iris_svm_diff #(.DATA_W(DATA_W), .DIFF_W(DIFF_W), .ACC_W(ACC_W)) u_core (
-        .clk(clk), .rst_n(rst_n), .valid_in(v_r), .ready_in(ready),
-        .x0(x0_r), .x1(x1_r), .x2(x2_r), .x3(x3_r),
-        .valid_out(valid), .pred_class(cls), .d0(d0), .d1(d1));
+    generate
+        if (ARCH == 0) begin : g_par
+            iris_svm_diff #(.DATA_W(DATA_W), .DIFF_W(DIFF_W), .ACC_W(ACC_W)) u_core (
+                .clk(clk), .rst_n(rst_n), .valid_in(v_r), .ready_in(ready),
+                .x0(x0_r), .x1(x1_r), .x2(x2_r), .x3(x3_r),
+                .valid_out(valid), .pred_class(cls), .d0(d0), .d1(d1));
+        end else begin : g_sh
+            iris_svm_diff_shared #(.DATA_W(DATA_W), .DIFF_W(DIFF_W), .ACC_W(ACC_W)) u_core (
+                .clk(clk), .rst_n(rst_n), .valid_in(v_r), .ready_in(ready),
+                .x0(x0_r), .x1(x1_r), .x2(x2_r), .x3(x3_r),
+                .valid_out(valid), .pred_class(cls), .d0(d0), .d1(d1));
+        end
+    endgenerate
 endmodule

@@ -8,6 +8,8 @@ Core-only builds (virtual pins, register to register), one factor changed per st
   att_c1_std8          standard core, OvR SVM,  8 bit, 3 scores      (word length)
   att_c2_lda8          standard core, LDA,      8 bit, 3 scores      (model coefficients)
   att_c3_opt8          optimized core, LDA,     8 bit, difference form (8 products, 17-bit compare)
+  att_c4_opt8_shared   shared version of att_c3_opt8 (4 multipliers, II 2)
+opt_shared_b1500000    optimized design with the shared core (simulated and compiled, not measured on the board)
 
 Usage: python quartus/scripts/run_quartus_opt.py [name filters...]   (no filter = everything)
 Results: results/fpga/optimized/results_opt.md and results_opt.json
@@ -22,7 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_quartus as RQ
 
 OPT_FILES = ["rtl/optimized/frame_parser8.v", "rtl/optimized/diff_score.v", "rtl/optimized/decide3.v",
-             "rtl/optimized/iris_svm_diff.v", "rtl/optimized/de2i150_top_opt.v"]
+             "rtl/optimized/iris_svm_diff.v", "rtl/optimized/iris_svm_diff_shared.v",
+             "rtl/optimized/de2i150_top_opt.v"]
 BAUDS = (115200, 230400, 460800, 921600, 1000000, 1500000, 2000000, 3000000)
 STD_BAUDS = (921600, 1000000, 2000000, 3000000)
 
@@ -35,6 +38,10 @@ for b in STD_BAUDS:
     PROJ.append(dict(name="std_par_b%d" % b, dir="opt/std_par_b%d" % b, top="de2i150_top",
                      files=RQ.SVM_FILES, params={"ARCH": 0, "BAUD": b}, fmt="q4_12", board=True,
                      ports=RQ.PORTS_SVM, uart="gpio"))
+# Shared version of the optimized design: simulated and compiled, never loaded on the board.
+PROJ.append(dict(name="opt_shared_b1500000", dir="opt/opt_shared_b1500000", top="de2i150_top_opt",
+                 files=RQ.SYS + OPT_FILES, params={"ARCH": 1, "BAUD": 1500000}, fmt="q4_4", board=True,
+                 ports=RQ.PORTS_SVM, uart="gpio", opt_paths=True))
 PROJ += [
     dict(name="att_c0_std16", dir="opt/att_c0_std16", top="core_synth_wrap", files=RQ.CORE + ["quartus/wrappers/core_synth_wrap.v"],
          params={"ARCH": 0, "OVERLAP": 1, "DATA_W": 16}, fmt="q4_12", board=False),
@@ -43,8 +50,13 @@ PROJ += [
     dict(name="att_c2_lda8", dir="opt/att_c2_lda8", top="core_synth_wrap", files=RQ.CORE + ["quartus/wrappers/core_synth_wrap.v"],
          params={"ARCH": 0, "OVERLAP": 1, "DATA_W": 8}, fmt="../optimized/coef_lda3", board=False),
     dict(name="att_c3_opt8", dir="opt/att_c3_opt8", top="core_opt_wrap",
-         files=["rtl/optimized/diff_score.v", "rtl/optimized/decide3.v", "rtl/optimized/iris_svm_diff.v", "quartus/wrappers/core_opt_wrap.v"],
+         files=["rtl/optimized/diff_score.v", "rtl/optimized/decide3.v", "rtl/optimized/iris_svm_diff.v",
+                "rtl/optimized/iris_svm_diff_shared.v", "quartus/wrappers/core_opt_wrap.v"],
          params={}, fmt="q4_4", board=False, opt_paths=True),
+    dict(name="att_c4_opt8_shared", dir="opt/att_c4_opt8_shared", top="core_opt_wrap",
+         files=["rtl/optimized/diff_score.v", "rtl/optimized/decide3.v", "rtl/optimized/iris_svm_diff.v",
+                "rtl/optimized/iris_svm_diff_shared.v", "quartus/wrappers/core_opt_wrap.v"],
+         params={"ARCH": 1}, fmt="q4_4", board=False, opt_paths=True),
 ]
 
 

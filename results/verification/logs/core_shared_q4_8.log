@@ -1,5 +1,5 @@
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-Start time: 18:42:49 on Dec 20,2026
+Start time: 11:20:32 on Dec 21,2026
 vlog -work build/sim/lib/core_shared_q4_8 "+incdir+tb" "+incdir+rtl/generated/standard/q4_8" "+incdir+rtl/generated/standard/rom" rtl/standard/mul_unit.v rtl/standard/adder_tree4.v rtl/standard/argmax3.v rtl/standard/coef_rom.v rtl/standard/class_score.v rtl/standard/controller.v rtl/standard/iris_svm_parallel.v rtl/standard/iris_svm_shared.v tb/standard/tb_iris_core.v 
 -- Compiling module mul_unit
 -- Compiling module adder_tree4
@@ -13,14 +13,14 @@ vlog -work build/sim/lib/core_shared_q4_8 "+incdir+tb" "+incdir+rtl/generated/st
 
 Top level modules:
 	tb_iris_core
-End time: 18:42:49 on Dec 20,2026, Elapsed time: 0:00:00
+End time: 11:20:32 on Dec 21,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 Reading pref.tcl
 
 # 2020.1
 
 # vsim -c -lib build/sim/lib/core_shared_q4_8 "+VEC=tb/vectors/standard/vectors_q4_8.mem" tb_iris_core -do "run -all; quit -f" -GDATA_W=12 -GEXP_LAT=6 -GOVERLAP=1 -GEXP_II=3 -GARCH=1 
-# Start time: 18:42:50 on Dec 20,2026
+# Start time: 11:20:33 on Dec 21,2026
 # Loading build/sim/lib/core_shared_q4_8.tb_iris_core
 # Loading build/sim/lib/core_shared_q4_8.iris_svm_shared
 # Loading build/sim/lib/core_shared_q4_8.controller
@@ -33,5 +33,5 @@ Reading pref.tcl
 # PASS: tb_iris_core 2249 checks, 0 errors
 # ** Note: $finish    : tb/standard/tb_iris_core.v(222)
 #    Time: 35740 ns  Iteration: 1  Instance: /tb_iris_core
-# End time: 18:42:51 on Dec 20,2026, Elapsed time: 0:00:01
+# End time: 11:20:33 on Dec 21,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0

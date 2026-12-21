@@ -5,7 +5,7 @@ Power Analyzer is run vectorless and with fixed default toggle rates 6.25 / 12.5
 The standard board images are rebuilt with the SW3 pin fix, so they are estimated again here.
 Not a measurement: the DE2i-150 has no current sense point for the FPGA core rail.
 
-Usage:  python quartus/scripts/power_opt_compare.py <final optimized project, e.g. opt_b921600>
+Usage:  python quartus/scripts/power_opt_compare.py <final optimized project, e.g. opt_b921600> [project names to update]
 Output: results/fpga/optimized/power_opt_compare.json
 """
 import json
@@ -30,8 +30,14 @@ def main():
                ("opt/att_c0_std16", "att_c0_std16", "opt/pw_att_c0_std16"),
                ("opt/att_c1_std8", "att_c1_std8", "opt/pw_att_c1_std8"),
                ("opt/att_c2_lda8", "att_c2_lda8", "opt/pw_att_c2_lda8"),
-               ("opt/att_c3_opt8", "att_c3_opt8", "opt/pw_att_c3_opt8")]
+               ("opt/att_c3_opt8", "att_c3_opt8", "opt/pw_att_c3_opt8"),
+               ("opt/opt_shared_b1500000", "opt_shared_b1500000", "opt/pw_opt_shared_b1500000"),
+               ("opt/att_c4_opt8_shared", "att_c4_opt8_shared", "opt/pw_att_c4_opt8_shared")]
+    jpath = ROOT / "results" / "fpga" / "optimized" / "power_opt_compare.json"
     out = {}
+    if sys.argv[2:]:                                 # only the named projects; keep the others
+        out = json.loads(jpath.read_text())
+        targets = [t for t in targets if t[1] in sys.argv[2:]]
     for src, name, dst in targets:
         s, d = RQ.QDIR / src, RQ.QDIR / dst
         if d.exists():
@@ -48,7 +54,7 @@ def main():
                 sys.exit("core dynamic power 0 in %s: the copy did not find its timing constraints" % d)
         out[name] = runs
         print("%-16s " % name + "  ".join("%s %.2f" % (k, v.get("core_dyn", -1)) for k, v in runs.items()), flush=True)
-    (ROOT / "results" / "fpga" / "optimized" / "power_opt_compare.json").write_text(json.dumps(out, indent=1))
+    jpath.write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

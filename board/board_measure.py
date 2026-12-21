@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / "board"))
 import board_proto as BP                                           # noqa: E402
 pc = BP.pc
 
-EXP_LAT = {"parallel": 3, "shared": 6, "opt": 3}
+EXP_LAT = {"parallel": 3, "shared": 6, "opt": 3, "opt_shared": 5}
 P = None                                  # protocol (std / opt), set in main()
 BAUD = 115200
 REQ_S = RESP_S = 0.0
@@ -131,7 +131,7 @@ def pct(q, p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port")
-    ap.add_argument("--arch", choices=["parallel", "shared", "opt"], required=True)
+    ap.add_argument("--arch", choices=["parallel", "shared", "opt", "opt_shared"], required=True)
     ap.add_argument("--proto", choices=["std", "opt"], default="std")
     ap.add_argument("--baud", type=int, default=115200)
     ap.add_argument("--out", required=True)

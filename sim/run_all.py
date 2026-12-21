@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]   # project root (this file is in sim/)
@@ -61,7 +62,7 @@ def T(name, tb, rtl, fmt="q4_12", gen=None, plus=None, ref=None, grp="standard")
 
 COMMON = [f for f in SYS if "/common/" in f]
 OPT = ["rtl/optimized/frame_parser8.v", "rtl/optimized/diff_score.v", "rtl/optimized/decide3.v",
-       "rtl/optimized/iris_svm_diff.v", "rtl/optimized/de2i150_top_opt.v"]
+       "rtl/optimized/iris_svm_diff.v", "rtl/optimized/iris_svm_diff_shared.v", "rtl/optimized/de2i150_top_opt.v"]
 
 
 def tb_file(name):
@@ -123,6 +124,12 @@ TESTS += [
     # optimized design (rtl/optimized, data in rtl/generated/optimized)
     T("opt_core", "tb_iris_svm_diff", OPT[1:4], grp="optimized"),
     T("opt_top", "tb_de2i150_top_opt", COMMON + OPT, grp="optimized"),
+    T("opt_shared_core", "tb_iris_svm_diff_shared", ["rtl/optimized/decide3.v", "rtl/optimized/iris_svm_diff_shared.v"],
+      grp="optimized"),
+    T("opt_shared_top", "tb_de2i150_top_opt", COMMON + OPT, gen={"ARCH": 1, "EXP_LAT": 5}, grp="optimized"),
+    # the board test sequence at the real baud rate (a few minutes each)
+    T("opt_sequence_parallel", "tb_opt_sequence", COMMON + OPT, gen={"ARCH": 0, "EXP_LAT": 3}, grp="optimized"),
+    T("opt_sequence_shared", "tb_opt_sequence", COMMON + OPT, gen={"ARCH": 1, "EXP_LAT": 5}, grp="optimized"),
     # board diagnostics (not part of the SVM)
     T("gpio_scan", "tb_gpio_scan", ["rtl/common/sync_2ff.v", "rtl/common/reset_sync.v", "rtl/common/uart_tx.v",
                                     "rtl/board_tools/gpio_scan.v"], grp="board_tools"),
@@ -216,8 +223,12 @@ def main():
     binp = sim_bin()
     (ROOT / "results" / "verification" / "logs").mkdir(parents=True, exist_ok=True)
     rows, n_fail = [], 0
+    # every test has its own library, so four can run at a time; the longest start first
+    order = sorted(selected, key=lambda t: not t["name"].startswith("opt_sequence"))
+    pool = ThreadPoolExecutor(max_workers=4)
+    jobs = {t["name"]: pool.submit(run, t, binp) for t in order}
     for t in selected:
-        verdict, text = run(t, binp)
+        verdict, text = jobs[t["name"]].result()
         (ROOT / "results" / "verification" / "logs" / (t["name"] + ".log")).write_text(text)
         info = re.search(r"^# INFO: (.*)$", text, re.M)
         ok = verdict.startswith("PASS")

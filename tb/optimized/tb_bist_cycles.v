@@ -1,5 +1,5 @@
 // tb_bist_cycles: measures how many clock cycles one on-chip self-test sweep (150 samples)
-// takes, for the standard top (OPT = 0, ARCH 0/1) and the optimized top (OPT = 1).
+// takes, for the standard top (OPT = 0, ARCH 0/1) and the optimized top (OPT = 1, ARCH 0/1).
 // This is the on-chip throughput of the request path without the UART link.
 `timescale 1ns/1ps
 module tb_bist_cycles;
@@ -8,7 +8,7 @@ module tb_bist_cycles;
     wire txd; wire [7:0] LEDR, LEDG; wire [6:0] H0, H1, H2, H3;
     integer t0, t1;
     generate if (OPT) begin : g_o
-        de2i150_top_opt #(.DEBOUNCE(4)) dut (.CLOCK_50(clk), .KEY(KEY), .SW(SW), .UART_RXD(rxd), .UART_TXD(txd),
+        de2i150_top_opt #(.ARCH(ARCH), .DEBOUNCE(4)) dut (.CLOCK_50(clk), .KEY(KEY), .SW(SW), .UART_RXD(rxd), .UART_TXD(txd),
             .LEDG(LEDG), .LEDR(LEDR), .HEX0(H0), .HEX1(H1), .HEX2(H2), .HEX3(H3));
     end else begin : g_s
         de2i150_top #(.ARCH(ARCH), .DEBOUNCE(4)) dut (.CLOCK_50(clk), .KEY(KEY), .SW(SW), .UART_RXD(rxd), .UART_TXD(txd),

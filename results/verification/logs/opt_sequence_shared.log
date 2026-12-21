@@ -1,0 +1,59 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 11:20:19 on Dec 21,2026
+vlog -work build/sim/lib/opt_sequence_shared "+incdir+tb" "+incdir+rtl/generated/optimized/rom" "+incdir+rtl/generated/optimized" rtl/common/sync_2ff.v rtl/common/reset_sync.v rtl/common/key_press.v rtl/common/uart_rx.v rtl/common/uart_tx.v rtl/common/resp_sender.v rtl/common/infer_ctrl.v rtl/common/demo_rom.v rtl/common/bist_rom.v rtl/common/bist_ctrl.v rtl/common/bin2dec.v rtl/common/hex7seg.v rtl/optimized/frame_parser8.v rtl/optimized/diff_score.v rtl/optimized/decide3.v rtl/optimized/iris_svm_diff.v rtl/optimized/iris_svm_diff_shared.v rtl/optimized/de2i150_top_opt.v tb/optimized/tb_opt_sequence.v 
+-- Compiling module sync_2ff
+-- Compiling module reset_sync
+-- Compiling module key_press
+-- Compiling module uart_rx
+-- Compiling module uart_tx
+-- Compiling module resp_sender
+-- Compiling module infer_ctrl
+-- Compiling module demo_rom
+-- Compiling module bist_rom
+-- Compiling module bist_ctrl
+-- Compiling module bin2dec
+-- Compiling module hex7seg
+-- Compiling module frame_parser8
+-- Compiling module diff_score
+-- Compiling module decide3
+-- Compiling module iris_svm_diff
+-- Compiling module iris_svm_diff_shared
+-- Compiling module de2i150_top_opt
+-- Compiling module tb_opt_sequence
+
+Top level modules:
+	tb_opt_sequence
+End time: 11:20:19 on Dec 21,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -lib build/sim/lib/opt_sequence_shared tb_opt_sequence -do "run -all; quit -f" -GEXP_LAT=5 -GARCH=1 
+# Start time: 11:20:20 on Dec 21,2026
+# Loading build/sim/lib/opt_sequence_shared.tb_opt_sequence
+# Loading build/sim/lib/opt_sequence_shared.de2i150_top_opt
+# Loading build/sim/lib/opt_sequence_shared.reset_sync
+# Loading build/sim/lib/opt_sequence_shared.sync_2ff
+# Loading build/sim/lib/opt_sequence_shared.key_press
+# Loading build/sim/lib/opt_sequence_shared.demo_rom
+# Loading build/sim/lib/opt_sequence_shared.uart_rx
+# Loading build/sim/lib/opt_sequence_shared.frame_parser8
+# Loading build/sim/lib/opt_sequence_shared.bist_rom
+# Loading build/sim/lib/opt_sequence_shared.bist_ctrl
+# Loading build/sim/lib/opt_sequence_shared.infer_ctrl
+# Loading build/sim/lib/opt_sequence_shared.resp_sender
+# Loading build/sim/lib/opt_sequence_shared.uart_tx
+# Loading build/sim/lib/opt_sequence_shared.bin2dec
+# Loading build/sim/lib/opt_sequence_shared.hex7seg
+# Loading build/sim/lib/opt_sequence_shared.iris_svm_diff_shared
+# Loading build/sim/lib/opt_sequence_shared.decide3
+# run -all
+# RESULT arch=1 t1=30/30 t2=1470/1500 t3=500 malformed_silent=40/40 valid=2220
+# RESULT wire_rtt_us min=66.440 mean=66.450 max=66.460 response_us min=-0.147 max=0.000
+# RESULT burst_frames=3000 samples_per_s=24994
+# PASS: tb_opt_sequence 42671 checks, 0 errors
+# ** Note: $finish    : tb/optimized/tb_opt_sequence.v(125)
+#    Time: 701870192930 ps  Iteration: 0  Instance: /tb_opt_sequence
+# End time: 11:23:56 on Dec 21,2026, Elapsed time: 0:03:36
+# Errors: 0, Warnings: 0

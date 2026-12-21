@@ -1,0 +1,662 @@
+[
+ {
+  "name": "core_parallel_s1",
+  "le": "385",
+  "regs": "249",
+  "mult": "0",
+  "mem": "0",
+  "pins": "1",
+  "fmax": "142.59 MHz",
+  "setup": 12.987,
+  "hold": 0.183,
+  "power": "132.81 mW",
+  "dyn": "3.49 mW",
+  "crit": [],
+  "kind": "core",
+  "arch": "parallel",
+  "seed": 1,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 132.81,
+    "core_dyn": 3.49,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 133.69,
+    "core_dyn": 4.37,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 134.31,
+    "core_dyn": 5.0,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 135.57,
+    "core_dyn": 6.25,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 138.08,
+    "core_dyn": 8.76,
+    "core_static": 118.71,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "core_parallel_s2",
+  "le": "384",
+  "regs": "249",
+  "mult": "0",
+  "mem": "0",
+  "pins": "1",
+  "fmax": "144.8 MHz",
+  "setup": 13.094,
+  "hold": 0.179,
+  "power": "134.25 mW",
+  "dyn": "4.93 mW",
+  "crit": [],
+  "kind": "core",
+  "arch": "parallel",
+  "seed": 2,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 134.25,
+    "core_dyn": 4.93,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 135.16,
+    "core_dyn": 5.84,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 135.79,
+    "core_dyn": 6.47,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 137.05,
+    "core_dyn": 7.73,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 139.58,
+    "core_dyn": 10.25,
+    "core_static": 118.71,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "core_parallel_s3",
+  "le": "392",
+  "regs": "249",
+  "mult": "0",
+  "mem": "0",
+  "pins": "1",
+  "fmax": "139.02 MHz",
+  "setup": 12.807,
+  "hold": 0.18,
+  "power": "132.53 mW",
+  "dyn": "3.21 mW",
+  "crit": [],
+  "kind": "core",
+  "arch": "parallel",
+  "seed": 3,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 132.53,
+    "core_dyn": 3.21,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 133.41,
+    "core_dyn": 4.09,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 134.02,
+    "core_dyn": 4.71,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 135.26,
+    "core_dyn": 5.94,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 137.74,
+    "core_dyn": 8.42,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "core_shared_s1",
+  "le": "232",
+  "regs": "215",
+  "mult": "4",
+  "mem": "0",
+  "pins": "1",
+  "fmax": "152.23 MHz",
+  "setup": 13.431,
+  "hold": 0.18,
+  "power": "133.06 mW",
+  "dyn": "3.75 mW",
+  "crit": [],
+  "kind": "core",
+  "arch": "shared",
+  "seed": 1,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 133.06,
+    "core_dyn": 3.75,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 132.91,
+    "core_dyn": 3.6,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 133.36,
+    "core_dyn": 4.05,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 134.27,
+    "core_dyn": 4.95,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 136.08,
+    "core_dyn": 6.76,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "core_shared_s2",
+  "le": "244",
+  "regs": "215",
+  "mult": "4",
+  "mem": "0",
+  "pins": "1",
+  "fmax": "146.56 MHz",
+  "setup": 13.177,
+  "hold": 0.181,
+  "power": "133.08 mW",
+  "dyn": "3.77 mW",
+  "crit": [],
+  "kind": "core",
+  "arch": "shared",
+  "seed": 2,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 133.08,
+    "core_dyn": 3.77,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 132.95,
+    "core_dyn": 3.64,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 133.4,
+    "core_dyn": 4.09,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 134.3,
+    "core_dyn": 4.98,
+    "core_static": 118.69,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 136.09,
+    "core_dyn": 6.78,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "core_shared_s3",
+  "le": "244",
+  "regs": "215",
+  "mult": "4",
+  "mem": "0",
+  "pins": "1",
+  "fmax": "131.32 MHz",
+  "setup": 12.385,
+  "hold": 0.179,
+  "power": "134.44 mW",
+  "dyn": "5.12 mW",
+  "crit": [],
+  "kind": "core",
+  "arch": "shared",
+  "seed": 3,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 134.44,
+    "core_dyn": 5.12,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 134.3,
+    "core_dyn": 4.98,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 134.8,
+    "core_dyn": 5.49,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 135.81,
+    "core_dyn": 6.49,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 137.84,
+    "core_dyn": 8.51,
+    "core_static": 118.7,
+    "io": 10.62,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "board_parallel_s1",
+  "le": "891",
+  "regs": "478",
+  "mult": "0",
+  "mem": "7,936",
+  "pins": "55",
+  "fmax": "114.89 MHz",
+  "setup": 11.296,
+  "hold": 0.176,
+  "power": "165.23 mW",
+  "dyn": "7.88 mW",
+  "crit": [],
+  "kind": "board",
+  "arch": "parallel",
+  "seed": 1,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 165.23,
+    "core_dyn": 7.88,
+    "core_static": 118.78,
+    "io": 38.57,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 161.88,
+    "core_dyn": 10.9,
+    "core_static": 118.77,
+    "io": 32.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 164.82,
+    "core_dyn": 12.5,
+    "core_static": 118.78,
+    "io": 33.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 170.7,
+    "core_dyn": 15.7,
+    "core_static": 118.79,
+    "io": 36.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 182.46,
+    "core_dyn": 22.11,
+    "core_static": 118.82,
+    "io": 41.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "board_parallel_s2",
+  "le": "887",
+  "regs": "478",
+  "mult": "0",
+  "mem": "7,936",
+  "pins": "55",
+  "fmax": "127.55 MHz",
+  "setup": 12.16,
+  "hold": 0.176,
+  "power": "166.85 mW",
+  "dyn": "8.50 mW",
+  "crit": [],
+  "kind": "board",
+  "arch": "parallel",
+  "seed": 2,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 166.85,
+    "core_dyn": 8.5,
+    "core_static": 118.78,
+    "io": 39.57,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 162.88,
+    "core_dyn": 11.9,
+    "core_static": 118.77,
+    "io": 32.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 165.82,
+    "core_dyn": 13.5,
+    "core_static": 118.78,
+    "io": 33.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 171.69,
+    "core_dyn": 16.7,
+    "core_static": 118.79,
+    "io": 36.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 183.45,
+    "core_dyn": 23.1,
+    "core_static": 118.82,
+    "io": 41.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "board_parallel_s3",
+  "le": "894",
+  "regs": "478",
+  "mult": "0",
+  "mem": "7,936",
+  "pins": "55",
+  "fmax": "116.86 MHz",
+  "setup": 11.443,
+  "hold": 0.175,
+  "power": "167.02 mW",
+  "dyn": "8.64 mW",
+  "crit": [],
+  "kind": "board",
+  "arch": "parallel",
+  "seed": 3,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 167.02,
+    "core_dyn": 8.64,
+    "core_static": 118.78,
+    "io": 39.59,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 162.7,
+    "core_dyn": 11.72,
+    "core_static": 118.77,
+    "io": 32.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 165.67,
+    "core_dyn": 13.35,
+    "core_static": 118.78,
+    "io": 33.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 171.61,
+    "core_dyn": 16.62,
+    "core_static": 118.79,
+    "io": 36.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 183.49,
+    "core_dyn": 23.14,
+    "core_static": 118.82,
+    "io": 41.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "board_shared_s1",
+  "le": "716",
+  "regs": "446",
+  "mult": "4",
+  "mem": "7,936",
+  "pins": "55",
+  "fmax": "140.94 MHz",
+  "setup": 12.905,
+  "hold": 0.175,
+  "power": "166.06 mW",
+  "dyn": "7.60 mW",
+  "crit": [],
+  "kind": "board",
+  "arch": "shared",
+  "seed": 1,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 166.06,
+    "core_dyn": 7.6,
+    "core_static": 118.78,
+    "io": 39.68,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 161.14,
+    "core_dyn": 10.17,
+    "core_static": 118.77,
+    "io": 32.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 163.91,
+    "core_dyn": 11.6,
+    "core_static": 118.77,
+    "io": 33.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 169.44,
+    "core_dyn": 14.46,
+    "core_static": 118.78,
+    "io": 36.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 180.51,
+    "core_dyn": 20.17,
+    "core_static": 118.81,
+    "io": 41.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "board_shared_s2",
+  "le": "726",
+  "regs": "446",
+  "mult": "4",
+  "mem": "7,936",
+  "pins": "55",
+  "fmax": "122.82 MHz",
+  "setup": 11.858,
+  "hold": 0.176,
+  "power": "166.36 mW",
+  "dyn": "8.27 mW",
+  "crit": [],
+  "kind": "board",
+  "arch": "shared",
+  "seed": 2,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 166.36,
+    "core_dyn": 8.27,
+    "core_static": 118.78,
+    "io": 39.31,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 162.67,
+    "core_dyn": 11.7,
+    "core_static": 118.77,
+    "io": 32.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 165.43,
+    "core_dyn": 13.12,
+    "core_static": 118.78,
+    "io": 33.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 170.96,
+    "core_dyn": 15.97,
+    "core_static": 118.79,
+    "io": 36.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 182.03,
+    "core_dyn": 21.68,
+    "core_static": 118.81,
+    "io": 41.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ },
+ {
+  "name": "board_shared_s3",
+  "le": "718",
+  "regs": "446",
+  "mult": "4",
+  "mem": "7,936",
+  "pins": "55",
+  "fmax": "122.68 MHz",
+  "setup": 11.849,
+  "hold": 0.175,
+  "power": "166.33 mW",
+  "dyn": "8.82 mW",
+  "crit": [],
+  "kind": "board",
+  "arch": "shared",
+  "seed": 3,
+  "exit": 0,
+  "power_mw": {
+   "vectorless": {
+    "total": 166.33,
+    "core_dyn": 8.82,
+    "core_static": 118.78,
+    "io": 38.73,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "6.25%": {
+    "total": 163.61,
+    "core_dyn": 12.63,
+    "core_static": 118.77,
+    "io": 32.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "12.5%": {
+    "total": 166.44,
+    "core_dyn": 14.12,
+    "core_static": 118.78,
+    "io": 33.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "25%": {
+    "total": 172.09,
+    "core_dyn": 17.1,
+    "core_static": 118.79,
+    "io": 36.2,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   },
+   "50%": {
+    "total": 183.41,
+    "core_dyn": 23.05,
+    "core_static": 118.82,
+    "io": 41.54,
+    "confidence": "Low: user provided insufficient toggle rate data"
+   }
+  }
+ }
+]
