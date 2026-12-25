@@ -1,0 +1,17 @@
+% How the PC, the board and the user are connected
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[dut] (0,0) rectangle (6.4,3.9);
+  \node[font=\dgfont\bfseries,text=hustprimary,anchor=north west] at (.05,3.87) {Terasic DE2i-150};
+  \node[arith,minimum width=2.3cm,minimum height=1.5cm] (f) at (3.4,2.1) {{\bfseries FPGA}\\\sg{de2i150\_top}\\50 MHz};
+  \node[mod,minimum width=1.7cm] (sw) at (1.2,.5) {\sg{SW, KEY}};
+  \node[mod,minimum width=1.7cm] (hx) at (5.3,.5) {\sg{HEX, LED}};
+  \draw[wire] (sw.north) |- node[sig,above,pos=.7]{} (f.west|-0,1.6);
+  \draw[wire] (f.east|-0,1.6) -| (hx.north);
+  \node[mod,minimum width=2.4cm,minimum height=1.0cm] (pc) at (1.3,5.6) {{\bfseries PC}\\Python program};
+  \node[mod,minimum width=1.9cm,minimum height=.55cm] (ad) at (3.4,4.55) {USB-to-UART};
+  \node[mod,minimum width=1.7cm,minimum height=.55cm] (jt) at (5.3,3.25) {USB-Blaster};
+  \draw[wire,{Stealth[length=3.2pt]}-{Stealth[length=3.2pt]}] (pc.south) |- node[note,left,pos=.3]{USB} (ad.west);
+  \draw[wire,{Stealth[length=3.2pt]}-{Stealth[length=3.2pt]}] (ad.south) -- node[sig,left,align=right,pos=.62]{UART\_RXD\\UART\_TXD} (f.north);
+  \draw[wire] (pc.east) -| node[note,above,pos=.25]{USB, JTAG: \sg{.sof} file} (jt.north);
+  \draw[wire] (jt.south) |- (f.east|-0,2.4);
+\end{tikzpicture}

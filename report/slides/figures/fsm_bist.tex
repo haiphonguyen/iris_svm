@@ -1,0 +1,13 @@
+% bist_ctrl.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[state] (i) at (0,2.5) {\sg{\textbf{IDLE}}};
+  \node[state] (r) at (3.5,2.5) {\sg{\textbf{READ}}};
+  \node[state] (s) at (3.5,0) {\sg{\textbf{SEND}}\\\sg{go=1}};
+  \node[state] (w) at (0,0) {\sg{\textbf{WAIT}}};
+  \draw[tr] (-1.0,3.2) node[sig,anchor=south]{rst\_n=0} -- (i);
+  \draw[tr] (i) -- node[trl,above]{\sg{start}: clear counters} (r);
+  \draw[tr] (r) -- node[trl,right]{ROM word\\ready} (s);
+  \draw[tr] (s) -- (w);
+  \draw[tr] (w) -- node[trl,left]{\sg{done}, last\\\sg{finished=1}} (i);
+  \draw[tr] (w) -- node[trl,sloped,above]{\sg{done}: count, \sg{pos+1}} (r);
+\end{tikzpicture}

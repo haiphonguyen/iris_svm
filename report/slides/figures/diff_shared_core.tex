@@ -1,0 +1,41 @@
+% iris_svm_diff_shared: rtl/optimized/iris_svm_diff_shared.v (the FSM is inside the module)
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[ctrl,minimum width=2.3cm,minimum height=.95cm] (ctl) at (2.0,5.4) {\sg{\textbf{FSM}} inside the core\\[1pt]\ttfamily\dgsmall IDLE MUL0 MUL1};
+  \node[store,minimum width=2.1cm,minimum height=.95cm] (rom) at (5.35,5.4) {{\bfseries coefficient mux}\\[-.3pt]\ttfamily\dgsmall c = k ? D1\_i : D0\_i\\[-.5pt]\dgsmall 9 bits};
+  \node[store,minimum width=1.75cm,minimum height=.95cm] (mt) at (8.45,5.4) {\ttfamily\dgsmall m\_valid, m\_k\\[1pt]\ttfamily\dgsmall bias = m\_k ?\\\ttfamily\dgsmall DB1 : DB0};
+  \node[store,minimum width=1.5cm,minimum height=.7cm] (at) at (11.0,5.4) {\ttfamily\dgsmall a\_valid, a\_k};
+  \node[store,minimum width=1.15cm,minimum height=2.7cm] (xr) at (2.0,2.75)
+    {\ttfamily\dgsmall x0\_r\\[9pt]\ttfamily\dgsmall x1\_r\\[9pt]\ttfamily\dgsmall x2\_r\\[9pt]\ttfamily\dgsmall x3\_r};
+  \foreach \i/\y in {0/3.80,1/3.10,2/2.40,3/1.70}{
+    \node[arith,minimum width=1.9cm,minimum height=.52cm] (m\i) at (5.4,\y) {{\ttfamily p\i\ <= x\i\_r * c\i}\\[-.6pt]{\dgsmall 8 b $\times$ 9 b $\to$ 17 b}};
+    \draw[bus] (xr.east|-0,\y-.1) -- node[sig,below,pos=.3,yshift=0pt]{[7:0]} (m\i.west|-0,\y-.1);
+  }
+  \node[arith,minimum width=1.9cm,minimum height=2.6cm] (add) at (8.45,2.75)
+    {\sg{\textbf{adder}}\\[3pt]\ttfamily\dgsmall sum <= (e0+e1)\\\ttfamily\dgsmall + (e2+e3)\\\ttfamily\dgsmall + bias};
+  \foreach \i/\y in {0/3.80,1/3.10,2/2.40,3/1.70}
+    \draw[bus] (m\i.east) -- node[sig,above,yshift=-1pt]{p\i[16:0]} (add.west|-0,\y);
+  \node[store,minimum width=1.0cm,minimum height=.55cm] (s0) at (11.0,3.4) {\sg{d0\_r}};
+  \node[arith,minimum width=1.5cm,minimum height=2.6cm] (arg) at (13.05,2.75) {\dgmod{decide3}{u\_dec}\\[4pt]\dgsmall \sg{d0 >= d1} and\\\dgsmall two sign bits};
+  \draw[wire] (-.25,5.6) node[pin,anchor=south west,xshift=-2pt]{valid\_in} -- (ctl.west|-0,5.6);
+  \draw[wire] (ctl.west|-0,5.2) -- (-.25,5.2) node[pin,anchor=north west,xshift=-2pt]{ready\_in};
+  \draw[wire] (2.0,4.92) -- node[sig,right]{load\_x} (xr.north);
+  \draw[wire] (ctl.east|-0,5.5) -- node[sig,above]{k} (rom.west|-0,5.5);
+  \draw[wire] (ctl.east|-0,5.05) -- (3.7,5.05) -- (3.7,3.92) -- (m0.west|-0,3.92);
+  \node[sig,anchor=west] at (3.73,4.62) {mul\_en (all 4)};
+  \draw[bus] (5.35,4.92) -- node[sig,right,pos=.45]{c0..c3: 4$\times$[8:0]} (m0.north-|5.35,0);
+  \draw[wire] (ctl.north-|2.9,0) -- (2.9,6.25) -- node[sig,above,pos=.3]{mul\_en, k (delayed one cycle with the products)} (8.45,6.25) -- (mt.north);
+  \draw[bus] (8.45,4.92) -- node[sig,right,align=left]{bias[16:0]\\en = m\_valid} (add.north);
+  \draw[wire] (mt.east) -- (at.west);
+  \draw[bus] (-.25,2.75) node[pin,anchor=south west]{x0..x3} -- (xr.west);
+  \node[sig,anchor=north west] at (-.25,2.7) {4$\times$[7:0]};
+  \draw[bus] (add.east|-0,2.05) -- node[sig,below,pos=.2]{sum[16:0]} (arg.west|-0,2.05); \node[sig,anchor=south east] at (12.28,2.05) {d1 = sum};
+  \joint{(10.15,2.05)} \draw[bus] (10.15,2.05) |- (s0.west);
+  \draw[bus] (s0.east) -- node[sig,above]{d0} (arg.west|-0,3.4);
+  \draw[wire] (11.0,5.05) -- node[sig,right]{a\_k = 0: load d0\_r} (s0.north);
+  \draw[wire] (at.east) -| node[sig,above,pos=.28]{a\_valid \& a\_k} (arg.north);
+  \draw[bus] (arg.east|-0,3.4) -- (14.25,3.4) node[pin,anchor=west]{pred\_class};
+  \draw[bus] (arg.east|-0,2.7) -- (14.25,2.7) node[pin,anchor=west]{d0, d1};
+  \draw[wire] (arg.east|-0,2.0) -- (14.25,2.0) node[pin,anchor=west]{valid\_out};
+  \foreach \x/\t in {2.0/{hold sample},5.4/{stage 1: 4 products},8.45/{stage 2: d0 or d1},11.0/{store d0},13.05/{decide}}
+    \node[font=\dgfont\bfseries,text=seriesA] at (\x,1.0) {\t};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% controller.v (shared core): state register + combinational next-state/output block
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[state] (i) at (0,2.6) {\sg{\textbf{IDLE}}\\\sg{ready=1}};
+  \node[state] (a) at (3.2,2.6) {\sg{\textbf{MUL0}}\\\sg{cls=0}};
+  \node[state] (b) at (3.2,0) {\sg{\textbf{MUL1}}\\\sg{cls=1}};
+  \node[state] (c) at (0,0) {\sg{\textbf{MUL2}}\\\sg{cls=2}\\\sg{ready=1}};
+  \draw[tr] (-1.0,3.3) node[sig,anchor=south]{rst\_n=0} -- (i);
+  \draw[tr] (i) -- node[trl,above]{\sg{valid\_in}} node[trl,below]{\sg{load\_x=1}} (a);
+  \draw[tr] (a) -- (b); \draw[tr] (b) -- (c);
+  \draw[tr] (c) -- node[trl,left]{else} (i);
+  \draw[tr,draw=hustprimary] (c) -- node[trl,sloped,above,text=hustprimary]{\sg{valid\_in}: \sg{load\_x=1}} (a);
+\end{tikzpicture}

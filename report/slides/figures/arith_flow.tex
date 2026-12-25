@@ -1,0 +1,9 @@
+% Width of the data at every arithmetic step, standard and optimized cores
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{af/.style={arith,minimum height=.62cm,inner xsep=3pt}, w/.style={font=\dgfont\bfseries,text=hustprimary,above,inner sep=1.5pt}}
+  \node[font=\dgfont\bfseries,anchor=west] at (0,1.15) {Standard}; \node[font=\dgfont\bfseries,anchor=west] at (0,0) {Optimized};
+  \node[af] (m) at (4.0,1.15) {multiply}; \node[af] (e) at (6.6,1.15) {copy sign bit}; \node[af] (a) at (9.45,1.15) {add 4 + bias}; \node[af] (c) at (12.4,1.15) {\sg{argmax3}: 3 comparisons};
+  \draw[bus] (1.75,1.15) -- node[w]{16 $\times$ 16} (m); \draw[bus] (m) -- node[w]{32} (e); \draw[bus] (e) -- node[w]{36} (a); \draw[bus] (a) -- node[w]{36} (c); \draw[bus] (c.east) -- node[w]{2} ++(.8,0);
+  \node[af] (m2) at (4.0,0) {multiply}; \node[af] (a2) at (9.45,0) {add 4 + bias}; \node[af] (c2) at (12.4,0) {\sg{decide3}: 1 comparison};
+  \draw[bus] (1.75,0) -- node[w]{8 $\times$ 9} (m2); \draw[bus] (m2) -- node[w]{17} (a2); \draw[bus] (a2) -- node[w]{17} (c2); \draw[bus] (c2.east) -- node[w]{2} ++(.8,0);
+\end{tikzpicture}

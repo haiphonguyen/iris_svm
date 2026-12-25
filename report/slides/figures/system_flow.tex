@@ -1,0 +1,38 @@
+% Off-chip preparation (once) and run-time path (every sample)
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[hustlight,rounded corners=3pt] (0,3.5) rectangle (14.8,5.95);
+  \fill[hustlight,rounded corners=3pt] (0,0) rectangle (4.35,3.2);
+  \draw[dut,fill=white] (4.75,0) rectangle (14.8,3.2);
+  \node[font=\dgfont\bfseries,text=seriesA,anchor=north west] at (.1,5.9) {OFF-CHIP, once: train and export (Python)};
+  \node[font=\dgfont\bfseries,text=seriesA,anchor=north west] at (.1,3.15) {OFF-CHIP, every sample: PC program};
+  \node[font=\dgfont\bfseries,text=hustprimary,anchor=north west] at (4.85,3.15) {ON-CHIP: \sg{\textbf{de2i150\_top}}, Verilog RTL, 50 MHz};
+  \tikzset{s/.style={minimum height=.95cm,minimum width=2.25cm}}
+  \node[mod,s] (d) at (1.4,4.65) {{\bfseries Iris data}\\150 $\times$ 4 features};
+  \node[mod,s] (t) at (4.4,4.65) {{\bfseries train}\\120 samples\\weights $w$, bias $b$};
+  \node[mod,s] (q) at (7.4,4.65) {{\bfseries fold + quantize}\\Q4.12, integers};
+  \node[mod,s] (e) at (10.4,4.65) {{\bfseries export script}};
+  \draw[wire] (d) -- (t); \draw[wire] (t) -- (q); \draw[wire] (q) -- (e);
+  \node[store,minimum width=2.35cm,minimum height=.5cm] (h) at (13.35,5.2) {\sg{coef\_data.vh}, ROM \sg{.vh}};
+  \node[test,minimum width=2.35cm,minimum height=.5cm] (v) at (13.35,4.3) {test vectors \sg{.mem}};
+  \draw[wire] (e.east) -- ++(.2,0) |- (h.west); \draw[wire] (e.east) -- ++(.2,0) |- (v.west);
+  \node[note,anchor=north] at (13.35,4.03) {to the testbenches};
+  \node[mod,minimum width=3.6cm,minimum height=.95cm] (enc) at (2.15,2.15) {{\bfseries encode}: cm $\to$ $\mathrm{round}(x\cdot 2^{12})$\\\sg{AA}, \sg{x0..x3}, XOR: 10 bytes};
+  \node[mod,minimum width=3.6cm,minimum height=.95cm] (dec) at (2.15,.7) {{\bfseries check + compare}\\class, latency, XOR: 4 bytes};
+  \tikzset{r/.style={minimum height=.95cm,minimum width=1.65cm}}
+  \node[ctrl,r] (rx) at (6.0,2.15) {\sg{\textbf{uart\_rx}}\\8N1};
+  \node[ctrl,r] (fp) at (8.35,2.15) {\sg{\textbf{frame\_parser}}\\XOR, timeout};
+  \node[ctrl,r,minimum height=2.4cm] (ic) at (10.75,1.42) {\sg{\textbf{infer\_ctrl}}\\valid/ready\\handshake,\\latency count};
+  \node[arith,r,minimum width=1.75cm,minimum height=2.4cm] (co) at (13.55,1.42) {{\bfseries SVM core}\\$s_k=\sum w_{k,i}x_i+b_k$\\argmax\\parallel or\\shared};
+  \node[ctrl,r] (rs) at (8.35,.7) {\sg{\textbf{resp\_sender}}\\4 bytes};
+  \node[ctrl,r] (tx) at (6.0,.7) {\sg{\textbf{uart\_tx}}\\8N1};
+  \draw[bus] (enc.east) -- (rx.west);
+  \draw[bus] (rx) -- node[note,above]{8 b} (fp);
+  \draw[bus] (fp.east) -- node[note,above]{4$\times$16 b} (ic.west|-fp.east);
+  \draw[bus] (ic.east|-0,1.9) -- node[note,above]{4$\times$16 b} (co.west|-0,1.9);
+  \draw[bus] (co.west|-0,.9) -- node[note,above]{class 2 b} (ic.east|-0,.9);
+  \draw[bus] (ic.west|-rs.east) -- (rs.east); \draw[bus] (rs) -- node[note,above]{8 b} (tx);
+  \draw[bus] (tx.west) -- (dec.east);
+  \node[note] at (4.55,2.27) {\sg{RXD}}; \node[note] at (4.55,.82) {\sg{TXD}};
+  \draw[wire,dashed] (h.east) -- (14.65,5.2) -- (14.65,3.35) -- (13.55,3.35) -- (co.north);
+  \node[note,anchor=east] at (12.15,3.72) {constants at compile time};
+\end{tikzpicture}

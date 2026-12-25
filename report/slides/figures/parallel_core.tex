@@ -1,0 +1,53 @@
+% iris_svm_parallel: every instance and wire of rtl/standard/iris_svm_parallel.v and class_score.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---------- class 0, drawn in full ----------
+  \draw[group] (1.55,2.55) rectangle (9.95,6.35);
+  \node[sig,anchor=north west,font=\dgfont\ttfamily\bfseries] at (1.6,6.32) {class\_score u\_class0 (CLASS = 0)};
+  \node[store,minimum width=1.55cm,minimum height=.62cm] (rom) at (2.6,5.55) {\dgmod{coef\_rom}{u\_rom}};
+  \foreach \i/\y in {0/4.98,1/4.30,2/3.62,3/2.94}{
+    \node[arith,minimum width=1.75cm,minimum height=.5cm] (m\i) at (5.35,\y) {\dgmod{mul\_unit}{p\i\ <= x\i\ * w\i}};
+    \draw[bus] (.95,\y-.11) -- node[sig,pos=.0,anchor=south west,yshift=-.2pt]{x\i} (m\i.west|-0,\y-.11);
+    \draw[wire] (3.95,\y+.12) -- node[sig,above,yshift=-1pt]{w\i} (m\i.west|-0,\y+.12);
+  }
+  \draw[line width=.45pt,draw=dgLine] (rom.east|-0,5.45) -- (3.95,5.45) -- (3.95,3.06);
+  \foreach \y in {5.10,4.42,3.74}{\joint{(3.95,\y)}}
+  \node[sig,anchor=west] at (4.0,5.42) {w0..w3: 4$\times$[15:0]};
+  \node[arith,minimum width=2.0cm,minimum height=2.45cm] (add) at (8.55,3.96)
+    {\dgmod{adder\_tree4}{u\_add}\\[2pt]\ttfamily\dgsmall s01 = e0 + e1\\\ttfamily\dgsmall s23 = e2 + e3\\\ttfamily\dgsmall sum <= (s01+s23)\\\ttfamily\dgsmall\quad + bias\\[1pt]\dgsmall sign-extend 32 $\to$ 36};
+  \foreach \i/\y in {0/4.98,1/4.30,2/3.62,3/2.94}
+    \draw[bus] (m\i.east) -- node[sig,above,yshift=-1pt]{p\i[31:0]} (add.west|-0,\y);
+  \draw[bus] (rom.east|-0,5.66) -- node[sig,above,pos=.35]{bias[35:0]} (8.55,5.66) -- (add.north);
+  % ---------- classes 1 and 2, same contents ----------
+  \node[arith,minimum width=8.4cm,minimum height=.62cm] (c1) at (5.75,2.05) {\sg{\textbf{class\_score}} \sg{u\_class1 (CLASS = 1)}: same contents, weights \sg{W1\_0..W1\_3}, bias \sg{B1}};
+  \node[arith,minimum width=8.4cm,minimum height=.62cm] (c2) at (5.75,1.25) {\sg{\textbf{class\_score}} \sg{u\_class2 (CLASS = 2)}: same contents, weights \sg{W2\_0..W2\_3}, bias \sg{B2}};
+  % ---------- inputs ----------
+  \draw[line width=1pt,draw=dgLine] (.95,4.87) -- (.95,1.25);
+  \draw[bus] (0,3.4) -- (.95,3.4);
+  \node[pin,anchor=south west] at (0,3.45) {x0..x3};
+  \node[sig,anchor=north west] at (0,3.35) {4 $\times$ [15:0]};
+  \draw[bus] (.95,2.05) -- (c1.west); \draw[bus] (.95,1.25) -- (c2.west);
+  % ---------- argmax ----------
+  \node[arith,minimum width=1.75cm,minimum height=2.7cm] (arg) at (12.35,2.6)
+    {\dgmod{argmax3}{u\_argmax}\\[3pt]\ttfamily\dgsmall s0>=s1 \&\& s0>=s2\\\dgsmall $\to$ 0\\\ttfamily\dgsmall else s1>=s2\\\dgsmall $\to$ 1, else 2};
+  \draw[bus] (add.east) -- node[sig,above,pos=.72]{s0[35:0]} (11.0,3.96) |- (arg.west|-0,3.3);
+  \draw[bus] (c1.east) -- node[sig,above,pos=.62]{s1[35:0]} (arg.west|-0,2.05);
+  \draw[bus] (c2.east) -- node[sig,above,pos=.6]{s2[35:0]} (11.1,1.25) |- (arg.west|-0,1.6);
+  \draw[bus] (arg.east|-0,3.3) -- (13.9,3.3) node[pin,anchor=west]{pred\_class};
+  \node[sig,anchor=north west] at (13.88,3.22) {[1:0]};
+  \draw[bus] (arg.east|-0,2.5) -- (13.9,2.5) node[pin,anchor=west]{score0..2};
+  \node[sig,anchor=north west] at (13.88,2.42) {3$\times$[35:0]};
+  \draw[wire] (arg.east|-0,1.6) -- (13.9,1.6) node[pin,anchor=west]{valid\_out};
+  % ---------- valid pipeline ----------
+  \node[mod,minimum width=.5cm,minimum height=.42cm] (and) at (1.95,.35) {\&};
+  \draw[wire] (.95,.44) -- (and.west|-0,.44); \node[pin,anchor=east] at (.95,.47) {valid\_in};
+  \draw[wire] (.95,.24) -- (and.west|-0,.24); \node[pin,anchor=east] at (.95,.2) {ready\_in};
+  \node[store,minimum width=.75cm,minimum height=.42cm] (v1) at (6.35,.35) {\sg{v1}};
+  \node[store,minimum width=.75cm,minimum height=.42cm] (v2) at (9.6,.35) {\sg{v2}};
+  \draw[wire] (and) -- node[sig,above,pos=.42]{accept = mul\_en of all mul\_unit} (v1);
+  \draw[wire] (v1) -- node[sig,above]{add\_en of all adders} (v2);
+  \draw[wire] (v2) -| node[sig,above,pos=.25]{valid\_in of argmax3} (arg.south);
+  \node[pin,anchor=west] at (12.75,.35) {ready\_in}; \node[sig,anchor=west] at (13.8,.35) {= rst\_n};
+  % ---------- pipeline stages ----------
+  \foreach \x/\t in {5.35/{stage 1: 12 products},8.55/{stage 2: 3 scores},12.35/{stage 3: label}}
+    \node[font=\dgfont\bfseries,text=seriesA] at (\x,6.6) {\t};
+\end{tikzpicture}

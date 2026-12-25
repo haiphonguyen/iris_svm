@@ -1,0 +1,109 @@
+% hustextra.sty -- overlay loaded AFTER beamerthemeHUST. The original theme file stays untouched.
+% Fixes: brand colours match the background art, footer space is reserved (the theme
+% defines \slideContentBotMargin but never applies it), Vietnamese works on every engine.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hustextra}[2026/12/23 HUST Beamer helpers]
+
+% ---------- Engine-aware Vietnamese + fonts ----------
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[utf8]{vietnam}
+  \RequirePackage{lmodern}
+\else
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{Lato-Regular.ttf}{%
+    \setsansfont{Lato-Regular.ttf}[BoldFont=Lato-Bold.ttf,
+      ItalicFont=Lato-Italic.ttf, BoldItalicFont=Lato-BoldItalic.ttf]}{}
+\fi
+
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{booktabs,array,colortbl}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+% ---------- Colours (sampled from the background PNGs) ----------
+\newcommand{\hustx@blue}{blue}
+\ifx\hust@colorname\hustx@blue
+  \definecolor{hustprimary}{HTML}{003366}
+  \definecolor{hustaccent}{HTML}{C02034}
+\else
+  \definecolor{hustprimary}{HTML}{C02034}
+  \definecolor{hustaccent}{HTML}{E59C0A}
+\fi
+\definecolor{hustink}{HTML}{1A1A1A}
+\definecolor{hustgray}{HTML}{5F5F66}
+\definecolor{hustlight}{HTML}{F3F3F5}
+% Data series: colour-blind safe pair (same as the usual MATLAB blue/orange)
+\definecolor{seriesA}{HTML}{00528F}
+\definecolor{seriesB}{HTML}{C4450A}
+\definecolor{seriesC}{HTML}{3A7D44}
+
+\setbeamercolor{normal text}{fg=hustink}
+\setbeamercolor{structure}{fg=hustprimary}
+\setbeamercolor{alerted text}{fg=hustprimary}
+\setbeamercolor{block title}{fg=hustprimary,bg=hustlight}
+\setbeamercolor{block body}{fg=hustink,bg=hustlight}
+\setbeamercolor{caption name}{fg=hustprimary}
+\setbeamercolor{bibliography item}{fg=hustprimary}
+\setbeamercolor{bibliography entry author}{fg=hustink}
+\setbeamercolor{bibliography entry title}{fg=hustink}
+\setbeamercolor{bibliography entry location}{fg=hustgray}
+\setbeamercolor{bibliography entry note}{fg=hustgray}
+
+\usefonttheme[onlymath]{serif} % one consistent math face instead of text-italic + CM symbols
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamertemplate{itemize items}[square]
+\setbeamertemplate{bibliography item}[text]
+
+% ---------- Reserve the footer area so overflow shows up as "Overfull \vbox" ----------
+\providecommand{\hustFooterHeight}{0.95cm}
+\setbeamertemplate{footline}{\vspace*{\hustFooterHeight}}
+
+% ---------- Title page that keeps long Vietnamese titles clear of the dot ring ----------
+\newcommand{\hustcover}{%
+  {\setbeamertemplate{background}{%
+     \includegraphics[width=\paperwidth,height=\paperheight]{\hustbg{title}}}%
+   \begin{frame}[plain]
+     \begin{tikzpicture}[remember picture,overlay]
+       \node[anchor=west,inner sep=0pt,xshift=0.7cm,yshift=-0.15cm,
+             text width=0.66\paperwidth,align=left] at (current page.west) {%
+         {\LARGE\bfseries\color{hustprimary}\inserttitle\par}%
+         \vspace{0.25cm}%
+         {\normalsize\color{hustgray}\insertsubtitle\par}%
+         \vspace{0.35cm}%
+         {\small\color{hustink}\insertauthor\par}%
+         \vspace{0.1cm}%
+         {\small\bfseries\color{hustprimary}\insertinstitute\par}};
+     \end{tikzpicture}
+   \end{frame}}}
+
+% ---------- Section divider, vertically centred (the theme's version sticks to the top in [t] decks) ----------
+\renewcommand{\hustsectionpage}[1]{%
+  {\setbeamertemplate{background}{%
+     \includegraphics[width=\paperwidth,height=\paperheight]{\hustbg{section}}}%
+   \begin{frame}[c,plain]
+     \centering{\Huge\bfseries\color{white}#1\par}
+   \end{frame}}}
+
+% ---------- Content helpers ----------
+% Takeaway bar with an accent rule: \hustkey{one sentence the audience should remember}
+\newcommand{\hustkey}[1]{%
+  \par\noindent
+  \begin{tikzpicture}
+    \node[fill=hustlight,inner xsep=8pt,inner ysep=5pt,align=left,
+          text width=\dimexpr\linewidth-16pt\relax] (hk) {\small #1};
+    \fill[hustprimary] (hk.north west) rectangle ([xshift=2.5pt]hk.south west);
+  \end{tikzpicture}\par}
+
+% Big number with a label: \hustbig[seriesA]{1,79}{PLE LOS tại 6,75 GHz}
+\newcommand{\hustbig}[3][hustprimary]{%
+  \par\begingroup\centering
+  {\fontsize{26}{30}\selectfont\bfseries\color{#1}#2\par}%
+  {\scriptsize\color{hustgray}#3\par}%
+  \endgroup}
+
+% Small source / provenance line pushed to the bottom of the content area
+\newcommand{\hustsource}[1]{\par\vfill{\fontsize{6.5}{8}\selectfont\color{hustgray}#1\par}}

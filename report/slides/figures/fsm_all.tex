@@ -1,0 +1,8 @@
+% The four state machines on one sheet (report figure)
+\providecommand{\figdir}{../../figures}
+\begin{tabular}{@{}c@{\hspace{.9cm}}c@{}}
+  {\dgfont\bfseries (a) \sg{\textbf{controller}} (shared core, \sg{OVERLAP = 1})} & {\dgfont\bfseries (b) \sg{\textbf{infer\_ctrl}}}\\[2pt]
+  \input{\figdir/fsm_controller.tex} & \input{\figdir/fsm_infer.tex}\\[10pt]
+  {\dgfont\bfseries (c) \sg{\textbf{bist\_ctrl}} (self-test)} & {\dgfont\bfseries (d) \sg{\textbf{uart\_rx}}}\\[2pt]
+  \input{\figdir/fsm_bist.tex} & \input{\figdir/fsm_uart_rx.tex}
+\end{tabular}

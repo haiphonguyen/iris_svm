@@ -1,0 +1,11 @@
+% infer_ctrl.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[state] (i) at (0,2.5) {\sg{\textbf{IDLE}}};
+  \node[state] (s) at (3.9,2.5) {\sg{\textbf{ISSUE}}\\\sg{core\_}\\\sg{valid=1}};
+  \node[state] (w) at (1.95,0) {\sg{\textbf{WAIT}}\\\sg{lat\_cnt}\\\sg{+1}};
+  \draw[tr] (-1.0,3.2) node[sig,anchor=south]{rst\_n=0} -- (i);
+  \draw[tr] (i) -- node[trl,above]{request pending\\\sg{!sender\_busy}} (s);
+  \draw[tr] (s) -- node[trl,right,xshift=2pt]{\sg{core\_ready}\\clear \sg{lat\_cnt}} (w);
+  \draw[tr] (w) -- node[trl,left,xshift=-7pt]{\sg{core\_valid\_out}\\store class, latency\\\sg{send\_resp} if UART} (i);
+  \draw[tr] (s) to[out=65,in=25,looseness=5] node[trl,above,pos=.3]{\sg{!core\_ready}} (s);
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+% iris_svm_diff: rtl/optimized/iris_svm_diff.v, diff_score.v and decide3.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[group] (1.45,1.9) rectangle (9.95,5.75);
+  \node[sig,anchor=north west,font=\dgfont\ttfamily\bfseries] at (1.5,5.72) {diff\_score u\_d0 (K = 0): d0 = s0 $-$ s2};
+  \node[store,minimum width=1.75cm,minimum height=.62cm] (rom) at (2.6,4.92) {\sg{\textbf{constants}}\\[-.6pt]{\ttfamily\dgsmall D0\_0..D0\_3, DB0}};
+  \foreach \i/\y in {0/4.33,1/3.65,2/2.97,3/2.29}{
+    \node[arith,minimum width=1.75cm,minimum height=.5cm] (m\i) at (5.35,\y) {{\ttfamily p\i\ <= x\i\ * c\i}\\[-.6pt]{\dgsmall 8 b $\times$ 9 b $\to$ 17 b}};
+    \draw[bus] (.95,\y-.11) -- node[sig,pos=.0,anchor=south west,yshift=-.2pt]{x\i} (m\i.west|-0,\y-.11);
+    \draw[wire] (3.95,\y+.12) -- node[sig,above,yshift=-1pt]{c\i} (m\i.west|-0,\y+.12);
+  }
+  \draw[line width=.45pt,draw=dgLine] (rom.east|-0,4.82) -- (3.95,4.82) -- (3.95,2.41);
+  \foreach \y in {4.45,3.77,3.09}{\joint{(3.95,\y)}}
+  \node[sig,anchor=west] at (4.0,4.79) {c0..c3: 4$\times$[8:0]};
+  \node[arith,minimum width=2.0cm,minimum height=2.45cm] (add) at (8.55,3.31)
+    {\sg{\textbf{adder}}\\[2pt]\ttfamily\dgsmall d <= (e0 + e1)\\\ttfamily\dgsmall\quad + (e2 + e3)\\\ttfamily\dgsmall\quad + cb\\[2pt]\dgsmall 17 bits: |d| $\le$ 52\,939\\\dgsmall $<$ 65\,535};
+  \foreach \i/\y in {0/4.33,1/3.65,2/2.97,3/2.29}
+    \draw[bus] (m\i.east) -- node[sig,above,yshift=-1pt]{p\i[16:0]} (add.west|-0,\y);
+  \draw[bus] (rom.east|-0,5.03) -- node[sig,above,pos=.35]{cb[16:0]} (8.55,5.03) -- (add.north);
+  \node[arith,minimum width=8.5cm,minimum height=.62cm] (c1) at (5.7,1.35) {\sg{\textbf{diff\_score}} \sg{u\_d1 (K = 1)}: d1 = s1 $-$ s2, constants \sg{D1\_0..D1\_3, DB1}};
+  \draw[line width=1pt,draw=dgLine] (.95,4.22) -- (.95,1.35);
+  \draw[bus] (0,2.6) -- (.95,2.6);
+  \node[pin,anchor=south west] at (0,2.65) {x0..x3}; \node[sig,anchor=north west] at (0,2.55) {4$\times$[7:0]};
+  \draw[bus] (.95,1.35) -- (c1.west);
+  \node[arith,minimum width=1.95cm,minimum height=2.7cm] (arg) at (12.35,2.45)
+    {\dgmod{decide3}{u\_dec}\\[3pt]\ttfamily\dgsmall d0>=d1 \&\& !d0[16]\\\dgsmall $\to$ 0\\\ttfamily\dgsmall else !d1[16]\\\dgsmall $\to$ 1, else 2};
+  \draw[bus] (add.east) -- node[sig,above,pos=.75]{d0[16:0]} (11.0,3.31) -- (arg.west|-0,3.31);
+  \draw[bus] (c1.east) -- node[sig,above,pos=.6]{d1[16:0]} (11.05,1.35) |- (arg.west|-0,1.7);
+  \draw[bus] (arg.east|-0,3.1) -- (13.95,3.1) node[pin,anchor=west]{pred\_class};
+  \draw[bus] (arg.east|-0,2.4) -- (13.95,2.4) node[pin,anchor=west]{d0, d1};
+  \draw[wire] (arg.east|-0,1.7) -- (13.95,1.7) node[pin,anchor=west]{valid\_out};
+  \node[mod,minimum width=.5cm,minimum height=.42cm] (and) at (1.95,.5) {\&};
+  \draw[wire] (.95,.59) -- (and.west|-0,.59); \node[pin,anchor=east] at (.95,.62) {valid\_in};
+  \draw[wire] (.95,.39) -- (and.west|-0,.39); \node[pin,anchor=east] at (.95,.35) {ready\_in};
+  \node[store,minimum width=.75cm,minimum height=.42cm] (v1) at (6.35,.5) {\sg{v1}};
+  \node[store,minimum width=.75cm,minimum height=.42cm] (v2) at (9.6,.5) {\sg{v2}};
+  \draw[wire] (and) -- node[sig,above,pos=.42]{accept = mul\_en} (v1);
+  \draw[wire] (v1) -- node[sig,above]{add\_en} (v2);
+  \draw[wire] (v2) -| node[sig,above,pos=.25]{valid\_in of decide3} (arg.south);
+  \foreach \x/\t in {5.35/{stage 1: 8 products},8.55/{stage 2: 2 differences},12.35/{stage 3: label}}
+    \node[font=\dgfont\bfseries,text=seriesA] at (\x,6.0) {\t};
+\end{tikzpicture}

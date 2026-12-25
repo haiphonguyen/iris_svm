@@ -1,0 +1,53 @@
+% iris_svm_shared: every instance, register and wire of rtl/standard/iris_svm_shared.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[ctrl,minimum width=2.5cm,minimum height=1.05cm] (ctl) at (2.1,5.55)
+    {\dgmod{controller}{u\_ctrl (OVERLAP = 1)}\\[1pt]\ttfamily\dgsmall IDLE MUL0 MUL1 MUL2};
+  \node[store,minimum width=1.7cm,minimum height=.8cm] (rom) at (5.35,5.55) {\dgmod{coef\_rom}{u\_rom}};
+  \node[store,minimum width=1.75cm,minimum height=1.15cm] (mt) at (8.45,5.55)
+    {\ttfamily\dgsmall m\_valid\\\ttfamily\dgsmall m\_cls[1:0]\\\ttfamily\dgsmall m\_bias[35:0]};
+  \node[store,minimum width=1.5cm,minimum height=.85cm] (at) at (11.0,5.55)
+    {\ttfamily\dgsmall a\_valid\\\ttfamily\dgsmall a\_cls[1:0]};
+  \node[store,minimum width=1.15cm,minimum height=2.7cm] (xr) at (2.0,2.75)
+    {\ttfamily\dgsmall x0\_r\\[9pt]\ttfamily\dgsmall x1\_r\\[9pt]\ttfamily\dgsmall x2\_r\\[9pt]\ttfamily\dgsmall x3\_r};
+  \foreach \i/\y in {0/3.80,1/3.10,2/2.40,3/1.70}{
+    \node[arith,minimum width=1.9cm,minimum height=.52cm] (m\i) at (5.4,\y) {\dgmod{mul\_unit}{p\i\ <= x\i\_r * w\i}};
+    \draw[bus] (xr.east|-0,\y-.1) -- node[sig,below,pos=.3,yshift=0pt]{[15:0]} (m\i.west|-0,\y-.1);
+  }
+  \node[arith,minimum width=1.9cm,minimum height=2.6cm] (add) at (8.45,2.75)
+    {\dgmod{adder\_tree4}{u\_add}\\[3pt]\ttfamily\dgsmall (e0+e1)\\\ttfamily\dgsmall + (e2+e3)\\\ttfamily\dgsmall + m\_bias\\[1pt]\dgsmall 32 $\to$ 36 bits};
+  \foreach \i/\y in {0/3.80,1/3.10,2/2.40,3/1.70}
+    \draw[bus] (m\i.east) -- node[sig,above,yshift=-1pt]{p\i[31:0]} (add.west|-0,\y);
+  \node[store,minimum width=1.0cm,minimum height=.55cm] (s0) at (11.0,3.55) {\sg{s0\_r}};
+  \node[store,minimum width=1.0cm,minimum height=.55cm] (s1) at (11.0,2.65) {\sg{s1\_r}};
+  \node[arith,minimum width=1.5cm,minimum height=2.6cm] (arg) at (13.05,2.75)
+    {\dgmod{argmax3}{u\_argmax}\\[4pt]\dgsmall signed \sg{>=}\\\dgsmall lowest index\\\dgsmall wins ties};
+  % controller outputs
+  \draw[wire] (-.25,5.75) node[pin,anchor=south west,xshift=-2pt]{valid\_in} -- (ctl.west|-0,5.75);
+  \draw[wire] (ctl.west|-0,5.35) -- (-.25,5.35) node[pin,anchor=north west,xshift=-2pt]{ready\_in};
+  \draw[wire] (2.0,5.02) -- node[sig,right]{load\_x} (xr.north);
+  \draw[bus] (ctl.east|-0,5.65) -- node[sig,above]{cls[1:0]} (rom.west|-0,5.65);
+  \draw[wire] (ctl.east|-0,5.2) -- (3.85,5.2) -- (3.85,3.92) -- (m0.west|-0,3.92);
+  \node[sig,anchor=west] at (3.88,4.72) {mul\_en (all 4)};
+  \draw[bus] (5.35,5.15) -- node[sig,right,pos=.45]{w0..w3: 4$\times$[15:0]} (m0.north-|5.35,0);
+  \draw[bus] (rom.east|-0,5.55) -- node[sig,above]{bias[35:0]} (mt.west|-0,5.55);
+  \draw[wire] (ctl.north-|2.9,0) -- (2.9,6.4) -- node[sig,above,pos=.3]{mul\_en, cls (delayed one cycle with the products)} (8.45,6.4) -- (mt.north);
+  \draw[bus] (8.45,4.97) -- node[sig,right,align=left]{m\_bias\\en = m\_valid} (add.north);
+  \draw[wire] (mt.east) -- (at.west);
+  % datapath to argmax
+  \draw[bus] (-.25,2.75) node[pin,anchor=south west]{x0..x3} -- (xr.west);
+  \node[sig,anchor=north west] at (-.25,2.7) {4$\times$[15:0]};
+  \draw[line width=1pt,draw=dgLine] (add.east|-0,1.75) -- node[sig,below,pos=.62]{sum[35:0]} (10.15,1.75);
+  \draw[bus] (10.15,1.75) -- (arg.west|-0,1.75); \node[sig,anchor=south east] at (12.28,1.75) {s2 = sum};
+  \joint{(10.15,1.75)} \joint{(10.15,2.65)}
+  \draw[bus] (10.15,1.75) |- (s0.west); \draw[bus] (10.15,2.65) -- (s1.west);
+  \draw[bus] (s0.east) -- node[sig,above]{s0} (arg.west|-0,3.55);
+  \draw[bus] (s1.east) -- node[sig,above]{s1} (arg.west|-0,2.65);
+  \draw[wire] (11.0,5.12) -- node[sig,right,align=left,pos=.42]{a\_cls = 0: s0\_r\\a\_cls = 1: s1\_r} (s0.north);
+  \draw[wire] (at.east) -| node[sig,above,pos=.24]{last\_class} (arg.north);
+  \node[sig,anchor=south west] at (13.1,4.6) {(a\_cls = 2)};
+  \draw[bus] (arg.east|-0,3.55) -- (14.25,3.55) node[pin,anchor=west]{pred\_class};
+  \draw[bus] (arg.east|-0,2.65) -- (14.25,2.65) node[pin,anchor=west]{score0..2};
+  \draw[wire] (arg.east|-0,1.75) -- (14.25,1.75) node[pin,anchor=west]{valid\_out};
+  \foreach \x/\t in {2.0/{hold sample},5.4/{stage 1: products of one class},8.45/{stage 2: one score},11.0/{store},13.05/{decide}}
+    \node[font=\dgfont\bfseries,text=seriesA] at (\x,1.0) {\t};
+\end{tikzpicture}

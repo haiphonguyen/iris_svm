@@ -1,0 +1,36 @@
+% tb/standard/tb_de2i150_top.v and its connection to the complete design
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[group] (0,0) rectangle (14.9,6.35);
+  \node[sig,anchor=north west,font=\dgfont\ttfamily\bfseries] at (.05,6.32) {tb\_de2i150\_top (parameters ARCH, EXP\_LAT)};
+  \tikzset{t/.style={minimum width=3.0cm}}
+  \node[store,t,minimum height=.95cm] (f) at (1.8,5.25) {{\bfseries expected data} (\sg{\$fscanf})\\\sg{vectors\_q4\_12.mem}, \sg{demo\_rom.mem}\\\sg{bist\_rom.mem}, \sg{bist\_map.mem}};
+  \node[test,t,minimum height=.95cm] (pc) at (1.8,3.95) {{\bfseries PC model, send}: \sg{pc\_frame}\\\sg{AA}, 8 bytes, XOR through \sg{pc\_send}\\16 clocks per bit};
+  \node[test,t,minimum height=.75cm] (kb) at (1.8,2.8) {{\bfseries user model}: \sg{press\_key1}, \sg{SW}\\ROM mode, self-test};
+  \node[test,t,minimum height=.75cm] (ck) at (1.8,1.75) {{\bfseries clock and reset}\\\sg{always \#10 clk = {\textasciitilde}clk}};
+  \draw[wire] (f) -- (pc);
+  \draw[dut,fill=white] (5.35,1.2) rectangle (9.85,5.6);
+  \node[sig,anchor=north,font=\dgfont\ttfamily\bfseries,text=hustprimary] at (7.6,5.57) {DUT: de2i150\_top};
+  \tikzset{i/.style={minimum width=1.55cm,minimum height=.55cm}}
+  \node[ctrl,i] (rx) at (6.35,4.3) {\sg{uart\_rx}};
+  \node[ctrl,i] (fp) at (8.35,4.3) {\sg{frame\_parser}};
+  \node[ctrl,i] (ic) at (8.35,3.35) {\sg{infer\_ctrl}};
+  \node[arith,i] (co) at (8.35,2.0) {SVM core};
+  \node[ctrl,i] (tx) at (6.35,1.75) {\sg{resp\_sender}\\\sg{uart\_tx}};
+  \draw[wire] (rx)--(fp); \draw[wire] (fp)--(ic);
+  \draw[wire] (ic) -- (co); \joint{(8.35,2.78)}
+  \node[sig,anchor=east,align=right] at (8.28,2.72) {dut.core\_valid\\dut.core\_ready\\dut.cx0..cx3};
+  \draw[wire] (ic.west) -| (tx.north);
+  \draw[bus] (pc.east|-0,4.3) -- node[sig,above,pos=.42]{rxd $\to$ UART\_RXD} (rx.west);
+  \draw[wire] (kb.east) -- node[sig,above]{KEY[1], SW[5:0]} (5.35,2.8);
+  \draw[wire] (ck.east) -- node[sig,above]{CLOCK\_50, KEY[0]} (5.35,1.75);
+  \tikzset{o/.style={minimum width=3.0cm}}
+  \node[test,o,minimum height=.75cm] (dp) at (13.0,4.95) {{\bfseries display check}: \sg{seg(code)}\\HEX digits, LED flags, counters};
+  \node[test,o,minimum height=1.15cm] (wb) at (13.0,3.55) {{\bfseries white-box probe}\\when \sg{valid \&\& ready}: features\\the core really accepted\\= features that were sent};
+  \node[test,o,minimum height=1.15cm] (rc) at (13.0,1.95) {{\bfseries PC model, receive}: \sg{pc\_recv}\\\sg{55}, class, latency, XOR\\compare with \sg{ucls[n]}\\and \sg{EXP\_LAT}};
+  \node[test,o,minimum height=.62cm] (sc) at (13.0,.62) {\sg{\textbf{check(got, exp)}}\\\sg{PASS: 2156 checks, 0 errors}};
+  \draw[bus] (tx.east|-0,1.62) -- (9.85,1.62) -- node[sig,above]{UART\_TXD $\to$ txd} (rc.west|-0,1.62);
+  \draw[bus] (9.85,4.95) -- node[sig,above]{HEX3..HEX0} node[sig,below]{LEDR, LEDG} (dp.west);
+  \draw[wire,dashed] (8.35,2.78) -- (10.6,2.78) |- (wb.west);
+  \foreach \n in {rc,dp,wb} \draw[wire] (\n.east) -- (14.75,0|-\n.east) |- (sc.east);
+  \node[note,anchor=west,align=left,text=hustink] at (.2,.62) {{\bfseries 11 scenarios}: reset; 8 ROM samples; 166 PC frames; bad checksum; partial frame + timeout; key ignored in\\PC mode; frame ignored in ROM mode; self-test 150 and 30 samples; back to PC mode; reset during a self-test};
+\end{tikzpicture}

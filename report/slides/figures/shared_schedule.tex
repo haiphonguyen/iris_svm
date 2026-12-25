@@ -1,0 +1,24 @@
+% Cycle schedule of iris_svm_shared with two back-to-back samples A and B (matches the simulated waveform)
+\begin{tikzpicture}[x=.86cm,y=.44cm]
+  \definecolor{sA}{HTML}{CFE0F0}\definecolor{sB}{HTML}{FAD9C5}
+  \foreach \c in {0,...,9} {\node[sig] at (\c+.5,.55) {c\c}; \draw[hustgray!35,line width=.3pt] (\c,0) -- (\c,-8);}
+  \draw[hustgray!35,line width=.3pt] (10,0) -- (10,-8);
+  \newcommand{\cell}[4]{\node[draw=white,line width=.8pt,fill=#4,minimum width=.86cm,minimum height=.4cm,inner sep=0pt,font=\dgsmall\ttfamily] at (#1+.5,-#2-.5) {#3};}
+  \foreach \r/\t in {0/{handshake},1/{state},2/{x0\_r..x3\_r},3/{p0..p3},4/{sum},5/{s0\_r},6/{s1\_r},7/{valid\_out}}
+    \node[sig,anchor=east] at (-.1,-\r-.5) {\t};
+  \cell{0}{0}{A}{sA}\cell{3}{0}{B}{sB}
+  \cell{0}{1}{IDLE}{hustlight}
+  \foreach \c/\s in {1/MUL0,2/MUL1,3/MUL2} {\cell{\c}{1}{\s}{sA}\cell{\c}{2}{A}{sA}}
+  \foreach \c/\s in {4/MUL0,5/MUL1,6/MUL2} {\cell{\c}{1}{\s}{sB}\cell{\c}{2}{B}{sB}}
+  \foreach \c/\k in {2/0,3/1,4/2} {\cell{\c}{3}{A\k}{sA}}
+  \foreach \c/\k in {5/0,6/1,7/2} {\cell{\c}{3}{B\k}{sB}}
+  \foreach \c/\k in {3/0,4/1,5/2} {\cell{\c}{4}{A\k}{sA}}
+  \foreach \c/\k in {6/0,7/1,8/2} {\cell{\c}{4}{B\k}{sB}}
+  \foreach \c in {4,5,6} {\cell{\c}{5}{A0}{sA}}
+  \foreach \c in {7,8,9} {\cell{\c}{5}{B0}{sB}}
+  \foreach \c in {5,6,7} {\cell{\c}{6}{A1}{sA}}
+  \foreach \c in {8,9} {\cell{\c}{6}{B1}{sB}}
+  \cell{6}{7}{A}{sA}\cell{9}{7}{B}{sB}
+  \draw[hustprimary,line width=.8pt,{Stealth[length=3pt]}-{Stealth[length=3pt]}] (.5,-8.35) -- node[below,font=\dgfont\bfseries,text=hustprimary,inner sep=1.5pt]{latency 6} (6.5,-8.35);
+  \draw[hustprimary,line width=.8pt,{Stealth[length=3pt]}-{Stealth[length=3pt]}] (6.5,-8.35) -- node[below,font=\dgfont\bfseries,text=hustprimary,inner sep=1.5pt]{II 3} (9.5,-8.35);
+\end{tikzpicture}

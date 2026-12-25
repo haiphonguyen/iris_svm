@@ -1,0 +1,60 @@
+% de2i150_top: every functional instance and wire of rtl/standard/de2i150_top.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[dut] (1.0,-.28) rectangle (14.0,6.55);
+  \node[sig,anchor=south west,font=\dgfont\ttfamily\bfseries,text=hustprimary] at (1.0,6.55) {de2i150\_top};
+  \node[note,anchor=south east] at (14.0,6.55) {all blocks: \sg{CLOCK\_50}, active-low \sg{rst\_n}};
+  \tikzset{b/.style={minimum width=1.75cm,minimum height=.62cm}}
+  % column 1: inputs
+  \node[store,b] (rst) at (2.2,6.05) {\dgmod{reset\_sync}{u\_rst}};
+  \node[ctrl,b] (key) at (2.2,5.2) {\dgmod{key\_press}{u\_key1}};
+  \node[store,b] (sw) at (2.2,4.35) {\dgmod{sync\_2ff}{u\_sw}};
+  \node[ctrl,b,minimum height=1.1cm] (bc) at (2.2,2.55) {\dgmod{bist\_ctrl}{u\_bist}};
+  \node[ctrl,b] (rx) at (2.2,.45) {\dgmod{uart\_rx}{u\_rx}};
+  \foreach \n/\p in {rst/{KEY[0]},key/{KEY[1]},sw/{SW[5:0]},rx/{UART\_RXD}}
+    \draw[wire] (.55,0|-\n.west) node[pin,anchor=east]{\p} -- (\n.west);
+  \draw[wire] (rst.east) -- (3.75,6.05) node[sig,anchor=west]{rst\_n (asynchronous assert, synchronous release)};
+  \draw[wire] (key.east) -- (3.75,5.2) node[sig,anchor=west]{key1\_press (\& rom\_mode: run one ROM sample)};
+  \draw[wire] (1.15,3.45) -| (1.6,3.1); \node[sig,anchor=south west] at (1.05,3.45) {key1\_press \& bist\_mode};
+  % column 2: sources
+  \node[store,b] (drom) at (6.05,4.35) {\dgmod{demo\_rom}{u\_rom}};
+  \node[store,b,minimum height=1.1cm] (brom) at (6.05,2.55) {\dgmod{bist\_rom}{u\_brom}\\[-1pt]\dgsmall 150$\times$68 bit};
+  \node[ctrl,b] (fp) at (6.05,.45) {\dgmod{frame\_parser}{u\_parser}};
+  \draw[bus] (sw.east) -- node[sig,above]{rom\_idx = sw\_s[3:1]} (drom.west);
+  \node[sig,anchor=north west] at (3.1,4.3) {bist\_mode = sw\_s[4]};
+  \node[sig,anchor=north west] at (3.1,4.05) {rom\_mode, pc\_mode: sw\_s[0]};
+  \draw[bus] (bc.east|-0,2.72) -- node[sig,above]{bist\_pos[7:0]} (brom.west|-0,2.72);
+  \draw[bus] (brom.west|-0,2.3) -- node[sig,below]{b\_label, b\_gold} (bc.east|-0,2.3);
+  \draw[bus] (rx.east|-0,.55) -- node[sig,above]{rx\_byte[7:0]} (fp.west|-0,.55);
+  \draw[wire] (rx.east|-0,.3) -- node[sig,below]{rx\_valid} (fp.west|-0,.3);
+  % infer_ctrl
+  \node[ctrl,minimum width=1.6cm,minimum height=4.95cm] (ic) at (9.4,2.6)
+    {\dgmod{infer\_ctrl}{u\_ctrl}\\[5pt]\ttfamily\dgsmall IDLE\\\ttfamily\dgsmall ISSUE\\\ttfamily\dgsmall WAIT\\[5pt]\dgsmall priority:\\\dgsmall self-test,\\\dgsmall UART, ROM\\[5pt]\dgsmall latency\\\dgsmall counter};
+  \draw[bus] (drom.east|-0,4.45) -- node[sig,above,pos=.48]{rom\_x0..3 4$\times$16} (ic.west|-0,4.45);
+  \draw[wire] (7.2,4.12) -- (ic.west|-0,4.12); \node[sig,anchor=north] at (7.55,4.1) {key1\_press};
+  \node[sig,anchor=north] at (7.55,3.86) {\& rom\_mode};
+  \draw[bus] (brom.east|-0,2.72) -- node[sig,above,pos=.48]{bx0..3 4$\times$16} (ic.west|-0,2.72);
+  \draw[wire] (bc.north) |- node[sig,above,pos=.78]{bist\_go} (ic.west|-0,3.32);
+  \draw[wire] (ic.west|-0,1.72) -| node[sig,above,pos=.22]{bist\_done, res\_class, res\_lat} (bc.south);
+  \draw[bus] (fp.east|-0,.6) -- node[sig,above,pos=.48]{ux0..3 4$\times$16} (ic.west|-0,.6);
+  \draw[wire] (fp.east|-0,.3) -- node[sig,below,pos=.48,align=center]{frame\_valid} (ic.west|-0,.3);
+  \node[sig,anchor=north] at (7.72,.06) {\& pc\_mode};
+  % right column
+  \node[ctrl,b] (dsp) at (12.85,5.75) {\dgmod{bin2dec, hex7seg}{u\_dec, u\_hex0..3}};
+  \node[arith,b,minimum height=1.75cm] (core) at (12.85,3.65) {{\ttfamily\bfseries SVM core} \sg{u\_core}\\[2pt]\ttfamily\dgsmall ARCH=0: iris\_svm\_\\[-1pt]\ttfamily\dgsmall parallel\\\ttfamily\dgsmall ARCH=1: iris\_svm\_\\[-1pt]\ttfamily\dgsmall shared};
+  \node[ctrl,b] (rs) at (12.85,1.65) {\dgmod{resp\_sender}{u\_sender}};
+  \node[ctrl,b] (tx) at (12.85,.45) {\dgmod{uart\_tx}{u\_tx}};
+  \draw[bus] (ic.east|-0,4.3) -- node[sig,above]{cx0..3 4$\times$16} (core.west|-0,4.3);
+  \draw[wire] (ic.east|-0,3.95) -- node[sig,above,yshift=-1pt]{core\_valid} (core.west|-0,3.95);
+  \draw[wire] (core.west|-0,3.6) -- node[sig,above,yshift=-1pt]{core\_ready} (ic.east|-0,3.6);
+  \draw[wire] (core.west|-0,3.25) -- node[sig,above,yshift=-1pt]{core\_valid\_out} (ic.east|-0,3.25);
+  \draw[bus] (core.west|-0,2.9) -- node[sig,above,yshift=-1pt]{core\_class[1:0]} (ic.east|-0,2.9);
+  \draw[wire] (ic.east|-0,1.8) -- node[sig,above,align=center]{send\_resp,\\res\_class[1:0],\\res\_lat[7:0]} (rs.west|-0,1.8);
+  \draw[wire] (rs.west|-0,1.5) -- node[sig,below]{sender\_busy} (ic.east|-0,1.5);
+  \draw[bus] (12.55,1.34) -- node[sig,left]{tx\_start, tx\_data[7:0]} (12.55,.76);
+  \draw[wire] (13.2,.76) -- node[sig,right]{tx\_done} (13.2,1.34);
+  \draw[wire] (ic.north) |- node[sig,above,pos=.74]{has\_result, res\_class} node[sig,below,pos=.72]{infer\_cnt[7:0]} (dsp.west);
+  \node[sig,anchor=east,align=right] at (11.95,6.3) {from u\_bist: bist\_correct, bist\_count, bist\_lat};
+  \draw[wire] (11.95,6.3) -| (12.4,6.06);
+  \draw[wire] (dsp.east) -- (14.6,5.75) node[pin,anchor=west]{HEX, LED};
+  \draw[wire] (tx.east) -- (14.6,.45) node[pin,anchor=west]{UART\_TXD};
+\end{tikzpicture}

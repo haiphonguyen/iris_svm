@@ -1,0 +1,29 @@
+% Shared look of the block diagrams. Used by main.tex and by figures/export.py (PNG for the report).
+% Module names, instance names and wire names are the ones in the Verilog source.
+\setmonofont{Inconsolatazi4-Regular.otf}[BoldFont=Inconsolatazi4-Bold.otf,Scale=1.0]
+\definecolor{dgArith}{HTML}{DCE8F4}   % arithmetic
+\definecolor{dgStore}{HTML}{FBEFD5}   % registers and ROM
+\definecolor{dgCtrl}{HTML}{F8DEE1}    % control / FSM
+\definecolor{dgTest}{HTML}{DFEEE1}    % testbench
+\definecolor{dgLine}{HTML}{3A3A40}
+\newcommand{\dgfont}{\fontsize{6.4}{7.4}\selectfont}
+\newcommand{\dgsmall}{\fontsize{5.7}{6.6}\selectfont}
+\newcommand{\dgmod}[2]{{\ttfamily\bfseries #1}\\[-.6pt]{\ttfamily\dgsmall #2}}   % module, instance
+\newcommand{\sg}[1]{{\ttfamily #1}}
+\tikzset{
+  mod/.style={draw=dgLine, line width=.5pt, rounded corners=1pt, fill=white, align=center,
+              inner sep=1.5pt, font=\dgfont},
+  arith/.style={mod, fill=dgArith}, store/.style={mod, fill=dgStore},
+  ctrl/.style={mod, fill=dgCtrl},   test/.style={mod, fill=dgTest},
+  pin/.style={font=\dgsmall\ttfamily\bfseries, inner sep=1pt, text=hustprimary},
+  group/.style={draw=hustgray, line width=.5pt, dashed, rounded corners=2pt},
+  dut/.style={draw=hustprimary, line width=.9pt, rounded corners=2pt},
+  wire/.style={-{Stealth[length=3.2pt,width=2.8pt]}, line width=.45pt, draw=dgLine},
+  bus/.style={wire, line width=1pt},
+  sig/.style={font=\dgsmall\ttfamily, inner sep=1pt, text=hustink},
+  note/.style={font=\dgsmall, inner sep=1pt, text=hustgray, align=center},
+  state/.style={circle, draw=dgLine, line width=.6pt, fill=dgCtrl, align=center, inner sep=0pt,
+                minimum size=1.25cm, font=\dgfont},
+  tr/.style={wire, line width=.6pt}, trl/.style={font=\dgsmall, align=center, inner sep=1.2pt},
+}
+\newcommand{\joint}[1]{\fill[dgLine] #1 circle (1.1pt);}

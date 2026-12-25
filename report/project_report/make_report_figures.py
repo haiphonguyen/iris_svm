@@ -2,9 +2,9 @@
 
 Diagrams (block diagrams, FSMs, verification flow) are drawn from the RTL in rtl/.
 Charts read their numbers only from files produced by real runs:
-  - board results:   board_test/archive/20261215_reference_package/...      (run on the DE2i-150 on 2026-12-15)
-  - Quartus results: results/fpga/standard/results_summary.md       (quartus/scripts/run_quartus.py)
-  - accuracy/precision: results/model/standard/golden_summary.txt, tb/vectors/standard/*.mem
+  - board results:   board_test/standard/measurements/, board_test/optimized/measurements/
+  - Quartus results: results/fpga/standard/results_summary.md, results/fpga/optimized/results_opt.json
+  - model results:   results/model/standard/ml_report_data.json, results/model/optimized/opt_ai_select.json
 Nothing is typed in by hand; a missing input file stops the script.
 
 Usage:  python report/project_report/make_report_figures.py
@@ -86,26 +86,26 @@ def save(fig, name):
 def fig_system_overview():
     fig, ax = canvas(9.6, 3.8, xlim=110)
     box(ax, 1, 13, 20, 18, "PC (Windows)\n\nPC program (GUI)\nor measurement\nscript", FILL_EXT, fs=7.6)
-    box(ax, 28, 24, 18, 8, "USB-to-UART TTL\n3.3 V adapter (CP210x)", FILL_EXT, fs=8)
+    box(ax, 28, 24, 18, 8, "USB-to-UART adapter\n(CP2102, 3.3 V)", FILL_EXT, fs=7.6)
     box(ax, 28, 9, 18, 8, "USB-Blaster\n(on board, JTAG)", FILL_EXT, fs=8)
     box(ax, 62, 5, 47.5, 31, "", "#ffffff", ec=INK, lw=1.4)
     ax.text(85.75, 33.2, "DE2i-150 board: Cyclone IV GX EP4CGX150DF31C7", ha="center", va="center", fontsize=8,
             fontweight="bold", color=INK)
-    box(ax, 65, 9, 24, 19, "de2i150_top\n\nUART link, ROM demo,\nself-test,\nSVM core (parallel or shared)\n50 MHz",
+    box(ax, 65, 9, 24, 19, "top level\n\nUART link, ROM demo,\nself-test, displays,\nSVM core\n50 MHz",
         FILL_DP, fs=7.8)
     arrow(ax, 21, 28, 28, 28, "USB", both=True)
     arrow(ax, 21, 13, 28, 13, "USB", both=True)
-    arrow(ax, 46, 26, 65, 26, "UART 115200 8N1", both=True, fs=6.8, off=0.8)
-    ax.text(37, 20.5, "JP3 wiring: pin 1 = GPIO[0] = FPGA RX (G16)\npin 2 = GPIO[1] = FPGA TX (F17)\npin 12 = GND (adapter power not connected)",
-            ha="center", va="center", fontsize=6.3, color=INK2)
-    arrow(ax, 46, 13, 65, 13, ".sof over JTAG", side="below", fs=7, off=0.8)
+    arrow(ax, 46, 26, 65, 26, "UART 8N1", both=True, fs=6.8, off=0.8)
+    ax.text(55.5, 20.5, "GPIO header:\nRX, TX, GND", ha="center", va="center", fontsize=6.5, color=INK2)
+    arrow(ax, 46, 13, 65, 13, "bitstream over JTAG", side="below", fs=7, off=0.8)
     box(ax, 95, 21, 13, 8, "SW[5:0]\nKEY[1:0]", FILL_IO, fs=8)
     box(ax, 95, 8, 13, 10, "LEDG[7:0]\nLEDR[7:0]\nHEX3..HEX0", FILL_IO, fs=8)
     arrow(ax, 95, 25, 89, 23)
     arrow(ax, 89, 14, 95, 13)
-    ax.text(55, 1, "PC -> FPGA:  AA | x0 x1 x2 x3 (int16, Q4.12, big-endian) | XOR        "
-                   "FPGA -> PC:  55 | class | latency | class XOR latency",
-            ha="center", fontsize=7.5, color=INK2)
+    ax.text(55, 1.6, "Request:  AA | x0 x1 x2 x3 | XOR   (standard: 16-bit Q4.12 features, 10 bytes, 115,200 baud;   "
+                     "optimized: 8-bit Q4.4 features, 6 bytes, 1.5 Mbaud)\n"
+                     "Answer:  55 | class | latency | class XOR latency   (4 bytes, both designs)",
+            ha="center", fontsize=7, color=INK2, linespacing=1.5)
     save(fig, "fig_system_overview.png")
 
 
@@ -287,18 +287,18 @@ def fig_fsms():
 
 def fig_verification_flow():
     fig, ax = canvas(10.0, 4.8)
-    box(ax, 1, 30, 18, 14, "model data\n(Iris data set, split,\nfolded Q4.x\ncoefficients)", FILL_EXT, fs=7.5)
+    box(ax, 1, 30, 18, 14, "model data\n(Iris dataset, split,\nfolded Q4.x\ncoefficients)", FILL_EXT, fs=7.5)
     box(ax, 24, 30, 18, 14, "data generator\ninteger golden model\nscore = sum(x*w) + b\nargmax, lowest index",
         FILL_CTRL, fs=7.2)
     arrow(ax, 19, 37, 24, 37)
     box(ax, 47, 33, 16, 8, "vector files\ninputs, ROMs,\nexpected scores", FILL_MEM, fs=7.2)
     arrow(ax, 42, 37, 47, 37)
     box(ax, 47, 18, 16, 9, "RTL headers\ncoefficients\nROM contents", FILL_MEM, fs=7.2)
-    arrow(ax, 33, 30, 50, 27, "same source", fs=6.5, off=0.6)
-    box(ax, 68, 36, 31, 9, "unit testbenches (18 modules)\n+ core scoreboard: 3 scores + class,\nlatency, II, 3 formats x 2 archs",
+    arrow(ax, 33, 30, 50, 27, "same source", fs=6.5, off=1.8)
+    box(ax, 68, 36, 31, 9, "unit testbenches (19 modules)\n+ core scoreboard: 3 scores + class,\nlatency, II, 3 formats x 2 archs",
         FILL_DP, fs=7)
-    box(ax, 68, 24, 31, 9, "system testbench\n(board pins + accepted-sample probe)\n"
-                           "lockstep comparison with the initial version", FILL_DP, fs=7)
+    box(ax, 68, 24, 31, 9, "system testbenches\n(board pins + accepted-sample probe):\n"
+                           "PC, standalone and self-test modes", FILL_DP, fs=7)
     box(ax, 68, 12, 31, 9, "co-simulation with the PC program\n(its own frame encoder/decoder)", FILL_DP, fs=7)
     arrow(ax, 63, 37, 68, 40)
     arrow(ax, 63, 22, 68, 28)
@@ -309,24 +309,6 @@ def fig_verification_flow():
                            "expect FAIL", FILL_CTRL, fs=7)
     arrow(ax, 60, 9, 68, 5, both=True)
     save(fig, "fig_verification_flow.png")
-
-
-def fig_lockstep():
-    fig, ax = canvas(9.0, 3.4)
-    box(ax, 1, 10, 17, 16, "stimulus\nKEY, SW\nPC frames\n(166 dataset +\n200 random +\nbad/partial/noise)", FILL_EXT, fs=7)
-    box(ax, 30, 19, 26, 10, "initial version\nof the top level", FILL_MEM, fs=7)
-    box(ax, 30, 3, 26, 10, "final version\nof the top level", FILL_DP, fs=7)
-    arrow(ax, 18, 20, 30, 24)
-    arrow(ax, 18, 16, 30, 8)
-    box(ax, 66, 10, 15, 12, "UART monitors\n(decode TX bytes)", FILL_CTRL, fs=7)
-    arrow(ax, 56, 24, 66, 19, "UART_TXD", fs=6.5, off=0.5)
-    arrow(ax, 56, 8, 66, 13, "UART_TXD", side="below", fs=6.5, off=0.5)
-    box(ax, 86, 8, 13, 16, "compare at\neach checkpoint:\nLEDG, LEDR,\nHEX3..0,\nevery byte", FILL_IO, fs=7)
-    arrow(ax, 81, 16, 86, 16)
-    line(ax, [(56, 27), (92, 27), (92, 24)], lw=0.8, ls="--")
-    line(ax, [(56, 5), (92, 5), (92, 8)], lw=0.8, ls="--")
-    ax.text(74, 28, "LED / HEX", fontsize=6.5, color=INK2, ha="center")
-    save(fig, "fig_lockstep.png")
 
 
 # ---------------------------------------------------------------- charts
@@ -374,29 +356,6 @@ def fig_core_sweep():
              ha="center", fontsize=7, color=INK2)
     fig.tight_layout()
     save(fig, "fig_core_sweep.png")
-
-
-def fig_board_resources():
-    rows = quartus_rows()
-    builds = [("iris_parallel", "final\nparallel"), ("ref_parallel", "initial\nparallel"),
-              ("iris_shared", "final\nshared (II 3)"), ("ref_shared4", "initial\nshared (II 6)")]
-    fig, axs = plt.subplots(1, 3, figsize=(9.6, 3.0))
-    for ax, key, title in ((axs[0], "le", "Logic elements"), (axs[1], "regs", "Registers"),
-                           (axs[2], "mult", "9-bit multiplier elements")):
-        vals = [rows[b][key] for b, _ in builds]
-        cols = [BLUE, AQUA, ORANGE, AQUA]
-        ax.bar(range(4), vals, color=[BLUE, "#9cc4ef", ORANGE, "#f9b996"], edgecolor="white", linewidth=1.5)
-        for i, v in enumerate(vals):
-            ax.text(i, v, "%d" % v, ha="center", va="bottom", fontsize=7, color=INK)
-        ax.set_xticks(range(4))
-        ax.set_xticklabels([n for _, n in builds], fontsize=6.5)
-        ax.set_title(title, fontsize=9, color=INK)
-        ax.grid(axis="y", color=GRID, lw=0.6)
-        ax.set_axisbelow(True)
-    fig.text(0.5, -0.05, "Full board images, same device, same tool (Quartus Prime 20.1.1), same timing "
-                         "constraints, UART on GPIO.", ha="center", fontsize=7, color=INK2)
-    fig.tight_layout()
-    save(fig, "fig_board_resources.png")
 
 
 BOARD = ROOT / "board_test" / "standard" / "measurements"     # board measurement of 19 Dec 2026
@@ -546,6 +505,173 @@ def fig_ml_quant():
     save(fig, "fig_ml_quant.png")
 
 
+def fig_diff_core():
+    """Optimized core iris_svm_diff: two diff_score blocks and decide3 (rtl/optimized/)."""
+    q = json.loads((ROOT / "results" / "model" / "optimized" / "opt_quant.json").read_text())
+    fig, ax = canvas(10.0, 4.4, xlim=100, ylim=44)
+    ax.text(3, 40, "x0..x3\nsigned 8 b\nQ4.4", ha="center", va="center", fontsize=8, color=INK)
+    ys = [24, 6]
+    for k, y in enumerate(ys):
+        ax.add_patch(FancyBboxPatch((10, y - 1), 58, 14, boxstyle="round,pad=0.3", fc="#fbfbfb",
+                                    ec=INK2, ls="--", lw=0.8))
+        ax.text(11, y + 11.6, "diff_score (K = %d): d%d = s%d - s2" % (k, k, k), fontsize=7.5, color=INK2)
+        for i in range(4):
+            box(ax, 13 + i * 9, y + 1, 7.5, 7, "x%d * D%d,%d" % (i, k, i), FILL_DP, fs=6.5)
+        box(ax, 52, y + 1, 13, 7, "adder tree\n4 products + DB%d" % k, FILL_DP, fs=6.8)
+        arrow(ax, 49.5, y + 4.5, 52, y + 4.5)
+        ax.text(50.5, y + 9.0, "%d b" % (8 + q["diff_w"]), fontsize=6, color=INK2, ha="center")
+        arrow(ax, 65, y + 4.5, 75, 19 + (0.5 - k) * 6, "d%d (%d b)" % (k, q["acc_w"]), fs=6.5, off=0.5)
+        box(ax, 32, y + 9.3, 18, 2.6, "constants D%d,0..3 (%d b), DB%d" % (k, q["diff_w"], k), FILL_MEM, fs=6, lw=0.6)
+    line(ax, [(5, 36), (5, 10.5), (13, 10.5)], lw=0.8)
+    line(ax, [(5, 28.5), (13, 28.5)], lw=0.8)
+    box(ax, 75, 11, 13, 16, "decide3\n0 if d0>=d1, d0>=0\n1 if d1>=0\n2 otherwise", FILL_CTRL, fs=6.8)
+    arrow(ax, 88, 22, 97, 22, "pred_class", fs=7)
+    arrow(ax, 88, 18, 97, 18, "d0, d1", fs=7)
+    arrow(ax, 88, 14, 97, 14, "valid_out", fs=7)
+    for x, t in ((30.5, "stage 1: 8 products, registered"), (58.5, "stage 2: sum + bias, registered"),
+                 (81.5, "stage 3: decision, registered")):
+        ax.text(x, 0.6, t, ha="center", fontsize=7, color=BLUE)
+    ax.text(50, 42.5, "Same interface and pipeline as the parallel core: latency 3 cycles, one sample per cycle (II = 1)",
+            ha="center", fontsize=7.5, color=INK2)
+    save(fig, "fig_diff_core.png")
+
+
+def fig_diff_shared_core():
+    """Shared version of the optimized core (rtl/optimized/iris_svm_diff_shared.v)."""
+    fig, ax = canvas(10.0, 5.0, xlim=100, ylim=50)
+    box(ax, 2, 39, 27, 9, "controller (FSM)\nIDLE -> MUL0 -> MUL1\nMUL1 also accepts a sample", FILL_CTRL, fs=7)
+    box(ax, 35, 39, 17, 9, "difference weights\nD0,i or D1,i (9 b)\nselected by k", FILL_MEM, fs=7)
+    arrow(ax, 29, 43.5, 35, 43.5, "k", fs=6.5)
+    box(ax, 2, 13, 11, 15, "x0_r..x3_r\n(8 b, held for\n2 passes)", FILL_DP, fs=7)
+    arrow(ax, 8, 39, 8, 28, "load_x", side="right", fs=6.5, off=0.6)
+    for i, y in enumerate((3, 11.5, 20, 28.5)):
+        box(ax, 19, y, 13, 6, "8 b x 9 b\nmultiplier %d" % i, FILL_DP, fs=6.8)
+        arrow(ax, 13, 20.5, 19, y + 3)
+        line(ax, [(32, y + 3), (42, y + 3), (52, 14.5 + i * 3.5)], lw=0.8)
+    arrow(ax, 40, 39, 28, 34.7, "D", side="right", fs=6.5, off=0.8)
+    box(ax, 52, 11, 14, 18, "adder tree\n(shared)\n4 products\n+ DB0 or DB1", FILL_DP, fs=7)
+    box(ax, 72, 24, 9, 6, "d0_r", FILL_MEM, fs=7.5)
+    arrow(ax, 66, 27, 72, 27, "d0", fs=6.5, off=0.5)
+    arrow(ax, 81, 27, 86, 27)
+    arrow(ax, 66, 16, 86, 16, "d1 (17 b): straight to decide3", fs=6.5, off=0.6)
+    box(ax, 86, 12, 12, 19, "decide3\n\nvalid_out\npred_class\nd0, d1", FILL_CTRL, fs=7.2)
+    ax.text(50, 0.2, "4 multipliers compute d0 and d1 in two consecutive cycles: latency 5 cycles, II = 2",
+            ha="center", fontsize=7.5, color=INK2)
+    save(fig, "fig_diff_shared_core.png")
+
+
+SEL_LABEL = [("std: OvR SVM 4f C=1", "OvR LinearSVC\nC = 1 (standard)", "16"), ("OvR SVM 4f C=10", "OvR LinearSVC\nC = 10", "8"),
+             ("OvR SVM petal C=10", "OvR LinearSVC\npetal only", "8"), ("LDA petal", "LDA\npetal only", "8"),
+             ("LDA petal+sepal width", "LDA\n3 features", "8"), ("softmax LogReg 4f C=100", "Softmax\nLogReg", "8"),
+             ("LDA 4f", "LDA\n4 features", "8")]
+
+
+def fig_model_accuracy():
+    sel = json.loads((ROOT / "results" / "model" / "optimized" / "opt_ai_select.json").read_text())
+    T, C = sel["table"], sel["ceiling"]
+    fig, ax = plt.subplots(figsize=(8.6, 3.5))
+    vals = [100 * T[k][w]["mean"] for k, _, w in SEL_LABEL]
+    cols = [BLUE] + ["#9a9a9a"] * 5 + [ORANGE]
+    ax.bar(range(len(vals)), vals, width=0.6, color=cols, zorder=2)
+    for i, (k, _, w) in enumerate(SEL_LABEL):
+        t = T[k][w]
+        lo = 100 * (T[SEL_LABEL[0][0]]["16"]["mean"] + t["ci95"][0]) if i else vals[i]
+        hi = 100 * (T[SEL_LABEL[0][0]]["16"]["mean"] + t["ci95"][1]) if i else vals[i]
+        if i:
+            ax.plot([i, i], [lo, hi], color=INK, lw=1.0, zorder=3)
+            ax.plot([i - 0.08, i + 0.08], [lo, lo], color=INK, lw=1.0, zorder=3)
+            ax.plot([i - 0.08, i + 0.08], [hi, hi], color=INK, lw=1.0, zorder=3)
+        ax.text(i + 0.33, vals[i] - 0.05, "%.1f" % vals[i], ha="left", va="top", fontsize=7.5, color=INK, zorder=4)
+    for name, lab, ls in (("QDA", "QDA (non-linear, float)", "--"),
+                          ("RBF SVM (C, gamma by inner 5-fold CV)", "RBF SVM (non-linear, float)", ":")):
+        v = 100 * C[name]["mean"]
+        ax.axhline(v, color=INK2, ls=ls, lw=0.9, zorder=1)
+        ax.text(-0.45, v + 0.08, "%s %.1f %%" % (lab, v), fontsize=6.8, color=INK2, va="bottom")
+    ax.set_xticks(range(len(vals)))
+    ax.set_xticklabels([l for _, l, _ in SEL_LABEL], fontsize=7)
+    ax.set_ylim(92, 99)
+    ax.set_xlim(-0.6, len(vals) - 0.1)
+    ax.set_ylabel("Mean held-out accuracy (%)")
+    ax.grid(axis="y", color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+    fig.text(0.5, -0.04, "200 random stratified 120/30 splits, fixed-point as computed by the hardware (standard 16 bit, "
+                         "others 8 bit). Whiskers: 95 % confidence interval of the paired difference to the standard model.",
+             ha="center", fontsize=6.8, color=INK2)
+    fig.tight_layout()
+    save(fig, "fig_model_accuracy.png")
+
+
+OPTM = ROOT / "board_test" / "optimized" / "measurements"
+
+
+def baud_points():
+    """(baud, burst samples/s, median rtt, p99 rtt) of every board image that answered."""
+    std = [(115200, BOARD / "parallel")] + [(int(d.name.split("_b")[1]), d) for d in sorted((BOARD / "baud_sweep").iterdir())]
+    opt = [(int(d.name.split("_b")[1]), d) for d in sorted(OPTM.iterdir())]
+    out = {}
+    for key, lst in (("std", std), ("opt", opt)):
+        pts = []
+        for b, d in sorted(lst):
+            if not (d / "results.json").exists():
+                continue
+            r = json.loads((d / "results.json").read_text())
+            l = json.loads((d / "link.json").read_text())["rtt"]
+            pts.append((b, r["T5"]["samples_per_s"], l["p50"], l["p99"]))
+        out[key] = pts
+    return out
+
+
+def fig_baud_throughput():
+    P = baud_points()
+    fig, ax = plt.subplots(figsize=(7.6, 3.4))
+    for key, lab, col, mk, nb in (("std", "standard frame (10-byte request)", BLUE, "o", 10),
+                                  ("opt", "optimized frame (6-byte request)", ORANGE, "s", 6)):
+        bs = [p[0] for p in P[key]]
+        ax.plot([b / 1000 for b in bs], [p[1] for p in P[key]], marker=mk, color=col, lw=1.6, label=lab + ", measured")
+        ax.plot([b / 1000 for b in bs], [b / 10 / nb for b in bs], color=col, lw=0.9, ls="--",
+                label=lab + ", wire limit")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ticks = sorted({p[0] for k in P for p in P[k]})
+    ax.set_xticks([t / 1000 for t in ticks])
+    ax.set_xticklabels(["%g" % (t / 1000) for t in ticks])
+    ax.minorticks_off()
+    ax.set_xlabel("UART speed (kbaud)")
+    ax.set_ylabel("Samples per second (burst of 150)")
+    ax.grid(color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=7, loc="upper left")
+    fig.text(0.5, -0.04, "Only the rates at which the board answered are plotted (Table of the baud-rate sweep).",
+             ha="center", fontsize=6.8, color=INK2)
+    fig.tight_layout()
+    save(fig, "fig_baud_throughput.png")
+
+
+def fig_baud_rtt():
+    P = baud_points()
+    fig, ax = plt.subplots(figsize=(7.6, 3.2))
+    for key, lab, col, mk, sh in (("std", "standard", BLUE, "o", 0.96), ("opt", "optimized", ORANGE, "s", 1.04)):
+        bs = [p[0] / 1000 * sh for p in P[key]]          # small horizontal shift so equal values stay visible
+        ls1, ls2 = ("-", ":") if key == "opt" else ("none", "none")      # standard: two rates only, no line between them
+        ax.plot(bs, [p[2] for p in P[key]], marker=mk, color=col, lw=1.4, ls=ls1, label=lab + ": median")
+        ax.plot(bs, [p[3] for p in P[key]], marker=mk, color=col, lw=0.9, ls=ls2, mfc="white", label=lab + ": 99th percentile")
+    ax.axhline(1.0, color=INK2, ls="--", lw=0.8)
+    ax.text(330, 0.93, "1 ms: USB full-speed frame", fontsize=6.8, color=INK2, ha="center", va="top")
+    ax.set_xscale("log")
+    ticks = sorted({p[0] for k in P for p in P[k]})
+    ax.set_xticks([t / 1000 for t in ticks])
+    ax.set_xticklabels(["%g" % (t / 1000) for t in ticks])
+    ax.minorticks_off()
+    ax.set_ylim(0, 3.4)
+    ax.set_xlabel("UART speed (kbaud)")
+    ax.set_ylabel("Round-trip time (ms)")
+    ax.grid(color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=7, loc="upper right", ncol=2)
+    fig.tight_layout()
+    save(fig, "fig_baud_rtt.png")
+
+
 def crop_source_line(name):
     """Copy a simulated-waveform figure from notes/figures without its bottom 'Source: <file>' line."""
     from PIL import Image
@@ -574,13 +700,16 @@ def main():
     fig_shared_core()
     fig_fsms()
     fig_verification_flow()
-    fig_lockstep()
     fig_board_confusion()
     fig_board_rtt()
     fig_petal_scatter()
+    fig_diff_core()
+    fig_diff_shared_core()
+    fig_model_accuracy()
+    fig_baud_throughput()
+    fig_baud_rtt()
     if (ROOT / "results" / "fpga" / "standard" / "results_summary.md").exists():
         fig_core_sweep()
-        fig_board_resources()
 
 
 if __name__ == "__main__":

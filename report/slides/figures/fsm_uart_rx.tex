@@ -1,0 +1,14 @@
+% uart_rx.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[state] (i) at (0,2.5) {\sg{\textbf{IDLE}}};
+  \node[state] (s) at (3.5,2.5) {\sg{\textbf{START}}};
+  \node[state] (d) at (3.5,0) {\sg{\textbf{DATA}}\\\sg{shift}};
+  \node[state] (p) at (0,0) {\sg{\textbf{STOP}}};
+  \draw[tr] (-1.0,3.2) node[sig,anchor=south]{rst\_n=0} -- (i);
+  \draw[tr] (i) to[bend left=14] node[trl,above]{falling edge} (s);
+  \draw[tr] (s) to[bend left=14] node[trl,below]{glitch: \sg{rx=1}} (i);
+  \draw[tr] (s) -- node[trl,right]{half bit\\\sg{rx=0}} (d);
+  \draw[tr] (d) -- node[trl,above]{8 bits} (p);
+  \draw[tr] (p) -- node[trl,left]{full bit\\\sg{rx=1}: \sg{valid}\\\sg{rx=0}: \sg{frame\_err}} (i);
+  \draw[tr] (d) to[out=-20,in=20,looseness=5] node[trl,right]{every\\full bit} (d);
+\end{tikzpicture}

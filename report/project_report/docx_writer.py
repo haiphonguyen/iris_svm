@@ -176,6 +176,13 @@ def inline(text, base_size=None, bold=False):
     return "".join(out)
 
 
+def plain(text):
+    """Caption text for the lists of figures and tables: no markup, 2^{12} -> 2^12, x_{0} -> x0."""
+    text = re.sub(r"\^\{([^}]*)\}", r"^\1", text)
+    text = re.sub(r"_\{([^}]*)\}", r"\1", text)
+    return re.sub(r"[*`\[\]]", "", text)
+
+
 class Doc:
     def __init__(self, template):
         self.template = Path(template)
@@ -228,15 +235,16 @@ class Doc:
         self.body.append('<w:p><w:pPr><w:pStyle w:val="FrontHeading"/><w:keepNext/><w:pageBreakBefore/></w:pPr>%s</w:p>'
                          % run(text))
 
-    def bullets(self, items, level=0):
+    def bullets(self, items, level=0, align=None):
+        jc = '<w:jc w:val="%s"/>' % align if align else ""
         for it in items:
             if isinstance(it, (list, tuple)):
-                self.bullets(it, level + 1)
+                self.bullets(it, level + 1, align)
                 continue
             for m in re.findall(r"\[\[(.+?)\]\]", it):
                 self.note_todo(m)
             self.body.append('<w:p><w:pPr><w:pStyle w:val="ListPara1"/><w:numPr><w:ilvl w:val="%d"/>'
-                             '<w:numId w:val="1"/></w:numPr></w:pPr>%s</w:p>' % (level, inline(it)))
+                             '<w:numId w:val="1"/></w:numPr>%s</w:pPr>%s</w:p>' % (level, jc, inline(it)))
 
     def numbered(self, items):
         self.n_num += 1
@@ -320,7 +328,7 @@ class Doc:
             '</wp:inline></w:drawing></w:r>' % (cx, cy, 1000 + n, n, 1000 + n, escape(name), rid, cx, cy))
         self.body.append('<w:p><w:pPr><w:pStyle w:val="FigurePara"/></w:pPr>%s</w:p>' % drawing)
         self.body.append(self._caption("Figure", self.n_fig, caption))
-        self.fig_entries.append("Figure %d. %s" % (self.n_fig, re.sub(r"[*`\[\]]", "", caption)))
+        self.fig_entries.append("Figure %d. %s" % (self.n_fig, plain(caption)))
         return self.n_fig
 
     def figure_placeholder(self, what, caption, height_in=2.6, label=None):
@@ -339,7 +347,7 @@ class Doc:
             '<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/><w:keepNext/><w:jc w:val="center"/></w:pPr>%s</w:p></w:tc></w:tr></w:tbl>'
             % (h, run("[TO BE ADDED: " + what + "]", bold=True, highlight=True)))
         self.body.append(self._caption("Figure", self.n_fig, caption))
-        self.fig_entries.append("Figure %d. %s" % (self.n_fig, re.sub(r"[*`\[\]]", "", caption)))
+        self.fig_entries.append("Figure %d. %s" % (self.n_fig, plain(caption)))
         return self.n_fig
 
     # ------------------------------------------------------------ tables
@@ -351,7 +359,7 @@ class Doc:
             self.n_tab += 1
             if label:
                 self.labels["T:" + label] = self.n_tab
-            self.tab_entries.append("Table %d. %s" % (self.n_tab, re.sub(r"[*`\[\]]", "", caption)))
+            self.tab_entries.append("Table %d. %s" % (self.n_tab, plain(caption)))
             cap = self._caption("Table", self.n_tab, caption).replace(
                 '<w:pStyle w:val="RptCaption"/>', '<w:pStyle w:val="RptCaption"/><w:keepNext/><w:spacing w:before="200" w:after="80"/>')
             self.body.append(cap)

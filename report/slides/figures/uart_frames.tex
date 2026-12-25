@@ -1,0 +1,8 @@
+% Request and answer frames (frame_parser.v, frame_parser8.v, resp_sender.v)
+\begin{tikzpicture}[x=1.02cm,y=1cm]
+  \tikzset{by/.style={draw=dgLine,line width=.4pt,minimum width=1.02cm,minimum height=.46cm,inner sep=0pt,font=\dgsmall\ttfamily}}
+  \newcommand{\row}[3]{\foreach \t/\c [count=\i from 0] in {#2} \node[by,fill=\c] at (\i+.5,#1) {\t}; \node[note,anchor=south west,text=hustink,align=left] at (0,#1+.26) {#3};}
+  \row{2.6}{AA/dgCtrl,x0 MSB/dgArith,x0 LSB/dgArith,x1 MSB/dgArith,x1 LSB/dgArith,x2 MSB/dgArith,x2 LSB/dgArith,x3 MSB/dgArith,x3 LSB/dgArith,XOR/dgStore}{{\bfseries Request, standard}: 10 bytes, signed 16-bit Q4.12, MSB first}
+  \row{1.45}{AA/dgCtrl,x0/dgArith,x1/dgArith,x2/dgArith,x3/dgArith,XOR/dgStore}{{\bfseries Request, optimized}: 6 bytes, signed 8-bit Q4.4}
+  \row{.3}{55/dgCtrl,class/dgArith,latency/dgArith,XOR/dgStore}{{\bfseries Answer, both designs}: 4 bytes, latency in core cycles}
+\end{tikzpicture}
