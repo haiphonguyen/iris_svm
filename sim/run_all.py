@@ -86,6 +86,11 @@ TESTS += [
     T("controller_overlap0", "tb_controller", ["rtl/standard/controller.v"], gen={"OVERLAP": 0}),
     T("controller_overlap1", "tb_controller", ["rtl/standard/controller.v"], gen={"OVERLAP": 1}),
 ]
+CLASS_SCORE = ["rtl/standard/mul_unit.v", "rtl/standard/adder_tree4.v", "rtl/standard/coef_rom.v",
+               "rtl/standard/class_score.v"]
+for f, w in FMT_W.items():
+    TESTS.append(T("class_score_" + f, "tb_class_score", CLASS_SCORE, fmt=f, gen={"DATA_W": w},
+                   plus={"VEC": "tb/vectors/standard/vectors_%s.mem" % f}))
 for f, w in FMT_W.items():
     TESTS.append(T("core_parallel_" + f, "tb_iris_core", CORE, fmt=f,
                    gen={"ARCH": 0, "DATA_W": w, "EXP_LAT": 3, "EXP_II": 1},
@@ -122,6 +127,10 @@ TESTS += [
     T("lockstep_ref_shared", "tb_lockstep_ref", CORE + SYS + ["rtl/standard/de2i150_top.v"],
       gen={"ARCH": 1}, ref=REF_RTL),
     # optimized design (rtl/optimized, data in rtl/generated/optimized)
+    T("opt_diff_score", "tb_diff_score", ["rtl/optimized/diff_score.v"], grp="optimized"),
+    T("opt_decide3_w5_exhaustive", "tb_decide3", ["rtl/optimized/decide3.v"], gen={"ACC_W": 5}, grp="optimized"),
+    T("opt_decide3_w17", "tb_decide3", ["rtl/optimized/decide3.v"], gen={"ACC_W": 17}, grp="optimized"),
+    T("opt_frame_parser8", "tb_frame_parser8", ["rtl/optimized/frame_parser8.v"], grp="optimized"),
     T("opt_core", "tb_iris_svm_diff", OPT[1:4], grp="optimized"),
     T("opt_top", "tb_de2i150_top_opt", COMMON + OPT, grp="optimized"),
     T("opt_shared_core", "tb_iris_svm_diff_shared", ["rtl/optimized/decide3.v", "rtl/optimized/iris_svm_diff_shared.v"],

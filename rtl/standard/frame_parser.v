@@ -1,6 +1,5 @@
 // frame_parser: turns UART bytes from the PC into one feature vector.
-// Requirement: FR-12, FR-13 (frame check). Frame format (TEMPORARY, kept identical
-// to the reference PC program pc_demo/iris_fpga_gui.py until agreed with Vu):
+// Requirement: FR-12, FR-13 (frame check). Frame format:
 //   byte 0      : 0xAA header
 //   bytes 1..8  : x0, x1, x2, x3 as signed 16-bit Q4.12, big-endian (MSB first)
 //   byte 9      : XOR of bytes 1..8

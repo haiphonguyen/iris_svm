@@ -1,0 +1,25 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 09:15:06 on Dec 25,2026
+vlog -work build/sim/lib/opt_diff_score "+incdir+tb" "+incdir+rtl/generated/optimized/rom" "+incdir+rtl/generated/optimized" rtl/optimized/diff_score.v tb/optimized/tb_diff_score.v 
+-- Compiling module diff_score
+-- Compiling module tb_diff_score
+
+Top level modules:
+	tb_diff_score
+End time: 09:15:07 on Dec 25,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -lib build/sim/lib/opt_diff_score tb_diff_score -do "run -all; quit -f" 
+# Start time: 09:15:07 on Dec 25,2026
+# Loading build/sim/lib/opt_diff_score.tb_diff_score
+# Loading build/sim/lib/opt_diff_score.diff_score
+# run -all
+# INFO: largest |d0| seen = 52816 (17-bit limit 65535)
+# PASS: tb_diff_score 11261 checks, 0 errors
+# ** Note: $finish    : tb/optimized/tb_diff_score.v(108)
+#    Time: 112740 ns  Iteration: 1  Instance: /tb_diff_score
+# End time: 09:15:08 on Dec 25,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

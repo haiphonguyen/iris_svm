@@ -1,19 +1,19 @@
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-Start time: 11:20:46 on Dec 21,2026
+Start time: 09:14:37 on Dec 25,2026
 vlog -work build/sim/lib/bist_ctrl "+incdir+tb" "+incdir+rtl/generated/standard/q4_12" "+incdir+rtl/generated/standard/rom" rtl/common/bist_ctrl.v tb/common/tb_bist_ctrl.v 
 -- Compiling module bist_ctrl
 -- Compiling module tb_bist_ctrl
 
 Top level modules:
 	tb_bist_ctrl
-End time: 11:20:46 on Dec 21,2026, Elapsed time: 0:00:00
+End time: 09:14:37 on Dec 25,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 Reading pref.tcl
 
 # 2020.1
 
 # vsim -c -lib build/sim/lib/bist_ctrl tb_bist_ctrl -do "run -all; quit -f" 
-# Start time: 11:20:47 on Dec 21,2026
+# Start time: 09:14:38 on Dec 25,2026
 # Loading build/sim/lib/bist_ctrl.tb_bist_ctrl
 # Loading build/sim/lib/bist_ctrl.bist_ctrl
 # run -all
@@ -21,5 +21,5 @@ Reading pref.tcl
 # PASS: tb_bist_ctrl 30 checks, 0 errors
 # ** Note: $finish    : tb/common/tb_bist_ctrl.v(164)
 #    Time: 70660 ns  Iteration: 1  Instance: /tb_bist_ctrl
-# End time: 11:20:47 on Dec 21,2026, Elapsed time: 0:00:00
+# End time: 09:14:39 on Dec 25,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0

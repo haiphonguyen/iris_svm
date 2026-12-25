@@ -41,7 +41,21 @@ top_demo_wrong_feature       CAUGHT   top_parallel             demo mode feeds t
 top_key_in_pc_mode           CAUGHT   top_parallel             KEY[1] works in PC mode | FAIL: tb_de2i150_top 2156 checks, 2 errors
 top_frame_any_mode           CAUGHT   top_parallel             frames accepted outside PC mode | FAIL: tb_de2i150_top 2156 checks, 4 errors
 top_digits_swapped           CAUGHT   top_parallel             self-test score shown as 124 instead of 142 | FAIL: tb_de2i150_top 2156 checks, 4 errors
+class_score_no_add_en        CAUGHT   class_score_q4_12        score not held when add_en=0 | FAIL: tb_class_score 257 checks, 1 errors
+class_score_wrong_weight     CAUGHT   class_score_q4_12        feature 1 uses the weight of feature 2 | FAIL: tb_class_score 257 checks, 251 errors
+diff_wrong_weight_set        CAUGHT   opt_diff_score           d0 uses a weight of d1 | FAIL: tb_diff_score 11261 checks, 5460 errors   [largest |d0| seen = 40912 (17-bit limit 65535)]
+diff_weight_unsigned         CAUGHT   opt_diff_score           difference weight treated as unsigned | FAIL: tb_diff_score 11261 checks, 10927 errors   [largest |d0| seen = 65525 (17-bit limit 65535)]
+diff_no_bias                 CAUGHT   opt_diff_score           bias forgotten | FAIL: tb_diff_score 11261 checks, 11259 errors   [largest |d0| seen = 51333 (17-bit limit 65535)]
+diff_ignores_mul_en          CAUGHT   opt_diff_score           products not held when mul_en=0 | FAIL: tb_diff_score 11261 checks, 3 errors   [largest |d0| seen = 52816 (17-bit limit 65535)]
+decide_tie_rule              CAUGHT   opt_decide3_w17          tie d0 = d1 goes to class 1 | FAIL: tb_decide3 10559 checks, 44 errors
+decide_zero_not_class1       CAUGHT   opt_decide3_w5_exhaustive tie s1 = s2 goes to class 2 | FAIL: tb_decide3 3089 checks, 16 errors
+parser8_no_checksum          CAUGHT   opt_frame_parser8        checksum ignored | FAIL: tb_frame_parser8 208 checks, 41 errors
+parser8_zero_extend          CAUGHT   opt_frame_parser8        negative feature loses its sign | FAIL: tb_frame_parser8 208 checks, 33 errors
+parser8_no_timeout           CAUGHT   opt_frame_parser8        partial frame never dropped | FAIL: tb_frame_parser8 208 checks, 8 errors
+opt_valid_skips_stage        CAUGHT   opt_core                 valid runs one stage ahead of data | FAIL: tb_iris_svm_diff 23251 checks, 20852 errors
+opt_shared_bias_not_aligned  CAUGHT   opt_shared_core          bias not delayed with its products | FAIL: tb_iris_svm_diff_shared 26154 checks, 12228 errors
+opt_shared_wrong_score_reg   CAUGHT   opt_shared_core          d1 stored in place of d0 | FAIL: tb_iris_svm_diff_shared 26154 checks, 9563 errors
 lockstep_led6                CAUGHT   lockstep_ref_parallel    LEDG[6] differs from the board-tested build in self-test mode | FAIL: tb_lockstep_ref 3050 checks, 1 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
 lockstep_latency_byte        CAUGHT   lockstep_ref_shared      latency byte differs from the board-tested build | FAIL: tb_lockstep_ref 3050 checks, 741 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
 io_led_shifted               CAUGHT   board_io_test            LEDs one position off | FAIL: tb_board_io_test 66 checks, 20 errors
-46 mutants, 46 caught, 0 missed
+60 mutants, 60 caught, 0 missed

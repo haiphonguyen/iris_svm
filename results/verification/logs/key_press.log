@@ -1,5 +1,5 @@
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-Start time: 11:20:37 on Dec 21,2026
+Start time: 09:14:30 on Dec 25,2026
 vlog -work build/sim/lib/key_press "+incdir+tb" "+incdir+rtl/generated/standard/q4_12" "+incdir+rtl/generated/standard/rom" rtl/common/sync_2ff.v rtl/common/key_press.v tb/common/tb_key_press.v 
 -- Compiling module sync_2ff
 -- Compiling module key_press
@@ -7,14 +7,14 @@ vlog -work build/sim/lib/key_press "+incdir+tb" "+incdir+rtl/generated/standard/
 
 Top level modules:
 	tb_key_press
-End time: 11:20:37 on Dec 21,2026, Elapsed time: 0:00:00
+End time: 09:14:30 on Dec 25,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 Reading pref.tcl
 
 # 2020.1
 
 # vsim -c -lib build/sim/lib/key_press tb_key_press -do "run -all; quit -f" 
-# Start time: 11:20:38 on Dec 21,2026
+# Start time: 09:14:30 on Dec 25,2026
 # Loading build/sim/lib/key_press.tb_key_press
 # Loading build/sim/lib/key_press.key_press
 # Loading build/sim/lib/key_press.sync_2ff
@@ -22,5 +22,5 @@ Reading pref.tcl
 # PASS: tb_key_press 35 checks, 0 errors
 # ** Note: $finish    : tb/common/tb_key_press.v(74)
 #    Time: 11140 ns  Iteration: 1  Instance: /tb_key_press
-# End time: 11:20:39 on Dec 21,2026, Elapsed time: 0:00:01
+# End time: 09:14:31 on Dec 25,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0

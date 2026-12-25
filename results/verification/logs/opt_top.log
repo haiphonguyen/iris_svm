@@ -1,5 +1,5 @@
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-Start time: 11:21:19 on Dec 21,2026
+Start time: 09:15:10 on Dec 25,2026
 vlog -work build/sim/lib/opt_top "+incdir+tb" "+incdir+rtl/generated/optimized/rom" "+incdir+rtl/generated/optimized" rtl/common/sync_2ff.v rtl/common/reset_sync.v rtl/common/key_press.v rtl/common/uart_rx.v rtl/common/uart_tx.v rtl/common/resp_sender.v rtl/common/infer_ctrl.v rtl/common/demo_rom.v rtl/common/bist_rom.v rtl/common/bist_ctrl.v rtl/common/bin2dec.v rtl/common/hex7seg.v rtl/optimized/frame_parser8.v rtl/optimized/diff_score.v rtl/optimized/decide3.v rtl/optimized/iris_svm_diff.v rtl/optimized/iris_svm_diff_shared.v rtl/optimized/de2i150_top_opt.v tb/optimized/tb_de2i150_top_opt.v 
 -- Compiling module sync_2ff
 -- Compiling module reset_sync
@@ -23,14 +23,14 @@ vlog -work build/sim/lib/opt_top "+incdir+tb" "+incdir+rtl/generated/optimized/r
 
 Top level modules:
 	tb_de2i150_top_opt
-End time: 11:21:19 on Dec 21,2026, Elapsed time: 0:00:00
+End time: 09:15:10 on Dec 25,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 Reading pref.tcl
 
 # 2020.1
 
 # vsim -c -lib build/sim/lib/opt_top tb_de2i150_top_opt -do "run -all; quit -f" 
-# Start time: 11:21:19 on Dec 21,2026
+# Start time: 09:15:11 on Dec 25,2026
 # Loading build/sim/lib/opt_top.tb_de2i150_top_opt
 # Loading build/sim/lib/opt_top.de2i150_top_opt
 # Loading build/sim/lib/opt_top.reset_sync
@@ -54,5 +54,5 @@ Reading pref.tcl
 # PASS: tb_de2i150_top_opt 817 checks, 0 errors
 # ** Note: $finish    : tb/optimized/tb_de2i150_top_opt.v(203)
 #    Time: 5146210 ns  Iteration: 1  Instance: /tb_de2i150_top_opt
-# End time: 11:21:22 on Dec 21,2026, Elapsed time: 0:00:03
+# End time: 09:15:13 on Dec 25,2026, Elapsed time: 0:00:02
 # Errors: 0, Warnings: 0

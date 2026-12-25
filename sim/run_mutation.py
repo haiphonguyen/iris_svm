@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]   # project root (this file is in sim/)
@@ -135,6 +136,42 @@ MUTANTS = [
      "code1 = {1'b0, d_tens};\n                code0 = {1'b0, d_ones};",
      "code1 = {1'b0, d_ones};\n                code0 = {1'b0, d_tens};",
      "top_parallel", "self-test score shown as 124 instead of 142"),
+    # optimized design and the unit test of class_score
+    ("class_score_no_add_en", "rtl/standard/class_score.v",
+     ".clk(clk), .rst_n(rst_n), .en(add_en),", ".clk(clk), .rst_n(rst_n), .en(1'b1),", "class_score_q4_12",
+     "score not held when add_en=0"),
+    ("class_score_wrong_weight", "rtl/standard/class_score.v",
+     ".a(x1), .b(w1)", ".a(x1), .b(w2)", "class_score_q4_12", "feature 1 uses the weight of feature 2"),
+    ("diff_wrong_weight_set", "rtl/optimized/diff_score.v",
+     "c2 = (K == 0) ? D0_2 : D1_2;", "c2 = (K == 0) ? D1_2 : D1_2;", "opt_diff_score",
+     "d0 uses a weight of d1"),
+    ("diff_weight_unsigned", "rtl/optimized/diff_score.v",
+     "wire signed [DIFF_W-1:0] c3 =", "wire        [DIFF_W-1:0] c3 =", "opt_diff_score",
+     "difference weight treated as unsigned"),
+    ("diff_no_bias", "rtl/optimized/diff_score.v",
+     "d <= (e0 + e1) + (e2 + e3) + cb;", "d <= (e0 + e1) + (e2 + e3);", "opt_diff_score", "bias forgotten"),
+    ("diff_ignores_mul_en", "rtl/optimized/diff_score.v",
+     "end else if (mul_en) begin", "end else begin", "opt_diff_score", "products not held when mul_en=0"),
+    ("decide_tie_rule", "rtl/optimized/decide3.v",
+     "if ((d0 >= d1) && !d0[ACC_W-1])", "if ((d0 > d1) && !d0[ACC_W-1])", "opt_decide3_w17",
+     "tie d0 = d1 goes to class 1"),
+    ("decide_zero_not_class1", "rtl/optimized/decide3.v",
+     "else if (!d1[ACC_W-1])", "else if (d1 > 0)", "opt_decide3_w5_exhaustive",
+     "tie s1 = s2 goes to class 2"),
+    ("parser8_no_checksum", "rtl/optimized/frame_parser8.v",
+     "if (byte_in == chk)", "if (1'b1)", "opt_frame_parser8", "checksum ignored"),
+    ("parser8_zero_extend", "rtl/optimized/frame_parser8.v",
+     "x1 <= {{8{payload[23]}}, payload[23:16]};", "x1 <= {8'h00, payload[23:16]};", "opt_frame_parser8",
+     "negative feature loses its sign"),
+    ("parser8_no_timeout", "rtl/optimized/frame_parser8.v",
+     "wire timeout = (idle_cnt == TIMEOUT_CYCLES - 1);", "wire timeout = 1'b0;", "opt_frame_parser8",
+     "partial frame never dropped"),
+    ("opt_valid_skips_stage", "rtl/optimized/iris_svm_diff.v",
+     "v2 <= v1; ", "v2 <= accept; ", "opt_core", "valid runs one stage ahead of data"),
+    ("opt_shared_bias_not_aligned", "rtl/optimized/iris_svm_diff_shared.v",
+     "bias = m_k ? DB1 : DB0;", "bias = k ? DB1 : DB0;", "opt_shared_core", "bias not delayed with its products"),
+    ("opt_shared_wrong_score_reg", "rtl/optimized/iris_svm_diff_shared.v",
+     "else if (a_valid && !a_k)", "else if (a_valid && a_k)", "opt_shared_core", "d1 stored in place of d0"),
     ("lockstep_led6", "rtl/standard/de2i150_top.v",
      "assign LEDG[6] = bist_mode ? test30 : rx_toggle;", "assign LEDG[6] = rx_toggle;",
      "lockstep_ref_parallel", "LEDG[6] differs from the board-tested build in self-test mode"),
@@ -147,33 +184,38 @@ MUTANTS = [
 ]
 
 
+def run_mutant(m):
+    """Return (caught, result line) for one mutant, using a private copy of the project."""
+    name, f, old, new, test, meaning = m
+    tmp = Path(tempfile.mkdtemp(prefix="mut_"))
+    try:
+        for d in ("rtl", "tb", "sim", "reference/iris_svm_de2i_150_last_run/rtl"):
+            shutil.copytree(ROOT / d, tmp / d, ignore=shutil.ignore_patterns("lib", "logs", "do"))
+        target = tmp / f
+        text = target.read_text()
+        if text.count(old) != 1:
+            return False, "%-28s SETUP_ERROR (pattern found %d times)" % (name, text.count(old))
+        target.write_text(text.replace(old, new))
+        r = subprocess.run([sys.executable, "-I", str(tmp / "sim" / "run_all.py"), test],
+                           capture_output=True, text=True)
+        line = [l for l in r.stdout.splitlines() if l.startswith(test)]
+        verdict = line[0][len(test):].strip() if line else "NO_OUTPUT"
+        # only a FAIL verdict of the testbench counts: a compile error or a crash proves nothing
+        caught = verdict.startswith("FAIL")
+        return caught, "%-28s %-8s %-24s %s | %s" % (name, "CAUGHT" if caught else "MISSED",
+                                                     test, meaning, verdict)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     sel = [m for m in MUTANTS if len(sys.argv) < 2 or any(a in m[0] for a in sys.argv[1:])]
     rows, missed = [], 0
-    for name, f, old, new, test, meaning in sel:
-        tmp = Path(tempfile.mkdtemp(prefix="mut_"))
-        try:
-            for d in ("rtl", "tb", "sim", "reference/iris_svm_de2i_150_last_run/rtl"):
-                shutil.copytree(ROOT / d, tmp / d, ignore=shutil.ignore_patterns("lib", "logs", "do"))
-            target = tmp / f
-            text = target.read_text()
-            if text.count(old) != 1:
-                rows.append("%-28s SETUP_ERROR (pattern found %d times)" % (name, text.count(old)))
-                missed += 1
-                print(rows[-1], flush=True)
-                continue
-            target.write_text(text.replace(old, new))
-            r = subprocess.run([sys.executable, "-I", str(tmp / "sim" / "run_all.py"), test],
-                               capture_output=True, text=True)
-            line = [l for l in r.stdout.splitlines() if l.startswith(test)]
-            verdict = line[0][len(test):].strip() if line else "NO_OUTPUT"
-            caught = not verdict.startswith("PASS")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for caught, row in pool.map(run_mutant, sel):
             missed += 0 if caught else 1
-            rows.append("%-28s %-8s %-24s %s | %s" % (name, "CAUGHT" if caught else "MISSED",
-                                                      test, meaning, verdict))
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
-        print(rows[-1], flush=True)
+            rows.append(row)
+            print(row, flush=True)
     summary = "%d mutants, %d caught, %d missed" % (len(sel), len(sel) - missed, missed)
     print(summary)
     if len(sys.argv) < 2:

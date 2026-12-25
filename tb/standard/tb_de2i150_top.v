@@ -1,8 +1,6 @@
 // tb_de2i150_top: system test of de2i150_top through its board pins only
 // (KEY, SW, UART, LED, HEX), like a person and a PC would use the board.
 // Requirement: FR-10..FR-15, NFR-02/03.
-// Ownership: Phong (Phong took over the top-level testbench / scoreboard work
-// originally assigned to Khang, decision of 2026-12-15). This is the official top testbench.
 //
 // UART runs at 3.125 Mbaud (16 cycles per bit) to keep the run short. The real
 // 115200 baud path is covered by tb_uart_rx / tb_uart_tx.

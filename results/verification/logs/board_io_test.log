@@ -1,5 +1,5 @@
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-Start time: 11:20:54 on Dec 21,2026
+Start time: 09:14:44 on Dec 25,2026
 vlog -work build/sim/lib/board_io_test "+incdir+tb" "+incdir+rtl/generated/standard/q4_12" "+incdir+rtl/generated/standard/rom" rtl/common/sync_2ff.v rtl/common/reset_sync.v rtl/common/key_press.v rtl/common/uart_rx.v rtl/common/uart_tx.v rtl/standard/frame_parser.v rtl/common/resp_sender.v rtl/common/infer_ctrl.v rtl/common/demo_rom.v rtl/common/bist_rom.v rtl/common/bist_ctrl.v rtl/common/bin2dec.v rtl/common/hex7seg.v rtl/board_tools/board_io_test.v tb/board_tools/tb_board_io_test.v 
 -- Compiling module sync_2ff
 -- Compiling module reset_sync
@@ -27,14 +27,14 @@ Top level modules:
 	bist_ctrl
 	bin2dec
 	tb_board_io_test
-End time: 11:20:54 on Dec 21,2026, Elapsed time: 0:00:00
+End time: 09:14:44 on Dec 25,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 Reading pref.tcl
 
 # 2020.1
 
 # vsim -c -lib build/sim/lib/board_io_test tb_board_io_test -do "run -all; quit -f" 
-# Start time: 11:20:55 on Dec 21,2026
+# Start time: 09:14:45 on Dec 25,2026
 # Loading build/sim/lib/board_io_test.tb_board_io_test
 # Loading build/sim/lib/board_io_test.board_io_test
 # Loading build/sim/lib/board_io_test.reset_sync
@@ -46,5 +46,5 @@ Reading pref.tcl
 # PASS: tb_board_io_test 66 checks, 0 errors
 # ** Note: $finish    : tb/board_tools/tb_board_io_test.v(87)
 #    Time: 32950 ns  Iteration: 1  Instance: /tb_board_io_test
-# End time: 11:20:55 on Dec 21,2026, Elapsed time: 0:00:00
+# End time: 09:14:45 on Dec 25,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0

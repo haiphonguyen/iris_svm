@@ -1,4 +1,4 @@
-"""Audit of the AI reference package's software side (the part Vu plans to reuse).
+"""Audit of the AI reference package's software side.
 
 Checks, against the project report (sections 3.4, 3.5, chapter 4):
   A. data/iris.csv is the standard Iris set and matches the SHA-256 in split_indices.json

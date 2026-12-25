@@ -1,0 +1,24 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 09:15:08 on Dec 25,2026
+vlog -work build/sim/lib/opt_decide3_w17 "+incdir+tb" "+incdir+rtl/generated/optimized/rom" "+incdir+rtl/generated/optimized" rtl/optimized/decide3.v tb/optimized/tb_decide3.v 
+-- Compiling module decide3
+-- Compiling module tb_decide3
+
+Top level modules:
+	tb_decide3
+End time: 09:15:08 on Dec 25,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -lib build/sim/lib/opt_decide3_w17 tb_decide3 -do "run -all; quit -f" -GACC_W=17 
+# Start time: 09:15:09 on Dec 25,2026
+# Loading build/sim/lib/opt_decide3_w17.tb_decide3
+# Loading build/sim/lib/opt_decide3_w17.decide3
+# run -all
+# PASS: tb_decide3 10559 checks, 0 errors
+# ** Note: $finish    : tb/optimized/tb_decide3.v(101)
+#    Time: 70420 ns  Iteration: 1  Instance: /tb_decide3
+# End time: 09:15:10 on Dec 25,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

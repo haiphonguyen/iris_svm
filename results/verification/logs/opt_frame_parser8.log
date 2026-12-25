@@ -1,0 +1,24 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 09:15:08 on Dec 25,2026
+vlog -work build/sim/lib/opt_frame_parser8 "+incdir+tb" "+incdir+rtl/generated/optimized/rom" "+incdir+rtl/generated/optimized" rtl/optimized/frame_parser8.v tb/optimized/tb_frame_parser8.v 
+-- Compiling module frame_parser8
+-- Compiling module tb_frame_parser8
+
+Top level modules:
+	tb_frame_parser8
+End time: 09:15:08 on Dec 25,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -lib build/sim/lib/opt_frame_parser8 tb_frame_parser8 -do "run -all; quit -f" 
+# Start time: 09:15:09 on Dec 25,2026
+# Loading build/sim/lib/opt_frame_parser8.tb_frame_parser8
+# Loading build/sim/lib/opt_frame_parser8.frame_parser8
+# run -all
+# PASS: tb_frame_parser8 208 checks, 0 errors
+# ** Note: $finish    : tb/optimized/tb_frame_parser8.v(111)
+#    Time: 44480 ns  Iteration: 1  Instance: /tb_frame_parser8
+# End time: 09:15:10 on Dec 25,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

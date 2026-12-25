@@ -7,6 +7,9 @@ coef_rom_q4_8                  PASS: tb_coef_rom 21 checks, 0 errors
 coef_rom_q4_12                 PASS: tb_coef_rom 21 checks, 0 errors
 controller_overlap0            PASS: tb_controller 1392 checks, 0 errors
 controller_overlap1            PASS: tb_controller 1392 checks, 0 errors
+class_score_q4_4               PASS: tb_class_score 257 checks, 0 errors
+class_score_q4_8               PASS: tb_class_score 257 checks, 0 errors
+class_score_q4_12              PASS: tb_class_score 257 checks, 0 errors
 core_parallel_q4_4             PASS: tb_iris_core 2245 checks, 0 errors   [ARCH=0 OVERLAP=1 DATA_W=8 outputs=558 latency=3 II=1]
 core_shared_q4_4               PASS: tb_iris_core 2249 checks, 0 errors   [ARCH=1 OVERLAP=1 DATA_W=8 outputs=559 latency=6 II=3]
 core_parallel_q4_8             PASS: tb_iris_core 2245 checks, 0 errors   [ARCH=0 OVERLAP=1 DATA_W=12 outputs=558 latency=3 II=1]
@@ -33,6 +36,10 @@ top_shared                     PASS: tb_de2i150_top 2156 checks, 0 errors
 board_io_test                  PASS: tb_board_io_test 66 checks, 0 errors
 lockstep_ref_parallel          PASS: tb_lockstep_ref 3050 checks, 0 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
 lockstep_ref_shared            PASS: tb_lockstep_ref 3050 checks, 0 errors   [1480 UART bytes compared, ref sent 1480, ours sent 1480]
+opt_diff_score                 PASS: tb_diff_score 11261 checks, 0 errors   [largest |d0| seen = 52816 (17-bit limit 65535)]
+opt_decide3_w5_exhaustive      PASS: tb_decide3 3089 checks, 0 errors
+opt_decide3_w17                PASS: tb_decide3 10559 checks, 0 errors
+opt_frame_parser8              PASS: tb_frame_parser8 208 checks, 0 errors
 opt_core                       PASS: tb_iris_svm_diff 23251 checks, 0 errors
 opt_top                        PASS: tb_de2i150_top_opt 817 checks, 0 errors
 opt_shared_core                PASS: tb_iris_svm_diff_shared 26154 checks, 0 errors
@@ -41,4 +48,4 @@ opt_sequence_parallel          PASS: tb_opt_sequence 42671 checks, 0 errors
 opt_sequence_shared            PASS: tb_opt_sequence 42671 checks, 0 errors
 gpio_scan                      PASS: tb_gpio_scan 1178 checks, 0 errors
 pin_finder                     PASS: tb_pin_finder 6 checks, 0 errors
-43 tests, 43 passed, 0 failed
+50 tests, 50 passed, 0 failed
