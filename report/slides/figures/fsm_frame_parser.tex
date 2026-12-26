@@ -1,0 +1,12 @@
+% frame_parser.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[state] (w) at (0,2.5) {\sg{\textbf{WAIT\_}}\\\sg{\textbf{HDR}}};
+  \node[state] (p) at (3.9,2.5) {\sg{\textbf{PAYLOAD}}\\\sg{store}};
+  \node[state] (c) at (1.95,0) {\sg{\textbf{CHECK}}};
+  \draw[tr] (-1.0,3.2) node[sig,anchor=south]{rst\_n=0} -- (w);
+  \draw[tr] (w) to[bend left=14] node[trl,above]{byte = \sg{AA}} (p);
+  \draw[tr] (p) to[bend left=14] node[trl,below]{timeout 20 ms} (w);
+  \draw[tr] (p) -- node[trl,right,xshift=1pt]{8th byte} (c);
+  \draw[tr] (c) -- node[trl,left,xshift=-2pt]{byte = \sg{chk}: \sg{ok}\\byte $\ne$ \sg{chk}: \sg{bad}\\or timeout} (w);
+  \draw[tr] (p) to[out=20,in=60,looseness=5] node[trl,above,xshift=-2pt,yshift=2pt]{byte: shift in, XOR} (p);
+\end{tikzpicture}

@@ -1,0 +1,112 @@
+\sect{3}
+
+\begin{frame}{Arithmetic modules}
+  \dg[5.0cm]{arith_blocks}
+  \vspace{3pt}
+  \hustkey{Latency of each module: \textbf{1 clock cycle}}
+  \note{Mỗi module tính tổ hợp rồi chốt vào một thanh ghi, nên mỗi module trễ đúng một chu kỳ. mul\_unit: 16 bit nhân 16 bit ra đủ 32 bit. adder\_tree4: chép bit dấu để mở rộng từ 32 lên 36 bit rồi mới cộng, thiếu bước này số âm sẽ sai. argmax3: dấu lớn hơn hoặc bằng làm cho khi hòa điểm thì lớp chỉ số nhỏ thắng.}
+\end{frame}
+
+\begin{frame}{Bit widths}
+  \scriptsize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+    \toprule
+    Signal & Standard cores (Q4.12) & Optimized cores (Q4.4) \\ \midrule
+    Input \sg{x} & 16 bits signed, step $2^{-12}$ & 8 bits signed, step $2^{-4}$ = 0.0625 cm \\
+    Weight & 16 bits signed & 9 bits: difference of two 8-bit weights \\
+    Product \sg{p} & 16 + 16 = \hl{32 bits} & 8 + 9 = \hl{17 bits} \\
+    Bias & 36 bits, $2n$ = 24 fraction bits, same scale as \sg{p} & 17 bits, 6 fraction bits, same scale as \sg{p} \\
+    Sum & 4 products + bias need 32 + 3 = 35; \hl{36 bits} used & worst case $|d|\le$ 52,939 $<$ 65,535: \hl{17 bits} \\
+    Decision & three signed 36-bit comparisons & one signed 17-bit comparison + two sign bits \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \dg[2.1cm]{arith_flow}
+  \note{Quy tắc: tích của hai số N bit cần 2N bit; cộng 4 tích cần thêm 2 bit; cộng bias thêm 1 bit. Vì vậy 35 bit là đủ, thiết kế dùng 36. Bản tối ưu tính trường hợp xấu nhất trên mọi đầu vào 8 bit: 52.939, nhỏ hơn 65.535 nên 17 bit có dấu là đủ. Trên chip không làm tròn, không bão hòa; chỉ PC làm tròn khi đổi cm sang Qm.n.}
+\end{frame}
+
+\begin{frame}{Parallel core}
+  \dg[5.6cm]{parallel_core}
+  \smallskip
+  \hustkey{12 products in parallel, \textbf{latency 3, II 1}}
+  \note{Bốn mul\_unit của một lớp chạy cùng lúc, không nối tiếp. Ba class\_score giống nhau, chỉ khác tham số CLASS. Tầng 1 thanh ghi 12 tích, tầng 2 thanh ghi 3 điểm số, tầng 3 thanh ghi nhãn. v1, v2 là bit valid đi cùng dữ liệu. Câu hay hỏi: vì sao Quartus báo 0 bộ nhân nhúng? Vì trọng số là hằng số, Quartus dựng phép nhân bằng dịch và cộng trong LE.}
+\end{frame}
+
+\begin{frame}{Parallel core waveform}
+  \centerline{\includegraphics[width=.92\linewidth]{figures/wave_parallel.pdf}}
+  \vspace{2pt}
+  \hustkey{\textbf{Latency 3} (c0 to c3), \textbf{II 1}: 50 M samples/s at 50 MHz}
+  \note{Sóng lấy từ ModelSim. v1 báo 12 tích đã hợp lệ, v2 báo 3 điểm số đã hợp lệ, valid\_out báo nhãn hợp lệ: ba tầng thanh ghi, mỗi tầng trễ một chu kỳ. x0 đổi ở cạnh xuống của clock vì testbench lái đầu vào ở cạnh xuống để không tranh chấp với cạnh lên.}
+\end{frame}
+
+\begin{frame}{Shared core}
+  \dg[5.6cm]{shared_core}
+  \smallskip
+  \hustkey{4 multipliers shared by 3 classes, \textbf{latency 6, II 3}}
+  \note{controller xuất cls = 0, 1, 2 trong ba chu kỳ liên tiếp, coef\_rom đổi trọng số theo cls. x\_r giữ mẫu trong 3 chu kỳ. m\_bias trễ một chu kỳ để gặp đúng tích của lớp đó. s0\_r và s1\_r chờ; điểm lớp 2 đi thẳng từ bộ cộng vào argmax3. Ở đây trọng số thay đổi theo chu kỳ nên Quartus dùng 4 bộ nhân 18x18, báo cáo là 8 phần tử 9 bit.}
+\end{frame}
+
+\begin{frame}{Shared core FSM and schedule}
+  \begin{columns}[T]
+    \begin{column}{0.35\textwidth}
+      \centering\adjustbox{max width=\linewidth}{\input{\figdir/fsm_controller.tex}}
+    \end{column}
+    \begin{column}{0.63\textwidth}
+      \centering\adjustbox{max width=\linewidth}{\input{\figdir/shared_schedule.tex}}
+    \end{column}
+  \end{columns}
+  \medskip
+  \hustkey{Overlap of two samples: \textbf{II 4 $\to$ 3}, +33 \% throughput, same 670 LEs}
+  \note{Mũi tên đỏ là phần cải tiến: ở MUL2 nếu valid\_in = 1 thì nạp mẫu mới và quay về MUL0. OVERLAP = 0 thì phải về IDLE, II = 4. FSM viết hai always: một always có clock cho thanh ghi trạng thái, một always @(*) cho trạng thái kế tiếp và đầu ra, có giá trị mặc định và nhánh default (Lecture 5, slide 18).}
+\end{frame}
+
+\begin{frame}{Control FSMs}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering{\footnotesize \sg{\textbf{infer\_ctrl}}: handshake, latency counter\par}\smallskip
+      \adjustbox{max width=\linewidth,max height=4.2cm}{\input{\figdir/fsm_infer.tex}}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering{\footnotesize \sg{\textbf{bist\_ctrl}}: reads 150 samples from ROM\par}\smallskip
+      \adjustbox{max width=\linewidth,max height=4.2cm}{\input{\figdir/fsm_bist.tex}}
+    \end{column}
+  \end{columns}
+  \medskip
+  \hustkey{Each FSM: one \sg{always} block for the state register, one for next state and outputs}
+  \note{infer\_ctrl giữ core\_valid = 1 ở ISSUE cho đến khi core\_ready = 1, rồi đếm chu kỳ ở WAIT; số đếm chính là byte latency gửi về PC. Khi nhiều nguồn cùng yêu cầu thì ưu tiên self-test, rồi UART, rồi ROM. bist\_ctrl là một nguồn như các nguồn khác: đọc mẫu, gửi yêu cầu, chờ kết quả, đếm số câu đúng; nếu có câu lệch với mô hình số nguyên thì màn hình hiện chữ E.}
+\end{frame}
+
+\begin{frame}{UART receive FSMs}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering{\footnotesize \sg{\textbf{uart\_rx}}: samples in the middle of each bit\par}\smallskip
+      \adjustbox{max width=\linewidth,max height=4.2cm}{\input{\figdir/fsm_uart_rx.tex}}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering{\footnotesize \sg{\textbf{frame\_parser}}: header, 8 bytes, checksum\par}\smallskip
+      \adjustbox{max width=\linewidth,max height=4.2cm}{\input{\figdir/fsm_frame_parser.tex}}
+    \end{column}
+  \end{columns}
+  \medskip
+  \hustkey{50 MHz / 115,200 baud = \textbf{434 clock cycles per bit}}
+  \note{50 MHz chia 115.200 được 434 chu kỳ mỗi bit. Gặp cạnh xuống thì chờ nửa bit để vào giữa start bit, sau đó cứ một bit lấy mẫu một lần, nên lệch baud 3 phần trăm vẫn nhận đúng. frame\_parser chỉ báo ok khi byte cuối bằng XOR của 8 byte dữ liệu; checksum sai hoặc im lặng quá 20 ms thì quay về chờ header.}
+\end{frame}
+
+\begin{frame}{UART datapath}
+  \dg[6.3cm]{serial_path}
+  \vspace{3pt}
+  \hustkey{\sg{x0..x3} load only when the checksum is correct}
+  \note{Chiều nhận: thanh ghi dịch 8 bit gom từng bit thành byte, thanh ghi dịch 64 bit gom 8 byte thành 4 đặc trưng, đồng thời tính XOR. x0 đến x3 chỉ đổi khi checksum đúng. Chiều phát: resp\_sender chọn lần lượt 4 byte, uart\_tx dịch ra 10 bit gồm start, 8 bit dữ liệu, stop.}
+\end{frame}
+
+\begin{frame}{UART frames}
+  \par{\centering\adjustbox{width=.92\linewidth}{\input{\figdir/uart_frames.tex}}\par}
+  \vspace{3pt}
+  \hustkey{Latency byte (standard design): \textbf{3} parallel, \textbf{6} shared}
+  \note{Byte đầu là header để tìm đầu khung, byte cuối là XOR của các byte dữ liệu. Bản chuẩn gửi mỗi đặc trưng 2 byte, byte cao trước. Bản tối ưu gửi mỗi đặc trưng 1 byte nên khung ngắn đi 1,67 lần. Byte latency do infer\_ctrl đếm trên chip nên là số đo thật của core, không lẫn thời gian đường truyền.}
+\end{frame}
+
+\begin{frame}{Input synchronizers}
+  \dg[6.3cm]{sync_circuits}
+  \note{Công tắc, nút và UART không đồng bộ với clock 50 MHz. Nếu tín hiệu đổi đúng lúc clock lấy mẫu, flip-flop đầu có thể rơi vào trạng thái metastable; flip-flop thứ hai cho nó một chu kỳ để ổn định. reset\_sync: nhấn là reset ngay, nhả thì chờ hai cạnh clock để mọi flip-flop thoát reset cùng lúc. key\_press: chỉ nhận mức mới khi nó giữ đủ lâu, rồi phát xung đúng một chu kỳ. Mạch đồng bộ hai tầng không có trong slide môn học, là phần nhóm tìm hiểu thêm.}
+\end{frame}

@@ -1,0 +1,18 @@
+\sect{2}
+
+\begin{frame}{Fixed-point format}
+  \dg[4.7cm]{word_format}
+  \vspace{3pt}
+  \hustkey{No divider on the chip; quantization changes \textbf{0 of 150 labels}}
+  \note{Q4.12 là 1 bit dấu, 3 bit nguyên, 12 bit lẻ. Nhân 4096 rồi làm tròn: 5,1 cm thành 20890, tức 0x519A, chính là mẫu đầu tiên trên giản đồ sóng sau này. Trọng số âm biểu diễn bù 2. Khi huấn luyện, dữ liệu được chuẩn hóa; phép trừ và chia đó đã nhập sẵn vào trọng số và bias bằng Python nên chip không cần bộ chia. Sai số điểm số lớn nhất do làm tròn là 0,0016, khoảng cách nhỏ nhất giữa hai điểm cao nhất là 0,0235, nên không nhãn nào đổi. Q4.4 dùng cho bản tối ưu.}
+\end{frame}
+
+\begin{frame}{Module hierarchy}
+  \dg[6.3cm]{module_tree}
+  \note{Cây này đúng với các lệnh gọi module trong de2i150\_top.v. Tham số ARCH chọn core bằng generate: 0 là parallel, 1 là shared. mul\_unit, adder\_tree4, coef\_rom và argmax3 dùng chung cho cả hai core. key\_press và uart\_rx mỗi khối có thêm một sync\_2ff bên trong. Bản tối ưu chỉ thay ba module: bộ giải khung, bộ tính điểm và bộ quyết định.}
+\end{frame}
+
+\begin{frame}{Top-level block diagram}
+  \dg{top_level}
+  \note{Đi từ trái sang phải theo đường UART: uart\_rx ra từng byte, frame\_parser ghép thành 4 đặc trưng 16 bit, infer\_ctrl giữ core\_valid đến khi core\_ready, core trả core\_valid\_out và core\_class, resp\_sender gửi 4 byte qua uart\_tx. Hai nguồn còn lại là demo\_rom và bist\_rom. ARCH chọn core bằng generate lúc biên dịch.}
+\end{frame}

@@ -1,0 +1,31 @@
+% Inside mul_unit.v, adder_tree4.v and argmax3.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{op/.style={arith,circle,minimum size=.62cm,inner sep=0pt,font=\footnotesize\bfseries}, ff/.style={store,minimum width=.95cm,minimum height=1.0cm,rounded corners=0pt},
+           cmp/.style={arith,minimum width=1.45cm,minimum height=.52cm}, se/.style={mod,minimum width=.95cm,minimum height=.40cm}, w/.style={font=\dgsmall\bfseries,text=hustprimary,inner sep=1.2pt}}
+  \newcommand{\ckl}[1]{\draw[line width=.4pt] ([xshift=-.11cm]#1.south) -- ([yshift=.16cm]#1.south) -- ([xshift=.11cm]#1.south);}
+  % mul_unit
+  \draw[group] (-.45,-.65) rectangle (3.15,4.35); \node[font=\dgfont\ttfamily\bfseries,anchor=north west] at (-.4,4.3) {mul\_unit};
+  \node[op] (m) at (1.0,1.95) {$\times$}; \node[ff] (p) at (2.35,1.95) {\sg{p}}; \ckl{p}
+  \draw[bus] (-.35,2.75) node[sig,above right]{a} -| (m); \draw[bus] (-.35,1.15) node[sig,below right]{b} -| (m);
+  \draw[bus] (m) -- node[w,above]{32} (p); \draw[bus] (p.east) -- ++(.55,0) coordinate (pm); \node[w,above] at (.45,2.75) {16}; \node[w,below] at (.45,1.15) {16};
+  \draw[wire] (2.35,3.3) node[sig,above]{en} -- (p);
+  \node[note] at (1.35,-.4) {\sg{if (en) p <= a * b;}};
+  % adder tree
+  \draw[group] (3.75,-.65) rectangle (10.35,4.35); \node[font=\dgfont\ttfamily\bfseries,anchor=north west] at (3.8,4.3) {adder\_tree4};
+  \foreach \i/\y in {0/3.45,1/2.45,2/1.45,3/.45} {\node[se] (e\i) at (5.15,\y) {copy sign}; \draw[bus] (4.0,\y) node[sig,above right,xshift=-1pt]{p\i} -- (e\i);}
+  \node[op] (s1) at (6.55,2.95) {+}; \node[op] (s2) at (6.55,.95) {+}; \node[op] (s3) at (7.45,1.95) {+}; \node[op] (s4) at (8.4,1.95) {+}; \node[ff] (su) at (9.6,1.95) {\sg{sum}}; \ckl{su}
+  \draw[bus] (e0.east) -| (s1); \draw[bus] (e1.east) -| (s1); \draw[bus] (e2.east) -| (s2); \draw[bus] (e3.east) -| (s2);
+  \draw[bus] (s1) -| (s3); \draw[bus] (s2) -| (s3); \draw[bus] (s3) -- (s4); \draw[bus] (8.4,3.3) node[sig,above]{bias} -- (s4); \draw[bus] (s4) -- (su); \draw[bus] (su.east) -- ++(.62,0);
+  \draw[wire] (9.6,3.3) node[sig,above]{en} -- (su);
+  \node[w] at (6.05,3.62) {36}; \node[w] at (8.98,2.12) {36}; \node[w,below] at (4.3,3.45) {32};
+  \node[note] at (7.05,-.4) {\sg{sum <= (s01 + s23) + bias;}};
+  % argmax3
+  \draw[group] (10.95,-.65) rectangle (16.35,4.35); \node[font=\dgfont\ttfamily\bfseries,anchor=north west] at (11.0,4.3) {argmax3};
+  \node[cmp] (c1) at (12.65,3.15) {\sg{s0 >= s1}}; \node[cmp] (c2) at (12.65,1.95) {\sg{s0 >= s2}}; \node[cmp] (c3) at (12.65,.75) {\sg{s1 >= s2}};
+  \foreach \c in {c1,c2,c3} {\draw[bus] ([xshift=-.75cm]\c.west) -- (\c.west);} \node[w,above] at (11.5,3.15) {36}; \node[w,above] at (11.5,1.95) {36}; \node[w,above] at (11.5,.75) {36};
+  \node[arith,minimum width=.85cm,minimum height=2.9cm] (sel) at (14.35,1.95) {\sg{if}\\both\\$\to$ 0\\[3pt]\sg{else if}\\$\to$ 1\\[3pt]\sg{else}\\$\to$ 2};
+  \draw[wire] (c1.east) -- (c1.east -| sel.west); \draw[wire] (c2) -- (sel); \draw[wire] (c3.east) -- (c3.east -| sel.west);
+  \node[ff,minimum width=.8cm] (cl) at (15.6,1.95) {\sg{pred\_}\\\sg{class}}; \ckl{cl} \draw[bus] (sel) -- node[w,above]{2} (cl); \draw[wire] (15.6,3.3) node[sig,above]{valid\_in} -- (cl);
+  \draw[bus] (cl.east) -- ++(.5,0);
+  \node[note] at (13.65,-.4) {\sg{>=}: a tie goes to the lower class index};
+\end{tikzpicture}

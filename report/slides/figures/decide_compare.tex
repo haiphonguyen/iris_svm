@@ -1,0 +1,20 @@
+% Decision logic: argmax3.v (three 36-bit comparators) against decide3.v (one 17-bit comparator)
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{cmp/.style={arith,minimum width=1.75cm,minimum height=.62cm}, w/.style={font=\dgsmall\bfseries,text=hustprimary,inner sep=1.5pt}, sb/.style={store,minimum width=1.75cm,minimum height=.62cm},
+           sel/.style={mod,minimum width=1.75cm,minimum height=2.95cm}}
+  \draw[group] (-.2,-.35) rectangle (7.3,4.05); \node[font=\dgfont\bfseries,anchor=north west] at (-.12,4.0) {\sg{argmax3}, standard: three 36-bit comparators};
+  \foreach \y/\n/\a in {3.0/s0,1.75/s1,.5/s2} {}
+  \node[cmp] (a1) at (2.9,2.95) {\sg{s0 >= s1}}; \node[cmp] (a2) at (2.9,1.7) {\sg{s0 >= s2}}; \node[cmp] (a3) at (2.9,.45) {\sg{s1 >= s2}};
+  \foreach \c/\u/\v in {a1/s0/s1,a2/s0/s2,a3/s1/s2} {\draw[bus] ([xshift=-1.45cm,yshift=.16cm]\c.west) node[sig,left]{\u} -- ([yshift=.16cm]\c.west); \draw[bus] ([xshift=-1.45cm,yshift=-.16cm]\c.west) node[sig,left]{\v} -- ([yshift=-.16cm]\c.west);
+    \node[w,above] at ([xshift=-.75cm,yshift=.16cm]\c.west) {36};}
+  \node[sel] (as) at (5.0,1.7) {priority\\\sg{if / else if}\\\sg{/ else}}; \foreach \c in {a1,a2,a3} {\draw[wire] (\c.east) -- (\c.east -| as.west);}
+  \draw[bus] (as.east) -- node[w,above]{2} ++(.55,0) node[sig,right]{class};
+  \begin{scope}[xshift=7.9cm]
+    \draw[group] (-.2,-.35) rectangle (7.3,4.05); \node[font=\dgfont\bfseries,anchor=north west] at (-.12,4.0) {\sg{decide3}, optimized: one 17-bit comparator};
+    \node[cmp] (b1) at (2.9,2.95) {\sg{d0 >= d1}}; \node[sb] (b2) at (2.9,1.7) {sign bit \sg{!d0[16]}}; \node[sb] (b3) at (2.9,.45) {sign bit \sg{!d1[16]}};
+    \draw[bus] ([xshift=-1.45cm,yshift=.16cm]b1.west) node[sig,left]{d0} -- ([yshift=.16cm]b1.west); \draw[bus] ([xshift=-1.45cm,yshift=-.16cm]b1.west) node[sig,left]{d1} -- ([yshift=-.16cm]b1.west); \node[w,above] at ([xshift=-.75cm,yshift=.16cm]b1.west) {17};
+    \draw[wire] ([xshift=-1.45cm]b2.west) node[sig,left]{d0} -- node[w,above]{1} (b2.west); \draw[wire] ([xshift=-1.45cm]b3.west) node[sig,left]{d1} -- node[w,above]{1} (b3.west);
+    \node[sel] (bs) at (5.0,1.7) {priority\\\sg{if / else if}\\\sg{/ else}}; \foreach \c in {b1,b2,b3} {\draw[wire] (\c.east) -- (\c.east -| bs.west);}
+    \draw[bus] (bs.east) -- node[w,above]{2} ++(.55,0) node[sig,right]{class};
+  \end{scope}
+\end{tikzpicture}

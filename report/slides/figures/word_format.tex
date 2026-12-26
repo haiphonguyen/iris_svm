@@ -1,0 +1,15 @@
+% One feature and one weight as Q4.12 words, and the same feature in Q4.4
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \newcommand{\word}[4]{% y, bits, integer style count, total
+    \foreach \b [count=\i from 0] in {#2} {\pgfmathtruncatemacro\k{\i}
+      \ifnum\k=0 \def\st{ctrl}\else\ifnum\k<4 \def\st{arith}\else\def\st{store}\fi\fi
+      \node[\st,rounded corners=0pt,minimum width=.50cm,minimum height=.55cm,inner sep=0pt,font=\footnotesize\ttfamily] at (4.0+.5*\k,#1) {\b};}}
+  \tikzset{l/.style={anchor=east,font=\scriptsize,align=right}, r/.style={anchor=west,font=\scriptsize\ttfamily}}
+  \node[note] at (4.0,3.02) {sign}; \node[note] at (5.0,3.02) {integer}; \node[note] at (8.75,3.02) {12 fraction bits};
+  \draw[dgLine,line width=.4pt] (5.76,2.90) -- (11.74,2.90) (4.26,2.90) -- (5.74,2.90);
+  \word{2.5}{0,1,0,1,0,0,0,1,1,0,0,1,1,0,1,0}{}{}
+  \word{1.5}{1,1,1,1,1,0,1,1,0,0,0,1,1,0,0,0}{}{}
+  \word{.4}{0,1,0,1,0,0,1,0}{}{}
+  \node[l] (a) at (3.5,2.5) {feature $x_0$ = 5.1 cm\\$\times 2^{12}$, round}; \node[l] at (3.5,1.5) {weight $w_{0,0}=-0.3067$\\$\times 2^{12}$, round}; \node[l] at (3.5,.4) {optimized, Q4.4:\\5.1 cm $\times 2^4$, round};
+  \node[r] at (11.95,2.5) {20890 = 0x519A}; \node[r] at (11.95,1.5) {-1256 = 0xFB18}; \node[r] at (7.95,.4) {82 = 0x52, \normalfont that is 5.125 cm};
+\end{tikzpicture}

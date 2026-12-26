@@ -1,0 +1,138 @@
+\sect{6}
+
+\begin{frame}{Bottlenecks and solutions}
+  \vspace{2pt}
+  \begin{tikzpicture}[x=.96cm,y=1cm,font=\scriptsize,
+      h/.style={font=\scriptsize\bfseries,text=hustgray},
+      a/.style={draw=hustgray!60,fill=hustlight,rounded corners=2pt,align=center,minimum height=1.35cm,text width=3.75cm,inner sep=3pt},
+      b/.style={a,draw=hustprimary,fill=hustprimary!7}, l/.style={-{Stealth},line width=1.1pt,draw=hustprimary}]
+    \node[h] at (2.15,5.35) {MEASURED ON THE STANDARD DESIGN}; \node[h] at (7.4,5.35) {CAUSE}; \node[h] at (12.65,5.35) {CHANGE};
+    \foreach \y/\p/\q/\r in {
+      4.35/{{\bfseries Accuracy}\\27/30; mean 93.73~\%\\over 200 splits}/{one-vs-rest training:\\the three scores are\\trained separately}/{{\bfseries LDA coefficients}\\same formula $w\cdot x+b$, new constants},
+      2.7/{{\bfseries Area and Fmax}\\core 1,502 of 2,193~LEs\\73 to 86 MHz}/{12 products of 16 bits, 36-bit comparisons in \sg{argmax3}}/{{\bfseries 8-bit score differences}\\8 products, 17 bits, \sg{decide3}},
+      1.05/{{\bfseries Throughput}\\1,136 samples/s; core could do 50 M/s}/{10-byte frame at 115,200 baud: wire limit 1,152 /s}/{{\bfseries 6-byte frame, 1.5 Mbaud}\\wire limit 25,000 /s}}{
+      \node[a] (p) at (2.15,\y) {\p}; \node[a] (q) at (7.4,\y) {\q}; \node[b] (r) at (12.65,\y) {\r};
+      \draw[l] (p) -- (q); \draw[l] (q) -- (r);}
+  \end{tikzpicture}
+  \note{Mỗi cải tiến trả lời một con số đo được. Câu có thể gặp: đề tài là SVM, sao dùng LDA? Bản standard là SVM đúng đề tài và đã chạy trên mạch. LDA là phần mở rộng: công thức điểm số vẫn là w.x + b nên phần cứng giữ nguyên dạng, chỉ thay hằng số.}
+\end{frame}
+
+\begin{frame}{Model and word length}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=9.1cm,height=6.1cm,xmin=3.5,xmax=16.5,ymin=60,ymax=101,grid=major,grid style={hustgray!20},
+            font=\scriptsize,xtick={4,5,6,7,8,10,12,16},xlabel={Word length (bits)},ylabel={Mean held-out accuracy (\%)},
+            legend style={at={(0.97,0.06)},anchor=south east,draw=none,fill=white},legend cell align=left]
+          \addplot[seriesB,thick,mark=square*,mark size=1.6pt] coordinates {(4,81.45)(5,89.25)(6,94.62)(7,96.42)(8,97.63)(10,98.05)(12,98.10)(16,98.12)};
+          \addlegendentry{LDA [30] (optimized)}
+          \addplot[seriesA,thick,mark=*,mark size=1.6pt] coordinates {(4,62.40)(5,80.68)(6,86.92)(7,91.90)(8,93.80)(10,93.92)(12,93.72)(16,93.73)};
+          \addlegendentry{one-vs-rest SVM [3] (standard)}
+          \draw[hustprimary,dashed,thick] (axis cs:8,60) -- (axis cs:8,101);
+          \node[anchor=south west,text=hustprimary,font=\scriptsize\bfseries] at (axis cs:8.1,86.5) {8 bits: 97.63 \%};
+          \node[anchor=north,text=seriesA,font=\scriptsize\bfseries] at (axis cs:15.3,93.2) {93.73 \%};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \small
+      \begin{itemize}
+        \item 200 random 120/30 splits
+        \item LDA better in 137, worse in 6
+        \item Board: \hl{30/30} held-out, \hl{147/150} in total
+      \end{itemize}
+      \medskip
+      \hustkey{Same datapath, new constants}
+    \end{column}
+  \end{columns}
+  \note{Một lần chia 120/30 thì một mẫu đã là 3,3 điểm phần trăm, nên phải so trên 200 lần chia ngẫu nhiên, cùng lần chia cho cả hai mô hình. Độ chính xác được tính đúng như phần cứng ở từng độ rộng bit. LDA ở 16 bit là 98,12, ở 8 bit là 97,63, tức chỉ mất khoảng 0,5 điểm.}
+\end{frame}
+
+\begin{frame}{Optimized parallel core}
+  \dg[5.35cm]{diff_core}
+  \vspace{2pt}
+  \hustkey{$d_0=s_0-s_2,\ d_1=s_1-s_2$: 8 products instead of 12, \textbf{latency 3, II 1}}
+  \note{d0 = s0 - s2 = (W0 - W2).x + (B0 - B2). Trừ hệ số trước trong Python nên phần cứng chỉ còn 2 tổng. So với 0 chỉ cần nhìn bit dấu d[16]. Quy tắc hòa điểm giữ nguyên: ưu tiên lớp có chỉ số nhỏ. Đã so với argmax ba điểm số trên 200.775 vector, không lệch vector nào. Đổi lại, core không còn xuất ba điểm số riêng.}
+\end{frame}
+
+\begin{frame}{\sg{\textbf{argmax3}} vs. \sg{\textbf{decide3}}}
+  \dg[4.3cm]{decide_compare}
+  \vspace{3pt}
+  \hustkey{$s_0\ge s_1\Leftrightarrow d_0\ge d_1$,\; $s_0\ge s_2\Leftrightarrow d_0\ge 0$,\; $s_1\ge s_2\Leftrightarrow d_1\ge 0$: \textbf{0 mismatches} in 200,775 vectors}
+  \note{argmax3 cần ba phép so sánh 36 bit, đây chính là đường tới hạn của bản chuẩn. Vì d0 = s0 - s2 và d1 = s1 - s2 nên so s0 với s1 thành so d0 với d1; so s0 với s2 và s1 với s2 chỉ còn là nhìn bit dấu. Quy tắc hòa điểm giữ nguyên: hiệu bằng 0 có bit dấu 0 nên lớp chỉ số nhỏ vẫn thắng. Đã so hai cách trên 200.775 vector, không lệch vector nào.}
+\end{frame}
+
+\begin{frame}{Optimized shared core}
+  \dg{diff_shared_core}
+  \smallskip
+  \hustkey{4 multipliers shared by 2 differences, \textbf{latency 5, II 2}}
+  \note{Cùng ý tưởng với bản shared chuẩn nhưng chỉ có hai hiệu điểm số nên bốn bộ nhân dùng hai lần. FSM ba trạng thái IDLE, MUL0, MUL1. d0 chờ một chu kỳ trong thanh ghi, d1 đi thẳng vào decide3. Mẫu mới được nhận ngay ở MUL1 nên II bằng 2.}
+\end{frame}
+
+\begin{frame}{Effect of each change}
+  \begin{tikzpicture}
+    \begin{axis}[width=14.7cm,height=5.3cm,ybar,bar width=1.35cm,ymin=0,ymax=2050,enlarge x limits=.13,xtick={1,2,3,4,5},xticklabel style={align=center,font=\scriptsize},
+        xticklabels={{standard\\16 bits, 3 scores},{+ 8-bit words\\\ },{+ LDA weights\\\ },{+ differences\\\textbf{optimized parallel}},{optimized\\shared}},
+        font=\scriptsize,ylabel={Logic elements},axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={hustgray!20},scaled y ticks=false,/pgf/number format/1000 sep={,},
+        nodes near coords,point meta=explicit symbolic,every node near coord/.append style={font=\scriptsize,align=center,text=hustink}]
+      \addplot[fill=seriesA!80,draw=none,bar shift=0pt] coordinates {(1,1739)[{\textbf{1,739}\\88 MHz}] (2,532)[{\textbf{532}\\94 MHz}] (3,629)[{\textbf{629}\\100 MHz}]};
+      \addplot[fill=hustprimary,draw=none,bar shift=0pt] coordinates {(4,385)[{\textbf{385}\\143 MHz}]};
+      \addplot[fill=seriesB!85,draw=none,bar shift=0pt] coordinates {(5,232)[{\textbf{232}\\152 MHz\\4 mult.}]};
+    \end{axis}
+  \end{tikzpicture}
+  \hustkey{8 bits: $-$69 \% logic. LDA weights: +18 \%. Two differences: $-$39 \%.}
+  \hustsource{Quartus 20.1.1, core alone, slow 85 °C corner.}
+  \note{Mỗi cột chỉ thêm một thay đổi so với cột trước, cùng chip, cùng công cụ, cùng ràng buộc clock. 8 bit giảm nhiều nhất vì mạch nhân hằng số ghép từ bộ cộng. Trọng số LDA có nhiều bit 1 hơn nên tốn thêm 18 phần trăm, đó là giá của độ chính xác. Hai hiệu điểm số bỏ được 4 phép nhân và hai phép so sánh rộng, nên Fmax tăng từ 100 lên 143 MHz. Bản shared nhỏ nhất nhưng dùng 4 phần tử nhân 9 bit và II bằng 2.}
+\end{frame}
+
+\begin{frame}{UART throughput}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \begin{tikzpicture}
+        \begin{loglogaxis}[width=9.1cm,height=6.0cm,xmin=95,xmax=1900,ymin=800,ymax=40000,grid=major,grid style={hustgray!20},font=\scriptsize,
+            xtick={115.2,230.4,460.8,921.6,1500},xticklabels={115.2,230.4,460.8,921.6,1500},xlabel={Baud rate (kbaud)},ylabel={Samples per second, burst of 150},
+            legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white},legend cell align=left]
+          \addplot[seriesB,thick,mark=square*,mark size=1.7pt] coordinates {(115.2,1895)(230.4,3704)(460.8,7388)(921.6,13816)(1500,19753)};
+          \addlegendentry{6-byte request, measured}
+          \addplot[seriesA,thick,mark=*,mark size=1.7pt] coordinates {(115.2,1133)(921.6,8748)};
+          \addlegendentry{10-byte request, measured}
+          \addplot[hustgray,dashed] coordinates {(115.2,1920)(1500,25000)};
+          \addlegendentry{wire limit = baud / (10 $\times$ bytes)}
+          \addplot[hustgray,dashed,forget plot] coordinates {(115.2,1152)(921.6,9216)};
+        \end{loglogaxis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \small
+      \begin{itemize}
+        \item 6-byte frame: limit $\times$1.67
+        \item 1.5 Mbaud: \hl{21,354 /s}
+        \item 921,600 baud: 13,634 /s
+        \item Round trip: 1 ms (USB polling)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Hai yếu tố tách riêng: khung 6 byte nâng giới hạn 1,67 lần ở mọi tốc độ, baud nâng tiếp theo tỉ lệ. Ở 1 và 2 Mbaud board không trả lời, nhiều khả năng do bộ chuyển USB không tạo đúng tốc độ đó. Round trip dừng ở 1 ms vì USB hỏi vòng mỗi 1 ms.}
+\end{frame}
+
+\begin{frame}{Standard vs. optimized design}
+  \scriptsize\renewcommand{\arraystretch}{1.13}
+  \begin{tabular}{@{}l r r >{\columncolor{hustprimary!9}}r r@{}}
+    \toprule
+    & Standard parallel & Standard shared & \textbf{Optimized parallel} & Optimized shared \\ \midrule
+    Latency / II (cycles) & 3 / 1 & 6 / 3 & 3 / 1 & 5 / 2 \\
+    Logic elements (whole design) & 2,193 & 1,070 & \hl{891} & 716 \\
+    Registers & 847 & 619 & \hl{478} & 446 \\
+    9-bit multiplier elements & 0 & 8 & 0 & 4 \\
+    Fmax, slow 85 °C (MHz) & 81.2 & 74.7 & \hl{114.9} & 140.9 \\
+    Dynamic power, all FPGA logic (estimate) & 18.1 mW & 11.7 mW & \hl{7.9 mW} & 7.6 mW \\ \midrule
+    Held-out / all samples correct & 27/30, 142/150 & 27/30, 142/150 & \hl{30/30, 147/150} & 30/30, 147/150 \\
+    Sustained throughput & 1,136 /s & 1,136 /s & \hl{21,354 /s} & not measured \\
+    Median round trip & 1.995 ms & 1.994 ms & \hl{0.996 ms} & not measured \\
+    Verified on & board & board & board & simulation, Quartus \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \hustkey{\textbf{$-$59 \%} logic elements, \textbf{$\times$18.8} throughput (parallel)}
+  \note{Cột tô màu là bản chính. Bản optimized shared mới kiểm bằng mô phỏng và Quartus, chưa đo trên mạch, nên không có số tốc độ. Fmax của các lần build khác nhau: standard parallel 73-86 MHz, optimized parallel 115-138 MHz, nên nói tăng khoảng 60 \%. Công suất là ước lượng của Quartus, không phải đo; công suất tĩnh khoảng 119 mW là của chip và không đổi.}
+\end{frame}

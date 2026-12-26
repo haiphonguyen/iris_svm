@@ -1,0 +1,18 @@
+% Datapath of the serial link: uart_rx, frame_parser, resp_sender, uart_tx
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{b/.style={minimum height=.80cm}, w/.style={font=\dgsmall\bfseries,text=hustprimary,inner sep=1.3pt}, g/.style={font=\dgfont\ttfamily\bfseries,anchor=north west}}
+  % receive
+  \draw[group] (1.35,2.05) rectangle (5.75,4.15); \node[g] at (1.4,4.12) {uart\_rx};
+  \draw[group] (6.35,2.05) rectangle (13.6,4.15); \node[g] at (6.4,4.12) {frame\_parser};
+  \node[store,b,minimum width=1.25cm] (sy) at (2.2,2.95) {\sg{sync\_2ff}}; \node[store,b,minimum width=1.75cm] (sh) at (4.55,2.95) {\sg{shreg[7:0]}\\LSB first};
+  \node[store,b,minimum width=2.1cm] (pl) at (8.45,2.75) {\sg{payload[63:0]}\\shift left 8}; \node[store,b,minimum width=1.55cm] (xr) at (12.6,2.75) {\sg{x0..x3}\\4 $\times$ 16 bits};
+  \node[arith,minimum width=1.9cm,minimum height=.44cm] (ck) at (10.55,3.65) {\sg{chk}: XOR of 8 bytes};
+  \draw[wire] (.95,2.95) node[pin,left]{UART\_RXD} -- (sy); \draw[wire] (sy) -- node[sig,above]{rx} (sh); \draw[bus] (sh.east) -- node[w,above,pos=.13]{8} (6.15,2.95) |- (pl.west); \draw[bus] (6.15,2.95) |- (ck.west);
+  \draw[bus] (pl) -- node[w,above]{64} (xr); \draw[wire] (ck.east) -| node[sig,above,pos=.25]{ok} (xr); \draw[bus] (xr.east) -- node[w,above]{64} (14.35,2.75) node[sig,right,align=left]{to\\infer\_ctrl};
+  % transmit
+  \draw[group] (6.35,-.25) rectangle (13.6,1.75); \node[g] at (6.4,1.72) {resp\_sender}; \draw[group] (1.35,-.25) rectangle (5.75,1.75); \node[g] at (1.4,1.72) {uart\_tx};
+  \node[arith,b,minimum width=2.2cm] (mx) at (8.45,.6) {\sg{case (idx)}\\55, class, latency, XOR}; \node[store,b,minimum width=1.75cm] (rg) at (12.5,.6) {\sg{cls\_byte}\\\sg{lat\_byte}};
+  \node[store,b,minimum width=2.6cm] (sx) at (3.55,.6) {\sg{shreg[9:0] <= \{1, din, 0\}}\\shift right 1};
+  \draw[wire] (14.35,.85) node[sig,right]{res\_class} -- ([yshift=.25cm]rg.east); \draw[bus] (14.35,.35) node[sig,right]{res\_lat} -- ([yshift=-.25cm]rg.east);
+  \draw[bus] (rg) -- node[w,above]{16} (mx); \draw[bus] (mx.west) -- node[w,above,pos=.24]{8} node[sig,below,pos=.24]{din} (sx.east); \draw[wire] (sx.west) -- (.95,.6) node[pin,left]{UART\_TXD};
+\end{tikzpicture}

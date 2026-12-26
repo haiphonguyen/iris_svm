@@ -1,0 +1,67 @@
+% Annotated top view of the board. Picture: Terasic DE2i-150 product page; labels redrawn, see README.md.
+\begin{tikzpicture}[x=.0056cm,y=-.0056cm,
+  bl/.style={font=\fontsize{6.6}{7}\selectfont,inner sep=1pt,align=center},
+  bdF/.style={draw=boardF,text=boardF!75!black},bdA/.style={draw=boardA,text=boardA!70!black},bdU/.style={draw=hustprimary,text=hustprimary}]
+  \node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=7.1456cm]{\figdir/board_topview.jpg}};
+  \draw[hustprimary,line width=1.1pt,rounded corners=1.2pt] (832,279) rectangle (987,434);
+  \draw[hustprimary,line width=1.1pt,rounded corners=1.2pt] (1160,19) rectangle (1220,103);
+  \draw[hustprimary,line width=1.1pt,rounded corners=1.2pt] (1096,221) rectangle (1150,513);
+  \draw[hustprimary,line width=1.1pt,rounded corners=1.2pt] (140,808) rectangle (779,869);
+  \draw[hustprimary,line width=1.1pt,rounded corners=1.2pt] (790,810) rectangle (1050,869);
+  \draw[hustprimary,line width=1.1pt,rounded corners=1.2pt] (152,775) rectangle (769,800);
+  \draw[hustprimary,line width=1.1pt,rounded corners=1.2pt] (788,775) rectangle (1050,800);
+  \draw[hustprimary,line width=1.1pt,rounded corners=1.2pt] (325,705) rectangle (738,772);
+  \draw[bdF,line width=0.5pt] (1270,137)--(1290,137)--(1330,42); \node[bl,bdF,draw=none,anchor=west] at (1332,42) {RUN/PROG mode switch};
+  \draw[bdF,line width=0.5pt] (1270,175)--(1290,175)--(1330,104); \node[bl,bdF,draw=none,anchor=west] at (1332,104) {USB-Blaster controller};
+  \draw[bdF,line width=0.5pt] (1270,258)--(1290,258)--(1330,182); \node[bl,bdF,draw=none,anchor=west] at (1332,182) {HSMC connector};
+  \draw[bdU,line width=.9pt] (1130,312)--(1276,312); \fill[hustprimary] (1130,312) circle (1.5pt);
+  \draw[bdU,line width=0.9pt] (1270,312)--(1290,312)--(1330,258); \node[bl,bdU,draw=none,anchor=west] at (1332,258) {\textbf{40-pin expansion header}};
+  \draw[bdU,line width=.9pt] (932,370)--(1276,370); \fill[hustprimary] (932,370) circle (1.5pt);
+  \draw[bdU,line width=0.9pt] (1270,370)--(1290,370)--(1330,342); \node[bl,bdU,draw=none,anchor=west] at (1332,342) {\textbf{Cyclone IV GX FPGA}};
+  \draw[bdF,line width=0.5pt] (1270,500)--(1290,500)--(1330,432); \node[bl,bdF,draw=none,anchor=west] at (1332,432) {2$\times$64 MB SDRAM};
+  \draw[bdF,line width=0.5pt] (1270,532)--(1290,532)--(1330,498); \node[bl,bdF,draw=none,anchor=west] at (1332,498) {2$\times$2 MB SSRAM};
+  \draw[bdF,line width=0.5pt] (1270,584)--(1290,584)--(1330,562); \node[bl,bdF,draw=none,anchor=west] at (1332,562) {Accelerometer};
+  \draw[bdF,line width=0.5pt] (1270,623)--(1290,623)--(1330,622); \node[bl,bdF,draw=none,anchor=west] at (1332,622) {12 V fan connector};
+  \draw[bdF,line width=0.5pt] (1270,653)--(1290,653)--(1330,680); \node[bl,bdF,draw=none,anchor=west] at (1332,680) {LCD 16$\times$2};
+  \draw[bdF,line width=0.5pt] (1270,679)--(1290,679)--(1330,738); \node[bl,bdF,draw=none,anchor=west] at (1332,738) {IR receiver};
+  \draw[bdF,line width=0.5pt] (1270,725)--(1290,725)--(1330,794); \node[bl,bdF,draw=none,anchor=west] at (1332,794) {SMA clock output};
+  \draw[bdF,line width=0.5pt] (1270,783)--(1290,783)--(1330,850); \node[bl,bdF,draw=none,anchor=west] at (1332,850) {SMA clock input};
+  \draw[bdF,line width=0.5pt] (1270,827)--(1290,827)--(1330,906); \node[bl,bdF,draw=none,anchor=west] at (1332,906) {SD card slot};
+  \draw[bdA,line width=.5pt] (4,139)--(-14,139)--(-54,88); \node[bl,bdA,draw=none,anchor=east] at (-56,88) {Microphone in};
+  \draw[bdA,line width=.5pt] (4,193)--(-14,193)--(-54,150); \node[bl,bdA,draw=none,anchor=east] at (-56,150) {Line in};
+  \draw[bdA,line width=.5pt] (4,252)--(-14,252)--(-54,212); \node[bl,bdA,draw=none,anchor=east] at (-56,212) {Line out};
+  \draw[bdA,line width=.5pt] (4,314)--(-14,314)--(-54,274); \node[bl,bdA,draw=none,anchor=east] at (-56,274) {Ethernet LED};
+  \draw[bdA,line width=.5pt] (4,345)--(-14,345)--(-54,332); \node[bl,bdA,draw=none,anchor=east] at (-56,332) {Gigabit Ethernet};
+  \draw[bdA,line width=.5pt] (4,390)--(-14,390)--(-54,390); \node[bl,bdA,draw=none,anchor=east] at (-56,390) {Intel NM10 chipset};
+  \draw[bdA,line width=.5pt] (4,479)--(-14,479)--(-54,456); \node[bl,bdA,draw=none,anchor=east] at (-56,456) {BIOS flash};
+  \draw[bdA,line width=.5pt] (4,515)--(-14,515)--(-54,516); \node[bl,bdA,draw=none,anchor=east] at (-56,516) {DDR3 SODIMM slot};
+  \draw[bdA,line width=.5pt] (4,555)--(-14,555)--(-54,574); \node[bl,bdA,draw=none,anchor=east] at (-56,574) {SATA port};
+  \draw[bdA,line width=.5pt] (4,591)--(-14,591)--(-54,630); \node[bl,bdA,draw=none,anchor=east] at (-56,630) {SATA LED};
+  \draw[bdA,line width=.5pt] (4,656)--(-14,656)--(-54,686); \node[bl,bdA,draw=none,anchor=east] at (-56,686) {Wi-Fi LED};
+  \draw[bdA,line width=.5pt] (4,707)--(-14,707)--(-54,742); \node[bl,bdA,draw=none,anchor=east] at (-56,742) {SATA power};
+  \draw[bdA,line width=.5pt] (4,788)--(-14,788)--(-54,800); \node[bl,bdA,draw=none,anchor=east] at (-56,800) {12 V supply input};
+  \draw[bdA,line width=.5pt] (4,829)--(-14,829)--(-54,858); \node[bl,bdA,draw=none,anchor=east] at (-56,858) {Reset button};
+  \draw[bdA,line width=0.5pt] (60,2)--(60,-10)--(36,-34); \node[bl,bdA,draw=none,anchor=south] at (36,-36) {Buzzer};
+  \draw[bdA,line width=0.5pt] (195,2)--(195,-10)--(172,-34); \node[bl,bdA,draw=none,anchor=south] at (172,-36) {4$\times$\\USB};
+  \draw[bdA,line width=0.5pt] (339,2)--(339,-10)--(300,-34); \node[bl,bdA,draw=none,anchor=south] at (300,-36) {HDMI};
+  \draw[bdA,line width=0.5pt] (481,2)--(481,-10)--(420,-34); \node[bl,bdA,draw=none,anchor=south] at (420,-36) {VGA};
+  \draw[bdA,line width=0.5pt] (588,2)--(588,-10)--(548,-34); \node[bl,bdA,draw=none,anchor=south] at (548,-36) {Atom\\N2600};
+  \draw[bdF,line width=0.5pt] (704,2)--(704,-10)--(688,-34); \node[bl,bdF,draw=none,anchor=south] at (688,-36) {Gigabit\\LAN};
+  \draw[bdF,line width=0.5pt] (836,2)--(836,-10)--(838,-34); \node[bl,bdF,draw=none,anchor=south] at (838,-36) {RS-232};
+  \draw[bdF,line width=0.5pt] (956,2)--(956,-10)--(966,-34); \node[bl,bdF,draw=none,anchor=south] at (966,-36) {Video\\in};
+  \draw[bdF,line width=0.5pt] (1068,2)--(1068,-10)--(1068,-34); \node[bl,bdF,draw=none,anchor=south] at (1068,-36) {VGA};
+  \draw[bdU,line width=.9pt] (1190,0)--(1190,72); \fill[hustprimary] (1190,74) circle (1.5pt);
+  \draw[bdU,line width=0.9pt] (1190,2)--(1190,-10)--(1198,-34); \node[bl,bdU,draw=none,anchor=south] at (1198,-36) {\textbf{USB-}\\\textbf{Blaster}};
+  \draw[bdF,line width=0.5pt] (120,900)--(120,914)--(100,938); \node[bl,bdF,draw=none,anchor=north] at (100,940) {Power\\button};
+  \draw[bdU,line width=.9pt] (279,787)--(279,904); \fill[hustprimary] (279,787) circle (1.5pt);
+  \draw[bdU,line width=0.9pt] (279,900)--(279,914)--(269,938); \node[bl,bdU,draw=none,anchor=north] at (269,940) {\textbf{18 red}\\\textbf{LEDs}};
+  \draw[bdU,line width=.9pt] (447,840)--(447,904); \fill[hustprimary] (447,840) circle (1.5pt);
+  \draw[bdU,line width=0.9pt] (447,900)--(447,914)--(441,938); \node[bl,bdU,draw=none,anchor=north] at (441,940) {\textbf{18 slide}\\\textbf{switches}};
+  \draw[bdU,line width=.9pt] (645,750)--(645,904); \fill[hustprimary] (645,750) circle (1.5pt);
+  \draw[bdU,line width=0.9pt] (645,900)--(645,914)--(641,938); \node[bl,bdU,draw=none,anchor=north] at (641,940) {\textbf{7-segment}\\\textbf{digits}};
+  \draw[bdU,line width=.9pt] (840,785)--(840,904); \fill[hustprimary] (840,785) circle (1.5pt);
+  \draw[bdU,line width=0.9pt] (840,900)--(840,914)--(822,938); \node[bl,bdU,draw=none,anchor=north] at (822,940) {\textbf{Green}\\\textbf{LEDs}};
+  \draw[bdU,line width=.9pt] (982,836)--(982,904); \fill[hustprimary] (982,836) circle (1.5pt);
+  \draw[bdU,line width=0.9pt] (982,900)--(982,914)--(978,938); \node[bl,bdU,draw=none,anchor=north] at (978,940) {\textbf{4 push-}\\\textbf{buttons}};
+  \draw[bdF,line width=0.5pt] (1106,900)--(1106,914)--(1136,938); \node[bl,bdF,draw=none,anchor=north] at (1136,940) {64 MB\\flash};
+\end{tikzpicture}

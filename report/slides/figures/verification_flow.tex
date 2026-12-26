@@ -1,0 +1,15 @@
+% One integer model feeds the RTL and the testbenches.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  b/.style={mod,text width=2.55cm,minimum height=1.05cm,inner sep=3pt,font=\fontsize{7.4}{9}\selectfont},
+  l/.style={wire,line width=.8pt}]
+  \node[b,store] (m)  at (0,0)      {\textbf{Trained model}\\weights, biases,\\150 samples};
+  \node[b,ctrl]  (g)  at (3.55,0)   {\textbf{Generator}\\with the integer\\golden model};
+  \node[b,store] (c)  at (7.1,1.5)  {\textbf{For the RTL}\\coefficients,\\ROM contents};
+  \node[b,store] (v)  at (7.1,-1.5) {\textbf{For the tests}\\input vectors,\\expected results};
+  \node[b,arith] (r)  at (10.65,1.5) {\textbf{RTL}\\modules, cores,\\board design};
+  \node[b,test]  (t)  at (10.65,-1.5) {\textbf{Testbenches}\\ModelSim, scoreboard};
+  \node[b,test,draw=hustprimary,line width=.9pt] (p) at (14.0,-1.5) {\textbf{PASS}\\only with\\0 mismatches};
+  \node[b,ctrl]  (x)  at (14.0,1.5) {\textbf{Mutation script}\\changes one line,\\expects FAIL};
+  \draw[l] (m)--(g); \draw[l] (g.east)-- ++(.45,0) |- (c.west); \draw[l] (g.east)-- ++(.45,0) |- (v.west);
+  \draw[l] (c)--(r); \draw[l] (v)--(t); \draw[l] (r)--(t); \draw[l] (t)--(p); \draw[l,hustprimary] (x)--(r);
+\end{tikzpicture}

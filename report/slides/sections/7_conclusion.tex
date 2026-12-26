@@ -1,0 +1,78 @@
+\sect{7}
+
+\begin{frame}{Demonstration}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \href{run:group47_demo.mp4}{\includegraphics[width=\linewidth]{figures/demo_still.jpg}}
+
+      {\scriptsize\color{hustgray}Optimized design, 62 s video (click to play)}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}lll@{}}
+        \toprule
+        Time & HEX & Meaning \\ \midrule
+        0:12 & \sg{\textbf{P147}} & self-test, 150 samples \\
+        0:17 & \sg{\textbf{L-03}} & core latency, 3 cycles \\
+        0:28 & \sg{\textbf{P030}} & self-test, 30 held-out \\
+        0:45 & \sg{\textbf{C-0}} & setosa \\
+        0:51 & \sg{\textbf{C-1}} & versicolor \\
+        1:02 & \sg{\textbf{C-2}} & virginica \\ \bottomrule
+      \end{tabular}
+      \medskip
+
+      \hustkey{Stand-alone mode, no PC}
+    \end{column}
+  \end{columns}
+  \note{Video là file group47\_demo.mp4, phải để cùng thư mục với file PDF. Nếu trình đọc PDF chặn liên kết thì mở thẳng file mp4.}
+\end{frame}
+
+\begin{frame}{Conclusions}
+  \begin{columns}[T]
+    \begin{column}{0.24\textwidth}\hustbig[seriesA]{0}{answers unlike the integer\\model, 2,220 per design}\end{column}
+    \begin{column}{0.24\textwidth}\hustbig[seriesC]{97.6 \%}{mean held-out accuracy,\\from 93.7 \%}\end{column}
+    \begin{column}{0.24\textwidth}\hustbig[seriesB]{$-$59 \%}{logic elements,\\2,193 to 891}\end{column}
+    \begin{column}{0.24\textwidth}\hustbig{$\times$18.8}{sustained samples/s,\\1,136 to 21,354}\end{column}
+  \end{columns}
+  \vspace{.5cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \footnotesize\textbf{Done}
+      \begin{itemize}
+        \item Parallel and shared cores in Verilog-2001
+        \item Self-checking testbench for every module
+        \item 3 designs measured on the board
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \footnotesize\textbf{Limits}
+      \begin{itemize}
+        \item Input range up to 7.94 cm (Q4.4)
+        \item Power only estimated
+        \item Optimized shared core not yet on the board
+        \item Round trip limited by USB (1 ms)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \footnotesize\textbf{Future work}
+      \begin{itemize}
+        \item Several samples per frame, PCIe
+        \item Power measurement on the board
+        \item Shift-and-add multipliers
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Chốt bốn con số: phần cứng đúng tuyệt đối so với mô hình, độ chính xác trung bình tăng 3,9 điểm, mạch nhỏ đi 59 phần trăm, tốc độ hệ thống tăng 18,8 lần. Hạn chế nói thẳng: công suất chỉ là ước lượng, bản optimized shared chưa đo trên board, đầu vào 8 bit bão hòa ở 7,94 cm trong khi giá trị Iris lớn nhất là 7,9 cm.}
+\end{frame}
+
+\begin{frame}{References}
+  \scriptsize
+  \begin{enumerate}
+    \item[{[1]}] Terasic, \emph{DE2i-150 FPGA System User Manual}, 21 April 2016.
+    \item[{[2]}] R. A. Fisher, ``Iris,'' UCI Machine Learning Repository, 1936.
+    \item[{[3]}] scikit-learn developers, ``sklearn.svm.LinearSVC,'' scikit-learn 1.9.1 documentation.
+    \item[{[29]}] R. A. Fisher, ``The use of multiple measurements in taxonomic problems,'' \emph{Annals of Eugenics}, vol. 7, no. 2, pp. 179--188, 1936.
+    \item[{[30]}] scikit-learn developers, ``sklearn.discriminant\_analysis.LinearDiscriminantAnalysis,'' scikit-learn 1.9.1 documentation.
+  \end{enumerate}
+  \hustsource{Numbering as in the report.}
+\end{frame}

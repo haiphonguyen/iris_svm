@@ -1,0 +1,34 @@
+% Module hierarchy of de2i150_top.v; the same rows hold the same modules in both cores
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{t/.style={minimum width=1.95cm,minimum height=.60cm}, br/.style={draw=dgLine,line width=.5pt}, h/.style={font=\dgfont\bfseries,text=seriesA,anchor=south}}
+  \node[mod,draw=hustprimary,line width=.9pt,minimum width=2.6cm,minimum height=.62cm] (top) at (7.6,5.75) {\sg{\textbf{de2i150\_top}}};
+  \draw[br] (top.south) -- (7.6,5.15) (0,5.15) -- (13.95,5.15);
+  % columns: trunk x, header
+  \foreach \x/\t in {0/inputs,2.55/serial link,5.1/control and ROM,7.65/display} {\node[h] at (\x+1.2,4.38) {\t};}
+  \foreach \x/\n/\i/\s [count=\c from 0] in {0/reset\_sync/u\_rst/store,0/sync\_2ff/u\_sw/store,0/key\_press/u\_key1/ctrl}
+    {\node[\s,t] (a\c) at (\x+1.2,3.95-.78*\c) {\dgmod{\n}{\i}}; \draw[br] (\x,3.95-.78*\c) -- (a\c.west);}
+  \foreach \x/\n/\i/\s [count=\c from 0] in {2.55/uart\_rx/u\_rx/ctrl,2.55/frame\_parser/u\_parser/ctrl,2.55/resp\_sender/u\_sender/ctrl,2.55/uart\_tx/u\_tx/ctrl}
+    {\node[\s,t] (b\c) at (\x+1.2,3.95-.78*\c) {\dgmod{\n}{\i}}; \draw[br] (\x,3.95-.78*\c) -- (b\c.west);}
+  \foreach \x/\n/\i/\s [count=\c from 0] in {5.1/infer\_ctrl/u\_ctrl/ctrl,5.1/bist\_ctrl/u\_bist/ctrl,5.1/bist\_rom/u\_brom/store,5.1/demo\_rom/u\_rom/store}
+    {\node[\s,t] (c\c) at (\x+1.2,3.95-.78*\c) {\dgmod{\n}{\i}}; \draw[br] (\x,3.95-.78*\c) -- (c\c.west);}
+  \foreach \x/\n/\i/\s [count=\c from 0] in {7.65/bin2dec/u\_dec/arith,7.65/hex7seg $\times$4/u\_hex0..3/arith}
+    {\node[\s,t] (d\c) at (\x+1.2,3.95-.78*\c) {\dgmod{\n}{\i}}; \draw[br] (\x,3.95-.78*\c) -- (d\c.west);}
+  \draw[br] (0,5.15) -- (0,2.39) (2.55,5.15) -- (2.55,1.61) (5.1,5.15) -- (5.1,1.61) (7.65,5.15) -- (7.65,3.17);
+  % cores
+  \draw[dut] (10.05,-.42) rectangle (15.55,4.95);
+  \node[font=\dgfont\bfseries,text=hustprimary] at (12.8,4.72) {SVM core \sg{u\_core}: \sg{generate if (ARCH == 0)}};
+  \draw[br] (13.95,5.15) -- (13.95,4.95);
+  \node[mod,t,minimum width=2.3cm] (p) at (11.4,4.15) {\sg{\textbf{iris\_svm\_parallel}}}; \node[mod,t,minimum width=2.3cm] (s) at (14.2,4.15) {\sg{\textbf{iris\_svm\_shared}}};
+  \node[mod,t] (p1) at (11.55,3.38) {\dgmod{class\_score $\times$3}{u\_class0..2}}; \node[ctrl,t] (s1) at (14.35,3.38) {\dgmod{controller}{u\_ctrl}};
+  \foreach \n/\i/\s [count=\c from 0] in {coef\_rom/u\_rom/store,mul\_unit $\times$4/u\_mul0..3/arith,adder\_tree4/u\_add/arith}
+    {\node[\s,t] (p2\c) at (11.8,2.61-.76*\c) {\dgmod{\n}{\i}}; \node[\s,t] (s2\c) at (14.35,2.61-.76*\c) {\dgmod{\n}{\i}};
+     \draw[br] (10.7,2.61-.76*\c) -- (p2\c.west); \draw[br] (13.15,2.61-.76*\c) -- (s2\c.west);}
+  \node[arith,t] (p3) at (11.55,.33) {\dgmod{argmax3}{u\_argmax}}; \node[arith,t] (s3) at (14.35,.33) {\dgmod{argmax3}{u\_argmax}};
+  \draw[br] (10.35,3.85) -- (10.35,.33) -- (p3.west) (10.35,3.38) -- (p1.west) (10.7,3.08) -- (10.7,1.09);
+  \draw[br] (13.15,3.85) -- (13.15,.33) -- (s3.west) (13.15,3.38) -- (s1.west);
+  \node[note] at (12.8,-.2) {same arithmetic modules in both cores};
+  % legend
+  \foreach \x/\s/\t in {0/arith/combinational or arithmetic,3.35/store/registers and ROM,5.85/ctrl/FSM or control}
+    {\node[\s,minimum width=.32cm,minimum height=.22cm] at (\x+.2,.75) {}; \node[note,anchor=west] at (\x+.42,.75) {\t};}
+  \node[font=\dgfont,anchor=west,align=left,text=hustink] at (-.05,0) {\textbf{Optimized design} replaces three modules:\\[1pt]\sg{frame\_parser} $\to$ \sg{frame\_parser8},\quad \sg{class\_score} $\to$ \sg{diff\_score},\quad \sg{argmax3} $\to$ \sg{decide3}};
+\end{tikzpicture}

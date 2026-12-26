@@ -1,0 +1,574 @@
+% Group 47 -- Iris flower classifier using SVM on FPGA. Build: python <skill>/scripts/build.py report/slides
+% The block diagrams are figures/*.tex (TikZ); figures/export.py renders the same files for the report.
+\documentclass[t,aspectratio=169,11pt]{beamer}
+\def\slideContentLeftMargin{0.6cm}
+\def\slideContentRightMargin{0.6cm}
+\def\hustHeaderHeight{1cm}
+\usepackage[red,169]{beamerthemeHUST}
+\usepackage{hustextra}
+\usepackage{adjustbox}
+\input{diagram_style.tex}
+\newcommand{\figdir}{figures}
+\ifdefined\hustshownotes \setbeameroption{show only notes}\fi
+
+% One block diagram, scaled to the body area
+\newcommand{\dg}[2][6.3cm]{\par{\centering\adjustbox{max width=\linewidth,max height=#1}{\input{\figdir/#2.tex}}\par}}
+\newcommand{\hl}[1]{\textbf{\color{hustprimary}#1}}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % no broken words on slides
+% Confusion matrix: title, colour, row/column/count/shade
+\newcommand{\cm}[3]{%
+  \begin{tikzpicture}[x=1.15cm,y=.95cm,font=\small]
+    \node[font=\small\bfseries] at (1.5,.95) {#1};
+    \foreach \t [count=\i from 0] in {setosa,versicolor,virginica} {
+      \node[font=\scriptsize] at (\i+.5,.25) {\t}; \node[font=\scriptsize,anchor=east] at (-.05,-\i-.5) {\t};}
+    \foreach \r/\c/\v/\s in {#3} {\fill[#2!\s] (\c,-\r) rectangle (\c+1,-\r-1); \draw[white,line width=1pt] (\c,-\r) rectangle (\c+1,-\r-1); \node at (\c+.5,-\r-.5) {\textbf{\v}};}
+    \node[font=\scriptsize,text=hustgray] at (1.5,-3.3) {class returned by the board};
+  \end{tikzpicture}}
+\definecolor{boardF}{HTML}{E08A00}\definecolor{boardA}{HTML}{2AA3CC} % FPGA side, Atom side of the board picture
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+
+\title{Iris Flower Classifier Using a Support Vector Machine (SVM) on FPGA}
+\subtitle{Instructor: Dr. Võ Lê Cường}
+\author{Group 47: Phan Trường Khang -- 20233912\\ \phantom{Group 47: }Đào Nguyên Minh Vũ -- 20233948\\ \phantom{Group 47: }Nguyễn Hải Phong -- 20233928}
+\institute{School of Electrical and Electronic Engineering, HUST}
+
+\begin{document}
+
+\hustcover
+\resetPageCount
+\addtocounter{framenumber}{1}
+\showPageNumber
+\useStyleFull
+
+% ------------------------------------------------------------------ 2
+\begin{frame}{Task assignment}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{11.9cm}@{}}
+    \toprule
+    Member & Work \\ \midrule
+    \textbf{Nguyễn Hải Phong} & Number formats, core interface; multipliers, adder tree, argmax, \hl{parallel core}; \hl{shared core} and its controller; UART, frame parser, controllers, \hl{top level}; difference datapath, 8-bit board design \\ \midrule
+    \textbf{Phan Trường Khang} & Quartus project, pin and timing constraints; \hl{testbenches, scoreboard}; regression in three word lengths; synthesis, timing analysis, programming; \hl{on-board measurements}; frame size and baud rate \\ \midrule
+    \textbf{Đào Nguyên Minh Vũ} & Data split, \hl{training}, quantization, coefficient export; \hl{PC program}; comparison of the board answers with the model; linear models at the hardware word length \\ \midrule
+    \textbf{All} & Survey of papers, repositories and platforms (split among the members); scope and requirements; report \\ \bottomrule
+  \end{tabular}
+  \hustsource{Weekly schedule: Table 1 of the report.}
+  \note{Mở đầu bằng bảng phân công, đúng như Table 1 trong báo cáo. Mỗi bạn nói một câu về phần của mình, sau đó chuyển sang bài toán.}
+\end{frame}
+
+% ------------------------------------------------------------------ 3
+\begin{frame}{Four measurements in, one of three classes out}
+  \begin{columns}[T]
+    \begin{column}{0.36\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Input:} sepal and petal length and width, in cm
+        \item \textbf{Output:} setosa (0), versicolor (1), virginica (2)
+        \item \textbf{Model:} one score per class, largest score wins
+      \end{itemize}
+      \[ s_k=\sum_{i=0}^{3} w_{k,i}\,x_i+b_k \]
+      \hustkey{12 weights and 3 biases: a small, fixed amount of arithmetic.}
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \centering\adjustbox{max width=\linewidth}{\input{\figdir/iris_petal.tex}}
+
+      {\scriptsize\color{hustgray}150 flowers, 50 per class; versicolor and virginica overlap.}
+    \end{column}
+  \end{columns}
+  \note{Bài toán: 4 số đo vào, 1 nhãn ra. Mỗi lớp có một điểm số, điểm lớn nhất thắng. Trên hình: setosa tách hẳn, versicolor và virginica chồng lên nhau, nên lỗi chỉ xảy ra giữa hai lớp này.}
+\end{frame}
+
+% ------------------------------------------------------------------ requirements
+\begin{frame}{Requirements: what it must do, and how well}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.0cm}@{\hspace{6mm}}>{\raggedright\arraybackslash}p{7.0cm}@{}}
+    \toprule
+    \textbf{Functional requirements} & \textbf{Non-functional requirements} \\ \midrule
+    \hl{Classify:} 4 features in, 3 scores and 1 of 3 labels out & \hl{Speed, parallel core:} latency 3 cycles, II 1 \\
+    \hl{Decide:} largest score wins; a tie goes to the lowest index & \hl{Speed, shared core:} latency 6 cycles, II 3 \\
+    \hl{Handshake:} \sg{valid/ready} in, one-cycle \sg{valid\_out} & \hl{Area:} the shared core uses 4 multipliers 18$\times$18 \\
+    \hl{Two cores:} same ports, identical results & \hl{Timing:} slack $\ge$ 0 at 50 MHz in all corners \\
+    \hl{Word length:} Q4.4, Q4.8 or Q4.12 by one parameter & \hl{Exactness:} 0 mismatches with the integer model \\
+    \hl{PC mode:} UART frames; returns label and latency & \hl{Accuracy:} quantization changes 0 of 150 labels \\
+    \hl{Bad frames:} no answer; the next frame is correct & \hl{Robustness:} UART tolerates $\pm$3 \% baud mismatch \\
+    \hl{Without a PC:} 8 stored samples, or self-test of 150 / 30 & \hl{Verification:} testbenches find 100 \% of injected bugs \\
+    \hl{Reset:} \sg{KEY[0]} clears everything at any time & \hl{Code:} Verilog-2001, 0 latches, 0 critical warnings \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \hustkey{All requirements are met; the first backup slide lists the measured values.}
+  \note{Cột trái là chức năng: mạch phải làm gì. Cột phải là phi chức năng: làm tốt đến mức nào, đều có con số để kiểm tra. Latency là số chu kỳ từ lúc nhận mẫu đến lúc có kết quả. II là số chu kỳ tối thiểu giữa hai mẫu liên tiếp. Giá trị đo được của từng chỉ tiêu nằm ở slide dự phòng.}
+\end{frame}
+
+% ------------------------------------------------------------------ 4
+\begin{frame}{Data flow: prepared off-chip, computed on-chip}
+  \dg{system_flow}
+  \note{Hàng trên chỉ làm một lần: huấn luyện bằng Python, gộp chuẩn hóa vào hệ số, lượng tử hóa Q4.12, script sinh file .vh cho RTL và .mem cho testbench. Hàng dưới chạy cho từng mẫu: PC đổi cm sang số nguyên, gửi 10 byte; FPGA nhận, tính, trả 4 byte. Trên chip không có phép chia hay trừ trung bình, vì đã gộp vào hệ số.}
+\end{frame}
+
+% ------------------------------------------------------------------ board
+\begin{frame}{DE2i-150: an FPGA board and an Atom computer in one}
+  \vspace*{-2mm}
+  {\centering\input{\figdir/board_topview.tex}\par}
+  {\centering\fontsize{7}{8}\selectfont\textcolor{hustprimary}{\rule{6pt}{6pt} \textbf{used by our design}}\quad\textcolor{boardF!75!black}{\rule{6pt}{6pt} FPGA side}\quad\textcolor{boardA!70!black}{\rule{6pt}{6pt} Atom computer side}\quad\textcolor{hustgray}{Photo: Terasic, DE2i-150 product page}\par}
+  \note{Board có hai nửa. Nửa trái, chữ xanh, là một máy tính nhỏ dùng Intel Atom N2600: nhóm không dùng. Nửa phải, chữ cam, là phía FPGA. Phần màu đỏ là những gì thiết kế dùng: chip Cyclone IV GX, USB-Blaster để nạp, công tắc, nút nhấn, LED, LED 7 đoạn, và expansion header để nối UART với máy tính.}
+\end{frame}
+
+\begin{frame}{Board resources: our design needs at most 1.5 \% of the logic}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+    \toprule
+    Block & On the board & Used by our design \\ \midrule
+    \textbf{FPGA} & Cyclone IV GX \sg{EP4CGX150DF31}: 149,760 LEs, 360 multipliers 18$\times$18, 6,480 Kbit RAM (720 M9K), 8 PLLs & \hl{716 to 2,193 LEs}, 0 to 4 multipliers, under 0.2 \% of the RAM, no PLL \\
+    \textbf{Clock} & 50 MHz oscillator on three FPGA clock inputs; SMA input & \hl{one 50 MHz clock} for the whole design \\
+    \textbf{Configuration} & USB-Blaster on board. RUN: JTAG, \sg{.sof}, lost at power-off. PROG: Active Serial, EPCS64 flash, kept at power-off & \hl{JTAG}, one \sg{.sof} per design \\
+    \textbf{Memory} & 128 MB SDRAM, 4 MB SSRAM, 64 MB flash, SD card slot & none: all constants are in the FPGA \\
+    \textbf{User I/O} & 18 switches, 4 debounced keys, 18 red and 9 green LEDs, 8 seven-segment digits, LCD 16$\times$2 & \hl{6 switches, 2 keys}, 8 + 8 LEDs, \hl{4 digits} \\
+    \textbf{Connectors} & Gigabit Ethernet, RS-232, VGA, video in, HSMC, 40-pin expansion header & 2 header pins (3.3 V) for the \hl{UART} \\
+    \textbf{Computer} & Intel Atom N2600, NM10 chipset, DDR3 slot; PCI Express link to the FPGA & not used \\ \bottomrule
+  \end{tabular}
+  \hustsource{Terasic, DE2i-150 FPGA System User Manual [7]; resources from the Quartus Fitter reports of the four board designs.}
+  \note{Bảng này đọc theo cột phải: thiết kế chỉ dùng một phần rất nhỏ của board. Hai cách cấu hình: JTAG nạp file .sof vào SRAM của FPGA, tắt nguồn là mất; Active Serial ghi vào flash EPCS64, bật nguồn là chạy. Nhóm dùng JTAG. Nhóm không cần SDRAM vì 12 trọng số, 3 bias và 150 mẫu nằm gọn trong FPGA.}
+\end{frame}
+
+% ------------------------------------------------------------------ 5
+\begin{frame}{One board, three operating modes}
+  \begin{columns}[T]
+    \begin{column}{0.43\textwidth}
+      \adjustbox{max width=\linewidth}{\input{\figdir/system_connection.tex}}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.75cm}@{}}
+        \toprule
+        Mode & Sample from & Result \\ \midrule
+        \hl{PC}\newline \sg{SW4=0, SW0=0} & UART frame & 4-byte answer, HEX \sg{C-k} \\ \midrule
+        \hl{Stand-alone}\newline \sg{SW4=0, SW0=1} & \sg{demo\_rom}: 8 samples, \sg{SW[3:1]}, run with \sg{KEY[1]} & HEX \sg{C-k}, LED one-hot \\ \midrule
+        \hl{Self-test}\newline \sg{SW4=1} & \sg{bist\_rom}: 150 or 30 samples & HEX \sg{P142}: 142 correct; \sg{L-03}: latency \\ \bottomrule
+      \end{tabular}
+      \medskip
+
+      \hustkey{All three modes use the same core through \sg{infer\_ctrl}.}
+    \end{column}
+  \end{columns}
+  \note{SW4 chọn self-test, SW0 chọn PC hay stand-alone. Stand-alone và self-test không cần máy tính. P142 nghĩa là 142 mẫu đúng nhãn thật và mọi câu trả lời trùng mô hình số nguyên; nếu có câu nào lệch thì hiện chữ E.}
+\end{frame}
+
+% ------------------------------------------------------------------ 6
+\begin{frame}{Top level: \sg{\textbf{infer\_ctrl}} connects three sources to one core}
+  \dg{top_level}
+  \note{Đi từ trái sang phải theo đường UART: uart\_rx ra từng byte, frame\_parser ghép thành 4 đặc trưng 16 bit, infer\_ctrl giữ core\_valid đến khi core\_ready, core trả core\_valid\_out và core\_class, resp\_sender gửi 4 byte qua uart\_tx. Hai nguồn còn lại là demo\_rom và bist\_rom. ARCH chọn core bằng generate lúc biên dịch.}
+\end{frame}
+
+% ------------------------------------------------------------------ 7
+\begin{frame}{Bit widths: every operation is exact, nothing is cut}
+  \scriptsize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+    \toprule
+    Signal & Standard cores (Q4.12) & Optimized cores (Q4.4) \\ \midrule
+    Input \sg{x} & 16 bits signed, step $2^{-12}$ & 8 bits signed, step $2^{-4}$ = 0.0625 cm \\
+    Weight & 16 bits signed & 9 bits: difference of two 8-bit weights \\
+    Product \sg{p} & 16 + 16 = \hl{32 bits} & 8 + 9 = \hl{17 bits} \\
+    Bias & 36 bits, $2n$ = 24 fraction bits, same scale as \sg{p} & 17 bits, 6 fraction bits, same scale as \sg{p} \\
+    Sum & 4 products + bias need 32 + 3 = 35; \hl{36 bits} used & worst case $|d|\le$ 52,939 $<$ 65,535: \hl{17 bits} \\
+    Decision & three signed 36-bit comparisons & one signed 17-bit comparison + two sign bits \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \dg[2.1cm]{arith_flow}
+  \note{Quy tắc: tích của hai số N bit cần 2N bit; cộng 4 tích cần thêm 2 bit; cộng bias thêm 1 bit. Vì vậy 35 bit là đủ, thiết kế dùng 36. Bản tối ưu tính trường hợp xấu nhất trên mọi đầu vào 8 bit: 52.939, nhỏ hơn 65.535 nên 17 bit có dấu là đủ. Trên chip không làm tròn, không bão hòa; chỉ PC làm tròn khi đổi cm sang Qm.n.}
+\end{frame}
+
+% ------------------------------------------------------------------ 8
+\begin{frame}{Parallel core: 12 products at once, latency 3, II 1}
+  \dg{parallel_core}
+  \note{Bốn mul\_unit của một lớp chạy cùng lúc, không nối tiếp. Ba class\_score giống nhau, chỉ khác tham số CLASS. Tầng 1 thanh ghi 12 tích, tầng 2 thanh ghi 3 điểm số, tầng 3 thanh ghi nhãn. v1, v2 là bit valid đi cùng dữ liệu. Câu hay hỏi: vì sao Quartus báo 0 bộ nhân nhúng? Vì trọng số là hằng số, Quartus dựng phép nhân bằng dịch và cộng trong LE.}
+\end{frame}
+
+% ------------------------------------------------------------------ 9
+\begin{frame}{Shared core: 4 multipliers reused for three classes}
+  \dg{shared_core}
+  \note{controller xuất cls = 0, 1, 2 trong ba chu kỳ liên tiếp, coef\_rom đổi trọng số theo cls. x\_r giữ mẫu trong 3 chu kỳ. m\_bias trễ một chu kỳ để gặp đúng tích của lớp đó. s0\_r và s1\_r chờ; điểm lớp 2 đi thẳng từ bộ cộng vào argmax3. Ở đây trọng số thay đổi theo chu kỳ nên Quartus dùng 4 bộ nhân 18x18, báo cáo là 8 phần tử 9 bit.}
+\end{frame}
+
+% ------------------------------------------------------------------ 10
+\begin{frame}{Overlapping two samples cuts II from 4 to 3}
+  \begin{columns}[T]
+    \begin{column}{0.35\textwidth}
+      \centering\adjustbox{max width=\linewidth}{\input{\figdir/fsm_controller.tex}}
+    \end{column}
+    \begin{column}{0.63\textwidth}
+      \centering\adjustbox{max width=\linewidth}{\input{\figdir/shared_schedule.tex}}
+    \end{column}
+  \end{columns}
+  \medskip
+  \hustkey{In \sg{MUL2} the FSM is ready again, so sample B enters while class 2 of A is multiplied: \textbf{33~\% more throughput with the same 670~LEs}. \sg{argmax3} reads \sg{s0\_r} at the end of c5; B overwrites it at the end of c6.}
+  \note{Mũi tên đỏ là phần cải tiến: ở MUL2 nếu valid\_in = 1 thì nạp mẫu mới và quay về MUL0. OVERLAP = 0 thì phải về IDLE, II = 4. FSM viết hai always: một always có clock cho thanh ghi trạng thái, một always @(*) cho trạng thái kế tiếp và đầu ra, có giá trị mặc định và nhánh default (Lecture 5, slide 18).}
+\end{frame}
+
+% ------------------------------------------------------------------ 11
+\begin{frame}{Control and serial link: two more two-process FSMs}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering{\scriptsize\sg{\textbf{infer\_ctrl}}: handshake and latency counter\par}
+      \adjustbox{max width=\linewidth,max height=3.35cm}{\input{\figdir/fsm_infer.tex}}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering{\scriptsize\sg{\textbf{uart\_rx}}: samples each bit in its middle (434 clocks/bit)\par}
+      \adjustbox{max width=\linewidth,max height=3.35cm}{\input{\figdir/fsm_uart_rx.tex}}
+    \end{column}
+  \end{columns}
+  \vspace{2pt}
+  {\centering\adjustbox{max width=.74\linewidth,max height=2.65cm}{\input{\figdir/uart_frames.tex}}\par}
+  \note{infer\_ctrl giữ core\_valid = 1 ở ISSUE cho đến khi core\_ready = 1, rồi đếm chu kỳ ở WAIT; số đếm chính là byte latency gửi về PC. uart\_rx: 50 MHz / 115200 = 434 chu kỳ mỗi bit; chờ nửa bit để vào giữa start bit, sau đó cứ một bit lấy mẫu một lần. Checksum sai hoặc im lặng quá 20 ms thì bỏ khung.}
+\end{frame}
+
+% ------------------------------------------------------------------ 12
+\begin{frame}{Core testbench: driver, DUT, monitor and scoreboard}
+  \dg{tb_core}
+  \note{Đầu vào đổi ở cạnh xuống, monitor lấy mẫu ở cạnh lên nên không bị race. Mỗi khi valid\_in và ready\_in cùng bằng 1, monitor đẩy chỉ số mẫu và số chu kỳ vào FIFO; khi valid\_out = 1 thì lấy phần tử cũ nhất ra so. Kết quả mong đợi đến từ mô hình Python, không tính lại trong Verilog. Đổi kiến trúc bằng -GARCH=1 -GEXP\_LAT=6 -GEXP\_II=3. Sáu bài: reset, liên tục, ngắt quãng, reset giữa chừng, phục hồi, nghỉ.}
+\end{frame}
+
+% ------------------------------------------------------------------ 13
+\begin{frame}{System testbench: drives only the board pins}
+  \dg{tb_top}
+  \note{Testbench đóng vai cả PC và người dùng: gửi khung qua UART\_RXD, bấm KEY, gạt SW, đọc UART\_TXD, HEX, LED. Đầu dò white-box đọc dut.core\_valid, dut.core\_ready, dut.cx0..cx3 vì chỉ nhìn nhãn thì không thấy lỗi nối nhầm đặc trưng: nối nhầm x1 vào x0 ở chế độ stand-alone vẫn ra đúng nhãn cả 8 mẫu. UART chạy 16 chu kỳ mỗi bit để mô phỏng nhanh; tốc độ 115200 kiểm ở testbench riêng của UART.}
+\end{frame}
+
+% ------------------------------------------------------------------ 14
+\begin{frame}{353,222 checks pass; all 57 injected bugs are caught}
+  \centerline{\includegraphics[width=.80\linewidth]{figures/wave_pc_frame.pdf}}
+  \vspace{1pt}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \scriptsize\renewcommand{\arraystretch}{1.08}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Testbenches & Runs & Checks \\ \midrule
+        Standard: modules and cores & 33 & 187,412 \\
+        Standard: complete design & 2 & 4,312 \\
+        Optimized: modules and cores & 6 & 74,522 \\
+        Optimized: complete design & 4 & 86,976 \\ \midrule
+        \textbf{Total, 0 errors} & \textbf{45} & \textbf{353,222} \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \scriptsize
+      \hustkey{\textbf{Mutation check:} change one line of RTL, the testbench must report FAIL. \textbf{57 of 57} caught (45 standard, 12 optimized).}
+    \end{column}
+  \end{columns}
+  \note{Hình là sóng mô phỏng thật của de2i150\_top: khung 10 byte vào, core bắt tay một chu kỳ, 4 byte trả lời ra. Mỗi module RTL tính toán và giao tiếp đều có testbench tự kiểm tra. Ví dụ lỗi cố ý: đổi >= thành > trong argmax3 thì ca hòa điểm báo FAIL; bỏ mở rộng dấu thì adder\_tree4 báo FAIL 991 trên 4.026 kiểm tra.}
+\end{frame}
+
+% ------------------------------------------------------------------ 15
+\begin{frame}{Standard design: exact on the board, limited by the link}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \scriptsize\renewcommand{\arraystretch}{1.12}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Quartus 20.1.1 / DE2i-150 & Parallel & Shared \\ \midrule
+        Logic elements & 2,193 & \hl{1,070} \\
+        Registers & 847 & 619 \\
+        9-bit multiplier elements & \hl{0} & 8 \\
+        Fmax (slow, 85 °C) & 81.2 MHz & 74.7 MHz \\ \midrule
+        Held-out samples correct & 27/30 & 27/30 \\
+        All samples correct & 142/150 & 142/150 \\
+        Answers unlike the integer model & \hl{0} of 2,220 & \hl{0} of 2,220 \\
+        Latency measured on chip & 3 cycles & 6 cycles \\
+        Median round trip & 1.995 ms & 1.994 ms \\
+        Sustained, 45,000 frames & 1,136 /s & 1,136 /s \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      {\scriptsize Where the 1.995 ms go (parallel)\par}
+      \vspace{3pt}
+      \begin{tikzpicture}[x=3.0cm,y=1cm,font=\scriptsize]
+        \fill[seriesA] (0,0) rectangle (1.215,.7); \fill[hustgray!55] (1.215,0) rectangle (1.995,.7);
+        \node[white] at (.607,.35) {\textbf{1.215 ms}}; \node[white] at (1.605,.35) {\textbf{0.78 ms}};
+        \node[anchor=north,align=center,text=seriesA] at (.607,-.05) {UART wire\\14 bytes};
+        \node[anchor=north,align=center,text=hustgray] at (1.605,-.05) {USB adapter,\\operating system};
+        \draw[hustprimary,line width=1.2pt] (1.215,-.05) -- (1.215,1.0) node[above,align=center] {core: 0.00006 ms ($<$0.01 \%)};
+      \end{tikzpicture}
+      \medskip
+
+      \hustkey{The 8 errors are the errors of the trained model, not of the RTL.}
+    \end{column}
+  \end{columns}
+  \note{Hai core cho kết quả giống hệt nhau trên mạch. Shared ít LE hơn khoảng một nửa nhưng dùng bộ nhân nhúng. Fmax là của cả thiết kế ở góc slow 85 độ; yêu cầu là 50 MHz. Tốc độ hệ thống bằng nhau vì UART là nút thắt, không phải core. 2.220 yêu cầu gồm 30 mẫu test, 150 mẫu x 10 lần, 500 vector biên và ngẫu nhiên, cộng các khung hợp lệ sau khung lỗi và một loạt 150 khung.}
+\end{frame}
+
+% ------------------------------------------------------------------ 16
+\begin{frame}{Three measured bottlenecks lead to three changes}
+  \vspace{2pt}
+  \begin{tikzpicture}[x=.96cm,y=1cm,font=\scriptsize,
+      h/.style={font=\scriptsize\bfseries,text=hustgray},
+      a/.style={draw=hustgray!60,fill=hustlight,rounded corners=2pt,align=center,minimum height=1.35cm,text width=3.75cm,inner sep=3pt},
+      b/.style={a,draw=hustprimary,fill=hustprimary!7}, l/.style={-{Stealth},line width=1.1pt,draw=hustprimary}]
+    \node[h] at (2.15,5.35) {MEASURED ON THE STANDARD DESIGN}; \node[h] at (7.4,5.35) {CAUSE}; \node[h] at (12.65,5.35) {CHANGE};
+    \foreach \y/\p/\q/\r in {
+      4.35/{{\bfseries Accuracy}\\27/30; mean 93.73~\%\\over 200 splits}/{one-vs-rest training:\\the three scores are\\trained separately}/{{\bfseries LDA coefficients}\\same formula $w\cdot x+b$, new constants},
+      2.7/{{\bfseries Area and Fmax}\\core 1,502 of 2,193~LEs\\73 to 86 MHz}/{12 products of 16 bits, 36-bit comparisons in \sg{argmax3}}/{{\bfseries 8-bit score differences}\\8 products, 17 bits, \sg{decide3}},
+      1.05/{{\bfseries Throughput}\\1,136 samples/s; core could do 50 M/s}/{10-byte frame at 115,200 baud: wire limit 1,152 /s}/{{\bfseries 6-byte frame, 1.5 Mbaud}\\wire limit 25,000 /s}}{
+      \node[a] (p) at (2.15,\y) {\p}; \node[a] (q) at (7.4,\y) {\q}; \node[b] (r) at (12.65,\y) {\r};
+      \draw[l] (p) -- (q); \draw[l] (q) -- (r);}
+  \end{tikzpicture}
+  \note{Mỗi cải tiến trả lời một con số đo được. Câu có thể gặp: đề tài là SVM, sao dùng LDA? Bản standard là SVM đúng đề tài và đã chạy trên mạch. LDA là phần mở rộng: công thức điểm số vẫn là w.x + b nên phần cứng giữ nguyên dạng, chỉ thay hằng số.}
+\end{frame}
+
+% ------------------------------------------------------------------ 17
+\begin{frame}{LDA adds 3.9 points; 8 bits keep almost all of it}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=9.1cm,height=6.1cm,xmin=3.5,xmax=16.5,ymin=60,ymax=101,grid=major,grid style={hustgray!20},
+            font=\scriptsize,xtick={4,5,6,7,8,10,12,16},xlabel={Word length (bits)},ylabel={Mean held-out accuracy (\%)},
+            legend style={at={(0.97,0.06)},anchor=south east,draw=none,fill=white},legend cell align=left]
+          \addplot[seriesB,thick,mark=square*,mark size=1.6pt] coordinates {(4,81.45)(5,89.25)(6,94.62)(7,96.42)(8,97.63)(10,98.05)(12,98.10)(16,98.12)};
+          \addlegendentry{LDA (optimized)}
+          \addplot[seriesA,thick,mark=*,mark size=1.6pt] coordinates {(4,62.40)(5,80.68)(6,86.92)(7,91.90)(8,93.80)(10,93.92)(12,93.72)(16,93.73)};
+          \addlegendentry{one-vs-rest SVM (standard)}
+          \draw[hustprimary,dashed,thick] (axis cs:8,60) -- (axis cs:8,101);
+          \node[anchor=south west,text=hustprimary,font=\scriptsize\bfseries] at (axis cs:8.1,86.5) {8 bits: 97.63 \%};
+          \node[anchor=north,text=seriesA,font=\scriptsize\bfseries] at (axis cs:15.3,93.2) {93.73 \%};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \small
+      \begin{itemize}
+        \item Same 200 random 120/30 splits for both models
+        \item LDA is better in 137 splits, worse in 6
+        \item Below 8 bits the accuracy falls quickly
+        \item On the board: \hl{30/30} held-out, \hl{147/150} in total
+      \end{itemize}
+      \medskip
+      \hustkey{Only the constants change. The datapath still computes $w\cdot x+b$.}
+    \end{column}
+  \end{columns}
+  \note{Một lần chia 120/30 thì một mẫu đã là 3,3 điểm phần trăm, nên phải so trên 200 lần chia ngẫu nhiên, cùng lần chia cho cả hai mô hình. Độ chính xác được tính đúng như phần cứng ở từng độ rộng bit. LDA ở 16 bit là 98,12, ở 8 bit là 97,63, tức chỉ mất khoảng 0,5 điểm.}
+\end{frame}
+
+% ------------------------------------------------------------------ 18
+\begin{frame}{Optimized core: two differences replace three scores}
+  \dg[5.35cm]{diff_core}
+  \vspace{2pt}
+  \hustkey{The largest score depends only on differences: $s_0\!\ge\! s_1 \Leftrightarrow d_0\!\ge\! d_1$,\; $s_0\!\ge\! s_2 \Leftrightarrow d_0\!\ge\!0$,\; $s_1\!\ge\! s_2 \Leftrightarrow d_1\!\ge\!0$. 12 products become 8, three comparisons become one.}
+  \note{d0 = s0 - s2 = (W0 - W2).x + (B0 - B2). Trừ hệ số trước trong Python nên phần cứng chỉ còn 2 tổng. So với 0 chỉ cần nhìn bit dấu d[16]. Quy tắc hòa điểm giữ nguyên: ưu tiên lớp có chỉ số nhỏ. Đã so với argmax ba điểm số trên 200.775 vector, không lệch vector nào. Đổi lại, core không còn xuất ba điểm số riêng.}
+\end{frame}
+
+% ------------------------------------------------------------------ 19
+\begin{frame}{Before and after: 59 \% less logic, 18.8 times faster}
+  \scriptsize\renewcommand{\arraystretch}{1.13}
+  \begin{tabular}{@{}l r r >{\columncolor{hustprimary!9}}r r@{}}
+    \toprule
+    & Standard parallel & Standard shared & \textbf{Optimized parallel} & Optimized shared \\ \midrule
+    Latency / II (cycles) & 3 / 1 & 6 / 3 & 3 / 1 & 5 / 2 \\
+    Logic elements (whole design) & 2,193 & 1,070 & \hl{891} & 716 \\
+    Registers & 847 & 619 & \hl{478} & 446 \\
+    9-bit multiplier elements & 0 & 8 & 0 & 4 \\
+    Fmax, slow 85 °C (MHz) & 81.2 & 74.7 & \hl{114.9} & 140.9 \\
+    Dynamic power, all FPGA logic (estimate) & 18.1 mW & 11.7 mW & \hl{7.9 mW} & 7.6 mW \\ \midrule
+    Held-out / all samples correct & 27/30, 142/150 & 27/30, 142/150 & \hl{30/30, 147/150} & 30/30, 147/150 \\
+    Sustained throughput & 1,136 /s & 1,136 /s & \hl{21,354 /s} & not measured \\
+    Median round trip & 1.995 ms & 1.994 ms & \hl{0.996 ms} & not measured \\
+    Verified on & board & board & board & simulation, Quartus \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \hustkey{Same device, tool version and 50 MHz constraint. The three measured designs passed the same test sequence, with no wrong or missing answer in 45,000 frames each.}
+  \note{Cột tô màu là bản chính. Bản optimized shared mới kiểm bằng mô phỏng và Quartus, chưa đo trên mạch, nên không có số tốc độ. Fmax của các lần build khác nhau: standard parallel 73-86 MHz, optimized parallel 115-138 MHz, nên nói tăng khoảng 60 \%. Công suất là ước lượng của Quartus, không phải đo; công suất tĩnh khoảng 119 mW là của chip và không đổi.}
+\end{frame}
+
+% ------------------------------------------------------------------ 20
+\begin{frame}{Demonstration on the DE2i-150}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \href{run:group47_demo.mp4}{\includegraphics[width=\linewidth]{figures/demo_still.jpg}}
+
+      {\scriptsize\color{hustgray}Optimized design. Click the picture to play the 62 s video.}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}lll@{}}
+        \toprule
+        Time & HEX & Meaning \\ \midrule
+        0:12 & \sg{\textbf{P147}} & self-test, 150 samples \\
+        0:17 & \sg{\textbf{L-03}} & core latency, 3 cycles \\
+        0:28 & \sg{\textbf{P030}} & self-test, 30 held-out \\
+        0:45 & \sg{\textbf{C-0}} & setosa \\
+        0:51 & \sg{\textbf{C-1}} & versicolor \\
+        1:02 & \sg{\textbf{C-2}} & virginica \\ \bottomrule
+      \end{tabular}
+      \medskip
+
+      \hustkey{No PC is needed: samples, expected answers and counters are on the chip.}
+    \end{column}
+  \end{columns}
+  \note{Video là file group47\_demo.mp4, phải để cùng thư mục với file PDF. Nếu trình đọc PDF chặn liên kết thì mở thẳng file mp4.}
+\end{frame}
+
+% ------------------------------------------------------------------ 21
+\begin{frame}{Conclusions}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}\hustbig[seriesA]{0}{answers unlike the integer model,\\2,220 requests per design}\end{column}
+    \begin{column}{0.32\textwidth}\hustbig[seriesB]{$-$59 \%}{logic elements,\\2,193 to 891}\end{column}
+    \begin{column}{0.32\textwidth}\hustbig{$\times$18.8}{sustained throughput,\\1,136 to 21,354 samples/s}\end{column}
+  \end{columns}
+  \vspace{.45cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small\textbf{Done}
+      \begin{itemize}
+        \item Parallel and shared cores in Verilog-2001, one interface
+        \item Self-checking testbenches for every module, core and the complete design
+        \item Each change justified by a measurement
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small\textbf{Limits and next steps}
+      \begin{itemize}
+        \item Q4.4 saturates above 7.94 cm
+        \item Power is a tool estimate; measure it on the board
+        \item USB polling (1 ms) now limits the round trip: several samples per frame, or PCIe
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Chốt ba con số. Hạn chế nói thẳng: công suất chỉ là ước lượng, bản optimized shared chưa đo trên mạch, đầu vào 8 bit bão hòa ở 7,94 cm trong khi giá trị Iris lớn nhất là 7,9 cm.}
+\end{frame}
+
+% ------------------------------------------------------------------ 22
+\hustthankyou
+
+% ================================================================== backup
+\appendix
+\begin{frame}[noframenumbering]{Backup: targets and measured values}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+    \toprule
+        Specification & Target & Measured \\ \midrule
+        Result equals the integer model & 0 mismatch & \hl{0 mismatch} \\
+        Parallel core: latency / II & 3 / 1 cycles & \hl{3 / 1} \\
+        Shared core: latency / II & 6 / 3 cycles & \hl{6 / 3} \\
+        Multipliers in the shared core & 4 (18$\times$18) & \hl{4} \\
+        Timing at 50 MHz, setup slack & $\ge$ 0 ns & \hl{7.68 / 6.61 ns} \\
+        Labels changed by quantization & 0 of 150 & \hl{0} \\
+        UART baud-rate mismatch & $\pm$3 \% & \hl{passes} \\
+        Injected bugs found by testbenches & 100 \% & \hl{57 of 57} \\
+        Verilog-2001, latches & 0 & \hl{0} \\ \bottomrule
+  \end{tabular}
+  \hustsource{Slack: parallel / shared board design, slow 85 °C corner. Full list with the verification method: Tables 6 and 7 of the report.}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Backup: related work}
+  \scriptsize\renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{5.1cm}@{}}
+    \toprule
+    Work & Reported result & Used here \\ \midrule
+    Mansoori, Casu [1] & HLS dataflow SVM; MNIST 98.56 \% float, 98.55 \% fixed point & fixed point can keep the accuracy \\
+    Timmer et al. [2] & bearing faults, one-vs-one SVM: 409 LUTs, 1 DSP & small classifier with little hardware \\
+    Afentaki et al. [3] & hard-wired coefficients, 4 to 10 bits & constant multipliers, word-length sweep \\
+    Aakash5014 [4] & Iris, Q8.8, coefficient files & closest topic; no complete test records \\
+    cam-n [5] & linear SVM with one multiplier in sequence & serial end of the parallel/shared trade-off \\
+    AMD DPUCZDX8G [6] & INT8 accelerator IP, 512 to 4,096 operations/clock & check accuracy again after quantization \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \hustkey{Gap addressed: the same model, device and clock for the parallel and shared cores, with exact verification and board measurements.}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Backup: confusion matrices on the board, 150 samples}
+  \centering
+  \vspace{4pt}
+  \cm{Standard (both cores): 142/150}{seriesA}{0/0/50/45,0/1/0/6,0/2/0/6,1/0/0/6,1/1/45/40,1/2/5/18,2/0/0/6,2/1/3/14,2/2/47/42}\hspace{1.1cm}%
+  \cm{Optimized parallel: 147/150}{seriesB}{0/0/50/45,0/1/0/6,0/2/0/6,1/0/0/6,1/1/48/43,1/2/2/12,2/0/0/6,2/1/1/10,2/2/49/44}
+  \medskip
+
+  \hustkey{Rows are the true classes. Setosa is always separated; the errors are between versicolor and virginica and equal the errors of the trained model.}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Backup: optimized shared core, latency 5, II 2}
+  \dg{diff_shared_core}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Backup: effect of each change on the core alone}
+  \footnotesize
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Core with registered inputs and outputs & LEs & Registers & 9-bit mult. & Fmax (MHz) & Dyn. power (mW) \\ \midrule
+    Standard parallel, 16 bits, 3 scores & 1,739 & 700 & 0 & 88.2 & 8.92 \\
+    + 8-bit word length & 532 & 326 & 0 & 94.4 & 6.14 \\
+    + LDA coefficients & 629 & 356 & 0 & 99.9 & 4.37 \\
+    + score differences (optimized parallel) & \hl{385} & \hl{249} & 0 & \hl{142.6} & \hl{3.49} \\ \midrule
+    Optimized shared & 232 & 215 & 4 & 152.2 & 3.75 \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \hustkey{8 bits remove most of the logic (constant multipliers built from adders). LDA costs 18 \% because its weights have more non-zero bits. The differences remove 4 products and two wide comparisons.}
+  \hustsource{Quartus Prime 20.1.1, EP4CGX150DF31C7, 50 MHz constraint, slow 85 °C corner. Power is a vectorless tool estimate.}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Backup: throughput follows the wire limit}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \begin{tikzpicture}
+        \begin{loglogaxis}[width=9.1cm,height=6.0cm,xmin=95,xmax=1900,ymin=800,ymax=40000,grid=major,grid style={hustgray!20},font=\scriptsize,
+            xtick={115.2,230.4,460.8,921.6,1500},xticklabels={115.2,230.4,460.8,921.6,1500},xlabel={Baud rate (kbaud)},ylabel={Samples per second, burst of 150},
+            legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white},legend cell align=left]
+          \addplot[seriesB,thick,mark=square*,mark size=1.7pt] coordinates {(115.2,1895)(230.4,3704)(460.8,7388)(921.6,13816)(1500,19753)};
+          \addlegendentry{6-byte request, measured}
+          \addplot[seriesA,thick,mark=*,mark size=1.7pt] coordinates {(115.2,1133)(921.6,8748)};
+          \addlegendentry{10-byte request, measured}
+          \addplot[hustgray,dashed] coordinates {(115.2,1920)(1500,25000)};
+          \addlegendentry{wire limit = baud / (10 $\times$ bytes)}
+          \addplot[hustgray,dashed,forget plot] coordinates {(115.2,1152)(921.6,9216)};
+        \end{loglogaxis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \small
+      \begin{itemize}
+        \item 6 bytes instead of 10: limit $\times$1.67 at any baud rate
+        \item 1.5 Mbaud: 21,354 /s sustained over 45,000 frames
+        \item 921,600 baud: 13,634 /s sustained
+        \item Round trip stays near 1 ms: USB polling interval
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Backup: self-test controller}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering\adjustbox{max width=\linewidth}{\input{\figdir/fsm_bist.tex}}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item \sg{bist\_rom}: 150 words of 68 bits: 4 features, true label, expected label
+        \item \sg{correct} counts answers equal to the true label
+        \item \sg{mismatch} is set when an answer differs from the integer model; the display then shows \sg{E}
+        \item \sg{SW[5]} selects 150 or 30 samples
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[noframenumbering]{References}
+  \scriptsize
+  \begin{enumerate}
+    \item[{[1]}] M. A. Mansoori and M. R. Casu, ``HLS-based dataflow hardware architecture for Support Vector Machine in FPGA,'' in \emph{Proc. IEEE ISCAS}, 2022, pp. 41--45.
+    \item[{[2]}] J. Timmer, A. Elahi, P. Lehninger, and A. Jantsch, ``A Low-Resource Hardware Design for Bearing Fault Detection Using Support Vector Machines,'' \emph{IEEE Access}, vol. 14, pp. 31316--31326, 2026.
+    \item[{[3]}] F. Afentaki et al., ``Exploration of Low-Power Flexible Stress Monitoring Classifiers for Conformal Wearables,'' in \emph{Proc. IEEE/ACM ISLPED}, 2025.
+    \item[{[4]}] Aakash5014, ``svm-accelerator-on-fpga,'' GitHub repository.
+    \item[{[5]}] cam-n, ``human-detection-hog-svm,'' GitHub repository.
+    \item[{[6]}] AMD, \emph{DPUCZDX8G for Zynq UltraScale+ MPSoCs Product Guide}, PG338 v4.1, 2023.
+    \item[{[7]}] Terasic, \emph{DE2i-150 FPGA System User Manual}, 21 April 2016.
+    \item[{[8]}] R. A. Fisher, ``The use of multiple measurements in taxonomic problems,'' \emph{Annals of Eugenics}, vol. 7, no. 2, pp. 179--188, 1936.
+    \item[{[9]}] scikit-learn developers, ``LinearSVC'' and ``LinearDiscriminantAnalysis,'' scikit-learn 1.9.1 documentation.
+  \end{enumerate}
+\end{frame}
+\end{document}

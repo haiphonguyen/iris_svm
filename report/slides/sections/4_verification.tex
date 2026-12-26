@@ -1,0 +1,110 @@
+\sect{4}
+
+\begin{frame}{Verification flow}
+  \vspace{4pt}
+  \dg[4.2cm]{verification_flow}
+  \medskip
+  \note{Mô hình vàng là một chương trình Python tính bằng số nguyên, đúng độ rộng bit của mạch. Vì mạch không làm tròn nên kết quả phải trùng tuyệt đối, không cần ngưỡng sai số. Mũi tên đỏ: script cố ý làm sai một dòng RTL để chắc rằng testbench phát hiện được lỗi.}
+\end{frame}
+
+\begin{frame}{Unit testbench: \sg{\textbf{uart\_rx}}}
+  \dg[6.3cm]{tb_unit}
+  \note{Lấy bộ nhận UART làm ví dụ, các module khác cùng khuôn: task tạo kích thích, FIFO giữ giá trị mong đợi, monitor so sánh ở cạnh lên, cuối cùng in PASS hoặc FAIL kèm số ca. Testbench lái chân rx theo thời gian thực, không theo clock, giống như máy tính thật. Ca đường dây giữ ở 0 suốt 30 bit từng cho thấy phải bắt cạnh xuống chứ không bắt mức thấp, nếu không mạch sẽ báo lỗi liên tục.}
+\end{frame}
+
+\begin{frame}{Testbench results}
+  \tb
+  \begin{columns}[T]
+    \begin{column}{0.485\textwidth}
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}rl@{}}
+        \toprule
+        Arithmetic and cores & Checks & Measured \\ \midrule
+        \sg{mul\_unit}: 4 bits all cases, 16 bits & 2,309 & latency 1 \\
+        \sg{adder\_tree4}: with worst case & 4,026 & latency 1 \\
+        \sg{argmax3}: all tie patterns & 11,059 & latency 1 \\
+        \sg{coef\_rom}: 3 formats & 63 & \\
+        \sg{class\_score}: 3 formats & 771 & latency 2 \\
+        \sg{controller}: overlap on and off & 2,784 & \\ \midrule
+        Parallel core: 3 formats & 6,735 & \hl{latency 3, II 1} \\
+        Shared core: 3 formats & 6,747 & \hl{latency 6, II 3} \\
+        Shared core without overlap & 2,253 & latency 6, II 4 \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.3cm}r@{}}
+        \toprule
+        Interfaces, control and system & Checks \\ \midrule
+        \sg{sync\_2ff}, \sg{reset\_sync} & 383 \\
+        \sg{key\_press}: with and without filter & 77 \\
+        \sg{uart\_tx} & 147,615 \\
+        \sg{uart\_rx}: $\pm$3 \% baud, glitch, break & 73 \\
+        \sg{frame\_parser}: checksum, timeout & 97 \\
+        \sg{resp\_sender}, \sg{infer\_ctrl}, \sg{bist\_ctrl} & 452 \\
+        \sg{demo\_rom}, \sg{bist\_rom} & 1,168 \\
+        \sg{bin2dec}, \sg{hex7seg}: all inputs & 800 \\ \midrule
+        Board design, both cores & 4,312 \\ \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \medskip
+  \hustkey{Standard: 191,724 checks. Optimized: 161,498 checks. \textbf{0 errors}}
+  \note{Số kiểm tra của uart\_tx lớn vì so đường truyền ở từng chu kỳ clock. Các core chạy cả ba định dạng Q4.4, Q4.8, Q4.12 bằng cách đổi một tham số. Mỗi testbench tự in PASS hoặc FAIL kèm số ca đã kiểm, chạy riêng được bằng file .do trong ModelSim.}
+\end{frame}
+
+\begin{frame}{Core testbench}
+  \dg{tb_core}
+  \note{Đầu vào đổi ở cạnh xuống, monitor lấy mẫu ở cạnh lên nên không bị race. Mỗi khi valid\_in và ready\_in cùng bằng 1, monitor đẩy chỉ số mẫu và số chu kỳ vào FIFO; khi valid\_out = 1 thì lấy phần tử cũ nhất ra so. Kết quả mong đợi đến từ mô hình Python, không tính lại trong Verilog. Đổi kiến trúc bằng -GARCH=1 -GEXP\_LAT=6 -GEXP\_II=3. Sáu bài: reset, liên tục, ngắt quãng, reset giữa chừng, phục hồi, nghỉ.}
+\end{frame}
+
+\begin{frame}{Test phases}
+  \dg[6.3cm]{tb_phases}
+  \note{Testbench core chạy 6 pha. T2 đo latency và II: bản parallel phải đúng 3 và 1, bản shared đúng 6 và 3. T3 chèn khoảng trống ngẫu nhiên để thử bắt tay valid/ready. T4 reset giữa chừng rồi T5 kiểm tra mạch chạy lại được. Testbench top chỉ chạm vào chân board: nhấn nút, gạt công tắc, gửi UART và đọc LED 7 đoạn. P142 nghĩa là đúng 142 trên 150 mẫu, P027 là 27 trên 30 mẫu, với bản chuẩn.}
+\end{frame}
+
+\begin{frame}{System testbench}
+  \dg{tb_top}
+  \note{Testbench đóng vai cả PC và người dùng: gửi khung qua UART\_RXD, bấm KEY, gạt SW, đọc UART\_TXD, HEX, LED. Đầu dò white-box đọc dut.core\_valid, dut.core\_ready, dut.cx0..cx3 vì chỉ nhìn nhãn thì không thấy lỗi nối nhầm đặc trưng: nối nhầm x1 vào x0 ở chế độ stand-alone vẫn ra đúng nhãn cả 8 mẫu. UART chạy 16 chu kỳ mỗi bit để mô phỏng nhanh; tốc độ 115200 kiểm ở testbench riêng của UART.}
+\end{frame}
+
+\begin{frame}{System simulation}
+  \centerline{\includegraphics[width=.80\linewidth]{figures/wave_pc_frame.pdf}}
+  \vspace{1pt}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \scriptsize\renewcommand{\arraystretch}{1.08}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Testbenches & Runs & Checks \\ \midrule
+        Standard: modules and cores & 33 & 187,412 \\
+        Standard: complete design & 2 & 4,312 \\
+        Optimized: modules and cores & 6 & 74,522 \\
+        Optimized: complete design & 4 & 86,976 \\ \midrule
+        \textbf{Total, 0 errors} & \textbf{45} & \textbf{353,222} \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \scriptsize
+      \hustkey{10 bytes in, one core handshake, 4 bytes out}
+    \end{column}
+  \end{columns}
+  \note{Hình là sóng mô phỏng thật của de2i150\_top: khung 10 byte vào, core bắt tay một chu kỳ, 4 byte trả lời ra. Mỗi module RTL tính toán và giao tiếp đều có testbench tự kiểm tra. Ví dụ lỗi cố ý: đổi >= thành > trong argmax3 thì ca hòa điểm báo FAIL; bỏ mở rộng dấu thì adder\_tree4 báo FAIL 991 trên 4.026 kiểm tra.}
+\end{frame}
+
+\begin{frame}{Mutation test}
+  \scriptsize\renewcommand{\arraystretch}{1.32}
+  \begin{tabular}{@{}llllr@{}}
+    \toprule
+    Module & Correct RTL & Injected bug & Consequence & Failing checks \\ \midrule
+    \sg{argmax3} & \sg{s0 >= s1} & \sg{s0 > s1} & a tie goes to class 1 & \hl{33} of 11,059 \\
+    \sg{adder\_tree4} & \sg{\{EXT\_W\{p0[PROD\_W-1]\}\}} & \sg{\{EXT\_W\{1'b0\}\}} & negative products become positive & \hl{991} of 4,026 \\
+    \sg{iris\_svm\_shared} & \sg{.bias(m\_bias)} & \sg{.bias(bias)} & bias of the wrong class & \hl{1,852} of 2,249 \\
+    \sg{controller} & \sg{OVERLAP != 0} & \sg{OVERLAP == 2} & correct classes, but II = 4 & \hl{2} of 2,253 \\
+    \sg{uart\_rx} & \sg{if (rx\_prev \&\& !rx)} & \sg{if (!rx)} & false start on a low line & \hl{2} of 73 \\
+    \sg{frame\_parser} & \sg{if (byte\_in == chk)} & \sg{if (1'b1)} & bad frames are accepted & \hl{19} of 97 \\
+    \sg{de2i150\_top} & \sg{.demo\_x0(rom\_x0)} & \sg{.demo\_x0(rom\_x1)} & same classes, wrong feature & \hl{8} of 2,156 \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \hustkey{\textbf{57 of 57} injected bugs caught}
+  \note{Testbench lúc nào cũng PASS thì chưa chứng minh được gì, nên nhóm cố ý sửa sai một dòng RTL, chạy lại và chờ FAIL. Dòng controller: kết quả vẫn đúng, chỉ chậm hơn, nên chỉ phép kiểm tra II bắt được. Dòng cuối: cả 8 mẫu trong ROM vẫn ra đúng lớp dù nối nhầm đặc trưng, nên nếu chỉ nhìn nhãn thì sẽ bỏ sót.}
+\end{frame}

@@ -1,0 +1,126 @@
+\sect{5}
+
+\begin{frame}{Board test}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \footnotesize
+      \textbf{Test sequence}
+      \begin{enumerate}
+        \item 30 held-out samples
+        \item 150 samples $\times$ 10
+        \item 500 synthetic vectors
+        \item 40 malformed frames
+        \item burst of 150 frames
+        \item 1,500 round-trip measurements
+        \item \hl{45,000 frames} without a pause
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \footnotesize
+      \textbf{Malformed frames}\smallskip
+
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.45cm}r@{\hspace{2mm}}r@{\hspace{2mm}}r@{}}
+        \toprule
+        Disturbance & Trials & Answers & Next OK \\ \midrule
+        checksum error & 20 & \hl{0} & 20/20 \\
+        frame cut short & 10 & \hl{0} & 10/10 \\
+        random bytes & 10 & \hl{0} & 10/10 \\ \bottomrule
+      \end{tabular}
+      \medskip
+
+      \hustkey{Pass: class \textbf{and} latency byte match}
+    \end{column}
+  \end{columns}
+  \note{Mỗi thiết kế nạp lên board đều chạy đúng chuỗi kiểm tra này bằng một script. 500 vector ngoài tập dữ liệu dùng để thử các tích rất lớn mà mẫu hoa thật không tạo ra. Bước 1 đến 5 có 2.220 khung hợp lệ được so nhãn với mô hình số nguyên.}
+\end{frame}
+
+\begin{frame}{Resource usage}
+  \begin{tikzpicture}
+    \begin{axis}[width=14.6cm,height=3.5cm,xbar stacked,bar width=.62cm,xmin=0,xmax=2300,enlarge y limits=.55,
+        symbolic y coords={Shared,Parallel},ytick=data,font=\scriptsize,xlabel={Logic elements of the standard board design},
+        axis x line*=bottom,axis y line*=left,legend style={at={(.5,1.28)},anchor=north,draw=none,legend columns=5,font=\scriptsize,/tikz/every even column/.append style={column sep=6pt}},
+        nodes near coords,every node near coord/.style={font=\scriptsize\bfseries,text=white}]
+      \addplot[fill=hustprimary,draw=white] coordinates {(377,Shared) (1502,Parallel)};
+      \addplot[fill=seriesA,draw=white] coordinates {(322,Shared) (324,Parallel)};
+      \addplot[fill=seriesC,draw=white] coordinates {(127,Shared) (126,Parallel)};
+      \addplot[fill=hustaccent!90!black,draw=white] coordinates {(120,Shared) (121,Parallel)};
+      \addplot[fill=hustgray,draw=white] coordinates {(137,Shared) (136,Parallel)};
+      \legend{classifier core,UART and frames,inference controller,self-test,{keys, displays, other}}
+    \end{axis}
+  \end{tikzpicture}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Parallel: \hl{0 multipliers}, constant weights
+        \item Shared: \hl{4 multipliers} 18$\times$18
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Critical path: \sg{argmax3}, 36 bits
+        \item Setup slack at 50 MHz: 7.68 / 6.61 ns
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \hustsource{Quartus Fitter report, by entity.}
+  \note{Phần ngoài core của hai bản gần như bằng nhau, vì chỉ đổi core. Câu hay hỏi: core parallel có 12 phép nhân sao báo 0 bộ nhân? Vì trọng số là hằng số, Quartus thay phép nhân bằng dịch và cộng trong LE. Tổng các khối là 2.209 và 1.083, lớn hơn tổng cả chip (2.193 và 1.070) vì Fitter gộp logic qua ranh giới module. Đường tới hạn nằm ở phép so sánh 36 bit, đây là gợi ý cho phần tối ưu.}
+\end{frame}
+
+\begin{frame}{Standard design results}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \scriptsize\renewcommand{\arraystretch}{1.12}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Quartus 20.1.1 / DE2i-150 & Parallel & Shared \\ \midrule
+        Logic elements & 2,193 & \hl{1,070} \\
+        Registers & 847 & 619 \\
+        9-bit multiplier elements & \hl{0} & 8 \\
+        Fmax (slow, 85 °C) & 81.2 MHz & 74.7 MHz \\ \midrule
+        Held-out samples correct & 27/30 & 27/30 \\
+        All samples correct & 142/150 & 142/150 \\
+        Answers unlike the integer model & \hl{0} of 2,220 & \hl{0} of 2,220 \\
+        Latency measured on chip & 3 cycles & 6 cycles \\
+        Median round trip & 1.995 ms & 1.994 ms \\
+        Sustained, 45,000 frames & 1,136 /s & 1,136 /s \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      {\scriptsize Round trip: 1.995 ms (parallel)\par}
+      \vspace{3pt}
+      \begin{tikzpicture}[x=3.0cm,y=1cm,font=\scriptsize]
+        \fill[seriesA] (0,0) rectangle (1.215,.7); \fill[hustgray!55] (1.215,0) rectangle (1.995,.7);
+        \node[white] at (.607,.35) {\textbf{1.215 ms}}; \node[white] at (1.605,.35) {\textbf{0.78 ms}};
+        \node[anchor=north,align=center,text=seriesA] at (.607,-.05) {UART wire\\14 bytes};
+        \node[anchor=north,align=center,text=hustgray] at (1.605,-.05) {USB adapter,\\operating system};
+        \draw[hustprimary,line width=1.2pt] (1.215,-.05) -- (1.215,1.0) node[above,align=center] {core: 0.00006 ms ($<$0.01 \%)};
+      \end{tikzpicture}
+      \medskip
+
+      \hustkey{8 wrong labels, the same as the trained model}
+    \end{column}
+  \end{columns}
+  \note{Hai core cho kết quả giống hệt nhau trên mạch. Shared ít LE hơn khoảng một nửa nhưng dùng bộ nhân nhúng. Fmax là của cả thiết kế ở góc slow 85 độ; yêu cầu là 50 MHz. Tốc độ hệ thống bằng nhau vì UART là nút thắt, không phải core. 2.220 yêu cầu gồm 30 mẫu test, 150 mẫu x 10 lần, 500 vector biên và ngẫu nhiên, cộng các khung hợp lệ sau khung lỗi và một loạt 150 khung.}
+\end{frame}
+
+\begin{frame}{Specification check}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+    \toprule
+        Specification & Target & Measured \\ \midrule
+        Result equals the integer model & 0 mismatch & \hl{0 mismatch} \\
+        Parallel core: latency / II & 3 / 1 cycles & \hl{3 / 1} \\
+        Shared core: latency / II & 6 / 3 cycles & \hl{6 / 3} \\
+        Multipliers in the shared core & 4 (18$\times$18) & \hl{4} \\
+        Timing at 50 MHz, setup slack & $\ge$ 0 ns & \hl{7.68 / 6.61 ns} \\
+        Labels changed by quantization & 0 of 150 & \hl{0} \\
+        UART baud-rate mismatch & $\pm$3 \% & \hl{passes} \\
+        Injected bugs found by testbenches & 100 \% & \hl{57 of 57} \\
+        Verilog-2001, latches & 0 & \hl{0} \\ \bottomrule
+  \end{tabular}
+  \hustsource{Slack: parallel / shared, slow 85 °C corner.}
+  \note{Đối chiếu lại với bảng yêu cầu ở phần 2: mọi chỉ tiêu đều đạt. Slack 7,68 ns là của bản parallel, 6,61 ns là của bản shared, chu kỳ clock là 20 ns.}
+\end{frame}

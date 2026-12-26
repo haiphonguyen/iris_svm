@@ -1,0 +1,21 @@
+% sync_2ff.v, reset_sync.v and key_press.v
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{ff/.style={store,minimum width=.95cm,minimum height=1.0cm,rounded corners=0pt}, g/.style={font=\dgfont\ttfamily\bfseries,anchor=north west}}
+  \newcommand{\ckl}[1]{\draw[line width=.4pt] ([xshift=-.11cm]#1.south) -- ([yshift=.16cm]#1.south) -- ([xshift=.11cm]#1.south);}
+  \draw[group] (0,2.75) rectangle (6.9,5.45); \node[g] at (.05,5.42) {sync\_2ff: \normalfont\dgfont SW and UART\_RXD};
+  \node[ff] (a) at (2.75,4.0) {\sg{meta}}; \node[ff] (b) at (4.75,4.0) {\sg{q}}; \ckl{a} \ckl{b}
+  \draw[wire] (.75,4.0) node[sig,above right,xshift=-12pt]{d\_async} -- (a); \draw[wire] (a) -- (b); \draw[wire] (b) -- ++(1.6,0) node[sig,above left]{safe level};
+  \node[note] at (3.75,3.05) {one full cycle for a metastable \sg{meta} to settle};
+  \begin{scope}[xshift=7.7cm]
+    \draw[group] (0,2.75) rectangle (6.9,5.45); \node[g] at (.05,5.42) {reset\_sync: \normalfont\dgfont KEY[0]};
+    \node[ff] (c) at (2.75,4.15) {\sg{ff[0]}}; \node[ff] (d) at (4.75,4.15) {\sg{ff[1]}}; \ckl{c} \ckl{d}
+    \draw[wire] (1.4,4.15) node[sig,left]{1'b1} -- (c); \draw[wire] (c) -- (d); \draw[wire] (d) -- ++(1.5,0) node[sig,above left]{rst\_n};
+    \draw[wire] (.75,3.28) node[sig,above right,xshift=-12pt]{KEY[0]} -| ([xshift=.3cm]c.south); \draw[wire] (.75,3.28) -| ([xshift=.3cm]d.south); \joint{(3.05,3.28)}
+    \node[note] at (3.45,2.95) {clears at once, releases after two clock edges};
+  \end{scope}
+  \draw[group] (0,-.1) rectangle (14.6,2.35); \node[g] at (.05,2.32) {key\_press: \normalfont\dgfont KEY[1], one pulse per press};
+  \node[store,minimum width=1.4cm,minimum height=.8cm] (s) at (2.5,1.1) {\sg{sync\_2ff}}; \node[arith,minimum width=1.8cm,minimum height=.8cm] (n) at (5.0,1.1) {\sg{key\_n !=}\\\sg{key\_stable}};
+  \node[store,minimum width=2.1cm,minimum height=.8cm] (t) at (7.75,1.1) {\sg{cnt} counts\\while different}; \node[store,minimum width=1.7cm,minimum height=.8cm] (k) at (11.5,1.1) {\sg{key\_stable}};
+  \draw[wire] (.75,1.1) node[sig,above right,xshift=-12pt]{KEY[1]} -- (s); \draw[wire] (s) -- node[sig,above]{key\_n} (n); \draw[wire] (n) -- (t); \draw[wire] (t) -- node[trl,above]{\sg{>= DEBOUNCE}} (k); \draw[wire] (k) -- ++(2.2,0) node[sig,above left]{press};
+  \draw[wire] (k.south) -- ++(0,-.35) -| (n.south); 
+\end{tikzpicture}
