@@ -68,3 +68,7 @@
 .ptl th, .ptl td { text-align: center !important; white-space: nowrap; font-size: 13px; padding: 4px 6px !important; min-width: 46px; } .ptl tbody th { text-align: left !important; } .ptl th button { font: inherit; border: 0; background: none; width: 100%; min-height: 28px; cursor: pointer; color: inherit; } .ptl .now { box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent); } .ptl thead .now { background: var(--accent); color: #fff; }
 .pbytes { display: flex; flex-wrap: wrap; gap: 6px; } .pbyte { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 58px; text-align: center; background: var(--bg); } .pbyte b { display: block; font-family: var(--mono); font-size: 17px; } .pbyte small { color: var(--muted); font-size: 12px; } .pbyte.h { background: #edf7f7; border-color: var(--accent); } .pbyte.c { background: #f1ebfb; border-color: var(--c-imu); } .pbyte.bad { background: var(--errbg); border-color: #a12622; }
 .seg { fill: #e6e9ef; } .seg.on { fill: #d3321f; }
+
+/* Long single pages: their own headings in the left column, no second table of contents on the right */
+.layout.solo .toc { display: none; } .layout.solo .article { max-width: 940px; } .sidenav a.sub { padding-left: 22px; color: var(--muted); font-size: 13.5px; } .sidenav a.sub[aria-current] { color: var(--accent); }
+@media (min-width: 901px) { .layout.solo { grid-template-columns: 270px minmax(0, 1fr); } }
