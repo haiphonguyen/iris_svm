@@ -17,14 +17,14 @@ function build(sim, sc) {
 
   // env: Map name -> value | {parts,base}; in seq blocks a read sees the old value (the net) unless the name was assigned with = before
   const rdNet = (s) => ref(s.path, s.w);
-  function ex(e, s, env) {
+  function ex(e, s, env) { e = sim.nd(e, s);
     if (e.k === 'par') return ex(e.e, s, env); const k = e.k === 'id' || e.k === 'sysf' ? null : isK(e, s); if (k) return konst(kTxt(k), k.w);
     switch (e.k) {
       case 'num': return konst(kTxt(e), e.w);
       case 'id': { const q = pathName(e, s); if (q.kind === 'param') return konst(q.local || true ? kTxt(q.v) : e.path[0].n, q.v.w); return cur(q, env); }
       case 'sel': { const m = sim.memOf(e.e, s); if (m) return op('mem', 'đọc ' + m.name, [ex(e.i, s, env)], m.w, { names: ['địa chỉ'], sig: m.path }); const b = ex(e.e, s, env), i = isK(e.i, s); if (i) { const bp = sim.base(e.e, s).pos(Number(i.s ? BigInt.asIntN(i.w, i.a) : i.a)); return op('slice', `[${i.s ? BigInt.asIntN(i.w, i.a) : i.a}]`, [b], 1, { lo: bp }); } return op('box', 'chọn bit', [b, ex(e.i, s, env)], 1, { names: ['', 'vị trí'] }); }
       case 'part': { const b = ex(e.e, s, env); if (e.mode === ':') { const hi = sim.kint(e.m, s), lo = sim.kint(e.l, s); if (e.e.k === 'id' && Math.abs(hi - lo) + 1 === sim.look(e.e, s).w) return b; return op('slice', `[${hi}:${lo}]`, [b], Math.abs(hi - lo) + 1, { lo: sim.partPos(e, sim.base(e.e, s), s).lo }); } const w = sim.kint(e.l, s); return op('box', `chọn ${w} bit`, [b, ex(e.m, s, env)], w, { names: ['', 'vị trí'] }); }
-      case 'concat': return op('concat', '{ }', e.l.map(x => ex(x, s, env)), width(e, s));
+      case 'concat': return op('concat', '{ }', e.l.filter(x => !sim.zrep(x, s)).map(x => ex(x, s, env)), width(e, s));
       case 'repl': return op('concat', `{${sim.kint(e.n, s)}{ }}`, [ex(e.e, s, env)], width(e, s));
       case 'un': { const a = ex(e.e, s, env), w = width(e, s); if (e.op === '+') return a; if (e.op === '-') return op('arith', '−', [a], w); if (e.op === '~' || e.op === '!') return op('gate', width(e.e, s) > 1 && e.op === '!' ? 'NOR' : 'NOT', [a], w); return op('gate', { '&': 'AND', '|': 'OR', '^': 'XOR', '~&': 'NAND', '~|': 'NOR', '~^': 'XNOR' }[e.op], [a], 1, { reduce: width(e.e, s) }); }
       case 'bin': { const l = ex(e.l, s, env), r = ex(e.r, s, env), w = width(e, s); const G = { '&': 'AND', '|': 'OR', '^': 'XOR', '~^': 'XNOR', '&&': 'AND', '||': 'OR' }[e.op]; if (G) { const nn = flat(G, e.op, l).concat(flat(G, e.op, r)); return op('gate', G, nn.length <= 6 ? nn : [l, r], w); } if (['==', '!=', '<', '<=', '>', '>=', '===', '!=='].includes(e.op)) return op('cmp', { '==': '=', '===': '=', '!=': '≠', '!==': '≠', '<=': '≤', '>=': '≥' }[e.op] || e.op, [l, r], 1); return op('arith', { '*': '×', '-': '−' }[e.op] || e.op, [l, r], w); }
@@ -39,7 +39,7 @@ function build(sim, sc) {
   const mux = (c, a, b, w) => K(a) === K(b) ? a : c.n && c.n.t === 'gate' && c.n.label === 'NOT' && !c.n.reduce && c.w === 1 ? mux(c.n.ins[0].v, b, a, w) : op('mux', 'MUX', [a, b, c], w, { names: ['1', '0', ''], sel: 2 });
   const cur = (q, env) => { const v = env && env.m.get(q.path); if (!v || (env.seq && !env.blk.has(q.path))) return rdNet(q); return whole(v, q); };
   const whole = (v, q) => { if (!v.parts) return v; const ps = v.parts.slice().sort((x, y) => y.lo - x.lo); const l = []; let p = q.w; for (const x of ps) { if (x.lo + x.w < p) l.push(op('slice', `[${p - 1}:${x.lo + x.w}]`, [v.base], p - x.lo - x.w)); l.push(x.v); p = x.lo; } if (p > 0) l.push(op('slice', `[${p - 1}:0]`, [v.base], p)); return l.length === 1 ? l[0] : op('concat', '{ }', l, q.w); };
-  function put(e, val, s, env, w) {
+  function put(e, val, s, env, w) { e = sim.nd(e, s);
     if (e.k === 'concat') { let p = e.l.reduce((n, x) => n + width(x, s), 0); const tot = p; for (const x of e.l) { const k = width(x, s); p -= k; put(x, tot === k ? val : op('slice', k === 1 ? `[${p}]` : `[${p + k - 1}:${p}]`, [val], k, { lo: p }), s, env, k); } return; }
     if (e.k === 'id') { env.m.set(sim.look(e, s).path, val); env.sig.set(sim.look(e, s).path, sim.look(e, s)); return; }
     if (e.k === 'sel' && sim.memOf(e.e, s)) { const m = sim.memOf(e.e, s); env.sig.set(m.path, m); (env.mem = env.mem || []).push({ m, a: ex(e.i, s, env), d: val, en: env.guard.slice() }); return; }

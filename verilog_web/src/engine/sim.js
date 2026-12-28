@@ -103,7 +103,7 @@ class Sim {
     if (old) { if (old instanceof Sig && !!old.dir !== !!it.dir && !old.merged) { s = old; s.merged = true; if (it.range && s.w !== w && (it.range && (s.hasR || !it.dir))) { if (s.hasR) this.err(`'${it.name}' được khai báo hai lần với độ rộng khác nhau (${s.w} bit và ${w} bit).`, it); } if (it.range) { s.w = w; s.msb = msb; s.lsb = lsb; } if (it.dir) s.dir = it.dir; if (signed) s.s = true; if (['reg', 'integer'].includes(type)) { s.type = type; s.net = false; } s.a = s.net ? 0n : mask(s.w); s.b = mask(s.w); if (s.dir === 'input' && !s.net) this.err(`Cổng input '${it.name}' không được là reg: giá trị của nó do bên ngoài đưa vào.`, it); }
       else this.err(`'${it.name}' đã được khai báo ở dòng ${old.line || '?'}.`, it); }
     else { s = new Sig(it.name, type, w, msb, lsb, signed); s.line = it.line; s.file = it.file; s.hasR = !!it.range; s.dir = it.dir || ''; if (s.dir === 'input' && !s.net) this.err(`Cổng input '${it.name}' không được là reg: giá trị của nó do bên ngoài đưa vào.`, it); if (s.dir === 'inout' && !s.net) this.err(`Cổng inout '${it.name}' phải là wire.`, it); s.path = sc.path + '.' + it.name; s.scope = sc; sc.syms.set(it.name, s); if (type !== 'event') this.sigs.push(s); if (type === 'supply1') { s.a = mask(w); s.b = 0n; s.konst = true; } if (type === 'supply0') { s.a = 0n; s.b = 0n; s.konst = true; } }
-    if (it.dims && it.dims.length) { if (it.dims.length > 1) this.err('Trang này chỉ hỗ trợ mảng một chiều: reg [7:0] mem [0:255].', it); if (s.net) { /* arrays of nets are rare but legal */ } const [lo, hi] = this.rng(it.dims[0], sc); s.lo = Math.min(lo, hi); s.hi = Math.max(lo, hi); s.desc = lo > hi; const n = s.hi - s.lo + 1; if (n > 1 << 20) this.err(`Mảng '${it.name}' có ${n} ô, quá lớn.`, it); s.mem = Array.from({ length: n }, () => s.net ? zs(s.w) : xs(s.w)); }
+    if (it.dims && it.dims.length) { if (it.dims.length > 1) s.dims = it.dims.map(d => { const [a, b] = this.rng(d, sc); return [Math.min(a, b), Math.max(a, b)]; }); /* several dimensions are stored as one long array, see nd() */ const [lo, hi] = s.dims ? [0, s.dims.reduce((p, [a, b]) => p * (b - a + 1), 1) - 1] : this.rng(it.dims[0], sc); s.lo = Math.min(lo, hi); s.hi = Math.max(lo, hi); s.desc = lo > hi; const n = s.hi - s.lo + 1; if (n > 1 << 20) this.err(`Mảng '${it.name}' có ${n} ô, quá lớn.`, it); s.mem = Array.from({ length: n }, () => s.net ? zs(s.w) : xs(s.w)); }
     if (it.assign) this.defer.push(() => this.contAssign({ lhs: { k: 'id', path: [{ n: it.name }], line: it.line, file: it.file }, rhs: it.assign, delay: it.delay, line: it.line, file: it.file }, sc));
     else if (it.init) { if (s.net) this.err(`'${it.name}' là wire nên không có giá trị khởi tạo kiểu này.`, it); this.defer.push(() => { const e = this.cx(it.init, sc, s.w, true); const st = this.setter(s); this.act.push(() => { if (s.real) s.r = this.cr(it.init, sc)(); else { const v = e.ev(); st(v.a, v.b); if (!s.real) s.init0 = [s.a, s.b]; } }); }); }
   }
@@ -157,13 +157,13 @@ class Sim {
   kint(e, sc) { const v = this.konst(e, sc); if (v.real) return Math.round(v.r); if (v.b) this.err('Hằng số này có giá trị x hoặc z.', e); return Number(v.s ? toSigned(v.a, v.w) : v.a); }
 
   // ---- expression types
-  type(e, sc) {
+  type(e, sc) { e = this.nd(e, sc);
     switch (e.k) {
       case 'num': return { w: e.w, s: e.s }; case 'real': return { w: 64, s: true, real: true }; case 'str': return { w: Math.max(8, e.v.length * 8), s: false }; case 'par': return this.type(e.e, sc);
       case 'id': { const s = this.look(e, sc); if (s.kind === 'param') return { w: s.v.w, s: s.v.s, real: s.v.real }; if (!(s instanceof Sig)) this.err(`'${e.path[0].n}' là ${s.kind === 'func' ? 'function: phải gọi kèm đối số trong ngoặc' : 'task, không có giá trị'}.`, e); if (s.mem) this.err(`'${s.name}' là mảng bộ nhớ: phải chỉ rõ ô nào, ví dụ ${s.name}[i].`, e); if (s.type === 'event') this.err(`'${s.name}' là event, không có giá trị.`, e); return { w: s.w, s: s.s, real: s.real }; }
       case 'sel': { const m = this.memOf(e.e, sc); if (m) return { w: m.w, s: m.s }; const t = this.type(e.e, sc); if (t.real) this.err('Không lấy bit của số thực được.', e); return { w: 1, s: false }; }
       case 'part': { if (e.mode === ':') { const a = this.kint(e.m, sc), b = this.kint(e.l, sc); return { w: Math.abs(a - b) + 1, s: false }; } const w = this.kint(e.l, sc); if (w < 1) this.err('Số bit của đoạn phải lớn hơn 0.', e); return { w, s: false }; }
-      case 'concat': { let w = 0; for (const x of e.l) { if (x.k === 'num' && !x.sized) this.err(`Trong phép ghép { }, số ${x.txt} phải có độ rộng rõ ràng, ví dụ 1'b0.`, x); w += this.type(x, sc).w; } return { w, s: false }; }
+      case 'concat': { let w = 0; for (const x of e.l) { if (x.k === 'num' && !x.sized) this.err(`Trong phép ghép { }, số ${x.txt} phải có độ rộng rõ ràng, ví dụ 1'b0.`, x); if (this.zrep(x, sc)) continue; w += this.type(x, sc).w; } if (!w) this.err('Phép ghép { } này rộng 0 bit.', e); return { w, s: false }; }
       case 'repl': { const n = this.kint(e.n, sc); if (n < 1) this.err('Số lần lặp trong {n{...}} phải lớn hơn 0.', e); return { w: n * this.type(e.e, sc).w, s: false }; }
       case 'un': { if (['+', '-', '~'].includes(e.op)) return this.type(e.e, sc); return { w: 1, s: false }; }
       case 'bin': { const o = e.op; if (['==', '!=', '===', '!==', '<', '<=', '>', '>=', '&&', '||'].includes(o)) return { w: 1, s: false }; const l = this.type(e.l, sc); if (['<<', '>>', '<<<', '>>>'].includes(o)) return l; const r = this.type(e.r, sc); if (o === '**') return l.real || r.real ? { w: 64, s: true, real: true } : l; return { w: Math.max(l.w, r.w), s: l.s && r.s, real: l.real || r.real }; }
@@ -173,11 +173,19 @@ class Sim {
     }
     this.err('Biểu thức không hợp lệ.', e);
   }
+  // mem[i][j] of a multi-dimensional array -> mem[i * N + j]; an index outside its own range becomes an address outside the array.
+  nd(e, sc) {
+    if (e.k !== 'sel' && e.k !== 'part') return e; const ix = []; let r = e; while (r.k === 'sel' || r.k === 'part') { ix.unshift(r); r = r.e; } if (r.k !== 'id') return e; const s = this.look(r, sc); if (!(s instanceof Sig) || !s.dims) return e; const D = s.dims, n = D.length, L = { line: e.line, file: e.file };
+    if (e.flat) return e; if (ix.length === 2 && ix[0].flat) return e; if (ix.length < n || ix.slice(0, n).some(x => x.k !== 'sel')) this.err(`'${s.name}' là mảng ${n} chiều: phải ghi đủ ${n} chỉ số, ví dụ ${s.name}${'[i]'.repeat(n)}.`, e); if (ix.length > n + 1) this.err('Quá nhiều chỉ số.', e);
+    const num = v => ({ k: 'num', w: 32, s: true, a: B(v), b: 0n, sized: false, txt: String(v), ...L }), bin = (op, l, q) => ({ k: 'bin', op, l, r: q, ...L }); let at = null, ok = null; D.forEach(([lo, hi], d) => { const i = ix[d].i, z = lo ? bin('-', i, num(lo)) : i, c = bin('&&', bin('>=', i, num(lo)), bin('<=', i, num(hi))); at = at ? bin('+', bin('*', at, num(hi - lo + 1)), z) : z; ok = ok ? bin('&&', ok, c) : c; });
+    const f = { k: 'sel', flat: true, e: r, i: { k: 'cond', c: ok, a: at, b: num(s.hi + 1), ...L }, ...L }; return ix.length === n ? f : { ...e, e: f };
+  }
   memOf(e, sc) { if (e.k !== 'id') return null; const s = this.look(e, sc); return s instanceof Sig && s.mem ? s : null; }
   ext(v, from, to, s) { if (to <= from) return to === from ? v : V(v.a & mask(to), v.b & mask(to)); if (!s) return v; const top = B(from - 1), f = mask(to) ^ mask(from); const a = (v.a >> top) & 1n, b = (v.b >> top) & 1n; return a || b ? V(a ? v.a | f : v.a, b ? v.b | f : v.b) : v; }
 
   // Compile an expression. Result: {w, s, ev, deps}. W/S are pushed down to context-determined operands.
   cx(e, sc, ctx, keep) { const save = this.ctx; const deps = this.ctx = new Set(); try { const t = this.type(e, sc); const w = Math.max(ctx || 0, t.w); if (t.real) { const f = this.cr(e, sc); return { w: ctx || 32, s: true, real: true, deps, ev: () => { const r = f(); return V(B(Math.round(r)) & mask(ctx || 32), 0n); } }; } return { w, s: t.s, ev: this.g(e, w, t.s, sc), deps }; } finally { this.ctx = save; if (save) for (const d of deps) save.add(d); } }
+  zrep(x, sc) { return x.k === 'repl' && this.kint(x.n, sc) === 0; } // {0{a}} is allowed inside { } and adds nothing
   self(e, sc) { const t = this.type(e, sc); return { w: t.w, s: t.s, ev: this.g(e, t.w, t.s, sc) }; }
   truth(e, sc) { const t = this.type(e, sc); if (t.real) { const f = this.cr(e, sc); return () => f() !== 0 ? 1 : 0; } const f = this.g(e, t.w, t.s, sc); return () => { const v = f(); return v.b ? ((v.a & ~v.b) ? 1 : 2) : v.a ? 1 : 0; }; }  // 0 false, 1 true, 2 unknown
   cr(e, sc) { // real-valued
@@ -194,7 +202,7 @@ class Sim {
     this.err('Biểu thức số thực này chưa được hỗ trợ.', e);
   }
   unit(sc) { return Math.pow(10, sc.modScope.ts[0] - this.prec); }
-  g(e, W, S, sc) {
+  g(e, W, S, sc) { e = this.nd(e, sc);
     const m = mask(W);
     switch (e.k) {
       case 'par': return this.g(e.e, W, S, sc);
@@ -207,7 +215,7 @@ class Sim {
         const b = this.base(e.e, sc); this.chkIdx(e.i, b, sc, e); return () => { const k = i.ev(); if (k.b) return TX; const n = b.pos(Number(i.s ? toSigned(k.a, i.w) : k.a)); if (n < 0 || n >= b.w) return TX; const v = b.ev(); const q = B(n); return V((v.a >> q) & 1n, (v.b >> q) & 1n); };
       }
       case 'part': { const b = this.base(e.e, sc), P = this.partPos(e, b, sc), pm = mask(P.w); if (P.lo !== undefined) { const lo = P.lo; if (lo < 0 || lo + P.w > b.w) { this.warning(`Đoạn bit này vượt ra ngoài tín hiệu rộng ${b.w} bit; các bit ngoài khoảng có giá trị x.`, e, 'range'); return () => { const v = b.ev(); return this.slice(v, lo, P.w, b.w); }; } const q = B(lo); return () => { const v = b.ev(); return V((v.a >> q) & pm, (v.b >> q) & pm); }; } return () => { const lo = P.f(); if (lo === null) return xs(P.w); return this.slice(b.ev(), lo, P.w, b.w); }; }
-      case 'concat': { const l = e.l.map(x => this.self(x, sc)); const sh = l.map(x => B(x.w)); return () => { let a = 0n, b = 0n; for (let i = 0; i < l.length; i++) { const v = l[i].ev(); a = (a << sh[i]) | v.a; b = (b << sh[i]) | v.b; } return V(a & m, b & m); }; }
+      case 'concat': { const l = e.l.filter(x => !this.zrep(x, sc)).map(x => this.self(x, sc)); const sh = l.map(x => B(x.w)); return () => { let a = 0n, b = 0n; for (let i = 0; i < l.length; i++) { const v = l[i].ev(); a = (a << sh[i]) | v.a; b = (b << sh[i]) | v.b; } return V(a & m, b & m); }; }
       case 'repl': { const n = this.kint(e.n, sc), x = this.self(e.e, sc), q = B(x.w); return () => { const v = x.ev(); let a = 0n, b = 0n; for (let i = 0; i < n; i++) { a = (a << q) | v.a; b = (b << q) | v.b; } return V(a & m, b & m); }; }
       case 'un': return this.gu(e, W, S, sc, m);
       case 'bin': return this.gb(e, W, S, sc, m);
@@ -300,7 +308,7 @@ class Sim {
   changed(s) { if (s.rec) { const r = s.rec, l = r[r.length - 1]; if (l && l[0] === this.now) { l[1] = s.a; l[2] = s.b; } else r.push([this.now, s.a, s.b]); if (this.opt.trace && this.trace.length < this.opt.maxTrace && this.curLine) this.trace.push({ t: this.now, k: 'w', sig: s, a: s.a, b: s.b, nb: this.inNba, line: this.curLine, file: this.curFile }); } const w = s.watch; for (let i = 0; i < w.length; i++) w[i](); }
 
   // Lvalue: put(v) writes now; later(v) returns a commit function with indexes already evaluated.
-  lv(e, sc, net) {
+  lv(e, sc, net) { e = this.nd(e, sc);
     if (e.k === 'concat') { const l = e.l.map(x => this.lv(x, sc, net)); let w = 0; for (const x of l) w += x.w; const parts = v => { let p = w; return l.map(x => { p -= x.w; return V((v.a >> B(p)) & mask(x.w), (v.b >> B(p)) & mask(x.w)); }); }; return { w, list: l, sigs: l.flatMap(x => x.sigs), put: v => { const q = parts(v); l.forEach((x, i) => x.put(q[i])); }, later: v => { const q = parts(v), c = l.map((x, i) => x.later(q[i])); return () => c.forEach(f => f()); } }; }
     if (!['id', 'sel', 'part'].includes(e.k)) this.err('Bên trái dấu = phải là tên tín hiệu, một bit, một đoạn bit hoặc phép ghép { }.', e);
     let r = e; while (r.k !== 'id') { if (!['sel', 'part'].includes(r.k)) this.err('Bên trái dấu = không hợp lệ.', e); r = r.e; } const s = this.look(r, sc);

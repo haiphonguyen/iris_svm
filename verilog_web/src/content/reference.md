@@ -149,7 +149,7 @@ endmodule
 
 Trang có trình compile và mô phỏng Verilog-2001 riêng, chạy ngay trong trình duyệt. Những thứ chưa hỗ trợ:
 
-- mảng nhiều chiều, mảng instance
+- mảng instance
 - UDP (`primitive`), khối `specify`
 - SystemVerilog (`logic`, `always_ff`, `interface`...)
 
