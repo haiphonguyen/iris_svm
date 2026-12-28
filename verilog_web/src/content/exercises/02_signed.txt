@@ -1,0 +1,146 @@
+=== sign_extend
+title: Mở rộng dấu
+group: Số có dấu
+level: 1
+brief: Từ 8 bit lên 16 bit
+top: sign_extend
+lessons: signed, so-va-vector
+--- desc
+`d` là số có dấu 8 bit. Mở rộng thành 16 bit mà giữ nguyên giá trị. `y` không khai báo `signed`, nên hãy tự lặp bit dấu.
+--- start
+module sign_extend (
+  input  [7:0]  d,
+  output [15:0] y
+);
+
+endmodule
+--- sol
+module sign_extend (
+  input  [7:0]  d,
+  output [15:0] y
+);
+  assign y = {{8{d[7]}}, d};
+endmodule
+--- hint
+`{8{d[7]}}` là bit dấu lặp 8 lần. Ghép nó vào trước `d`.
+
+=== abs8
+title: Giá trị tuyệt đối
+group: Số có dấu
+level: 2
+brief: Chú ý trường hợp −128
+top: abs8
+lessons: signed
+--- desc
+`a` là số có dấu 8 bit. `y` là giá trị tuyệt đối của `a`, 8 bit không dấu.
+
+Kiểm tra cả trường hợp `a = −128`: kết quả là 128, vừa đủ trong 8 bit không dấu.
+--- start
+module abs8 (
+  input  signed [7:0] a,
+  output        [7:0] y
+);
+
+endmodule
+--- sol
+module abs8 (
+  input  signed [7:0] a,
+  output        [7:0] y
+);
+  assign y = a[7] ? (~a + 8'd1) : a;
+endmodule
+--- hint
+Số âm có bit cao nhất bằng 1. Đổi dấu: đảo bit rồi cộng 1, hoặc viết `-a`.
+
+=== add_sat
+title: Cộng có bão hòa
+group: Số có dấu
+level: 3
+brief: Tràn thì giữ ở giá trị lớn nhất hoặc nhỏ nhất
+top: add_sat
+lessons: signed
+--- desc
+Cộng hai số có dấu 8 bit. Nếu tổng lớn hơn 127 thì `y = 127`. Nếu tổng nhỏ hơn −128 thì `y = −128`. Còn lại `y` bằng tổng.
+--- start
+module add_sat (
+  input  signed [7:0] a, b,
+  output reg signed [7:0] y
+);
+
+endmodule
+--- sol
+module add_sat (
+  input  signed [7:0] a, b,
+  output reg signed [7:0] y
+);
+  wire signed [8:0] s = a + b;    // 9 bits never overflow
+
+  always @(*)
+    if      (s > 127)  y = 8'sd127;
+    else if (s < -128) y = -8'sd128;
+    else               y = s[7:0];
+endmodule
+--- hint
+Tính tổng vào một dây `signed` 9 bit trước. 9 bit luôn đủ.
+--- hint
+So sánh với `127` và `-128` không ghi số bit thì phép so sánh vẫn là signed.
+
+=== argmax3
+title: Chọn số lớn nhất trong ba số
+group: Số có dấu
+level: 2
+brief: Trả về vị trí, hòa thì lấy vị trí nhỏ
+top: argmax3
+lessons: signed, always-to-hop
+--- desc
+Ba số có dấu 8 bit `s0`, `s1`, `s2`. `idx` là vị trí của số lớn nhất (0, 1 hoặc 2). Nếu có nhiều số cùng lớn nhất thì chọn vị trí **nhỏ nhất**.
+--- start
+module argmax3 (
+  input  signed [7:0] s0, s1, s2,
+  output reg    [1:0] idx
+);
+
+endmodule
+--- sol
+module argmax3 (
+  input  signed [7:0] s0, s1, s2,
+  output reg    [1:0] idx
+);
+  always @(*)
+    if      (s0 >= s1 && s0 >= s2) idx = 2'd0;
+    else if (s1 >= s2)             idx = 2'd1;
+    else                           idx = 2'd2;
+endmodule
+--- hint
+Hòa thì lấy vị trí nhỏ, nên `s0` chỉ cần `>=` hai số còn lại.
+
+=== q_mul
+title: Nhân hai số Q4.4
+group: Số có dấu
+level: 3
+brief: Bỏ bớt phần lẻ sau khi nhân
+top: q_mul
+lessons: signed
+--- desc
+`a` và `b` có dấu, định dạng Q4.4 (8 bit, trong đó 4 bit phần lẻ). Tích đủ có 16 bit với 8 bit phần lẻ. `y` là tích đó sau khi bỏ 4 bit lẻ thấp nhất: 12 bit, còn 4 bit phần lẻ.
+
+Bỏ bit bằng dịch phải số học, không làm tròn.
+
+Ví dụ: `a = 24` (1,5), `b = -32` (−2,0): tích −768, dịch phải 4 còn −48, tức là −3,0.
+--- start
+module q_mul (
+  input  signed [7:0]  a, b,
+  output signed [11:0] y
+);
+
+endmodule
+--- sol
+module q_mul (
+  input  signed [7:0]  a, b,
+  output signed [11:0] y
+);
+  wire signed [15:0] p = a * b;
+  assign y = p[15:4];
+endmodule
+--- hint
+Khai báo tích là `wire signed [15:0]` trước. Lấy đoạn `[15:4]` chính là dịch phải 4 bit.

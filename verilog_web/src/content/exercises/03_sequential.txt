@@ -1,0 +1,323 @@
+=== dff
+title: D flip-flop
+group: Mạch tuần tự
+level: 1
+brief: Phần tử nhớ đầu tiên
+top: dff
+show: sol
+lessons: flip-flop, always-tuan-tu
+--- desc
+Ở mỗi cạnh lên của `clk`, `q` lấy giá trị của `d`.
+--- start
+module dff (
+  input      clk,
+  input      d,
+  output reg q
+);
+
+endmodule
+--- sol
+module dff (
+  input      clk,
+  input      d,
+  output reg q
+);
+  always @(posedge clk)
+    q <= d;
+endmodule
+--- hint
+`always @(posedge clk)` và dấu `<=`.
+
+=== reg_en
+title: Thanh ghi 8 bit có reset và enable
+group: Mạch tuần tự
+level: 1
+brief: Mẫu hay dùng nhất
+top: reg_en
+lessons: always-tuan-tu
+--- desc
+Reset đồng bộ, mức 1. Thứ tự ưu tiên: `rst` trước, rồi tới `en`.
+
+- `rst = 1`: `q` về 0
+- `en = 1`: `q` lấy `d`
+- còn lại: giữ nguyên
+--- start
+module reg_en (
+  input            clk, rst, en,
+  input      [7:0] d,
+  output reg [7:0] q
+);
+
+endmodule
+--- sol
+module reg_en (
+  input            clk, rst, en,
+  input      [7:0] d,
+  output reg [7:0] q
+);
+  always @(posedge clk)
+    if (rst)     q <= 8'd0;
+    else if (en) q <= d;
+endmodule
+--- hint
+Không cần `else` cuối. Không gán thì flip-flop giữ giá trị.
+
+=== mod10
+title: Bộ đếm 0 đến 9
+group: Mạch tuần tự
+level: 2
+brief: Quay về 0 và báo vòng
+top: mod10
+show: sol
+lessons: thanh-ghi
+--- desc
+- `rst = 1`: `q` về 0
+- `en = 1`: `q` tăng 1, đang là 9 thì về 0
+- `en = 0`: giữ nguyên
+- `carry = 1` khi `q = 9` và `en = 1` (mạch tổ hợp)
+
+`carry` dùng để làm `en` cho bộ đếm hàng chục.
+--- start
+module mod10 (
+  input            clk, rst, en,
+  output reg [3:0] q,
+  output           carry
+);
+
+endmodule
+--- sol
+module mod10 (
+  input            clk, rst, en,
+  output reg [3:0] q,
+  output           carry
+);
+  assign carry = en && (q == 4'd9);
+
+  always @(posedge clk)
+    if (rst)        q <= 4'd0;
+    else if (carry) q <= 4'd0;
+    else if (en)    q <= q + 4'd1;
+endmodule
+--- hint
+Viết `carry` bằng `assign` trước, rồi dùng nó trong `always`.
+
+=== updown
+title: Đếm lên, đếm xuống
+group: Mạch tuần tự
+level: 2
+brief: Có nạp giá trị đầu
+top: updown
+lessons: thanh-ghi, always-tuan-tu
+--- desc
+Thứ tự ưu tiên từ cao xuống thấp:
+
+1. `rst = 1`: `q` về 0
+2. `load = 1`: `q` lấy `d`
+3. `up = 1` và `down = 0`: tăng 1
+4. `down = 1` và `up = 0`: giảm 1
+5. còn lại: giữ nguyên
+--- start
+module updown (
+  input            clk, rst,
+  input            load, up, down,
+  input      [3:0] d,
+  output reg [3:0] q
+);
+
+endmodule
+--- sol
+module updown (
+  input            clk, rst,
+  input            load, up, down,
+  input      [3:0] d,
+  output reg [3:0] q
+);
+  always @(posedge clk)
+    if (rst)               q <= 4'd0;
+    else if (load)         q <= d;
+    else if (up && !down)  q <= q + 4'd1;
+    else if (down && !up)  q <= q - 4'd1;
+endmodule
+--- hint
+Thứ tự các `if ... else if` chính là thứ tự ưu tiên.
+
+=== shift8
+title: Thanh ghi dịch nối tiếp ra song song
+group: Mạch tuần tự
+level: 2
+brief: Nhận 8 bit, bit thấp tới trước
+top: shift8
+lessons: thanh-ghi, uart
+--- desc
+Mỗi khi `en = 1`, nhận một bit từ `si`. Bit tới **trước** là bit **thấp** của byte (giống UART). Sau 8 lần, `q` chứa đúng byte đã gửi.
+
+`rst = 1` thì `q` về 0.
+--- start
+module shift8 (
+  input            clk, rst, en,
+  input            si,
+  output reg [7:0] q
+);
+
+endmodule
+--- sol
+module shift8 (
+  input            clk, rst, en,
+  input            si,
+  output reg [7:0] q
+);
+  always @(posedge clk)
+    if (rst)     q <= 8'd0;
+    else if (en) q <= {si, q[7:1]};
+endmodule
+--- hint
+Bit đầu tiên phải trôi dần xuống `q[0]`. Vậy bit mới vào ở phía nào?
+
+=== edge_detect
+title: Phát hiện cạnh lên và xuống
+group: Mạch tuần tự
+level: 2
+brief: So sánh với giá trị ở chu kỳ trước
+top: edge_detect
+lessons: thanh-ghi, dong-bo
+--- desc
+`d` đã đồng bộ với `clk`.
+
+- `rise = 1` khi `d` đang là 1 và ở chu kỳ trước là 0
+- `fall = 1` khi `d` đang là 0 và ở chu kỳ trước là 1
+
+Hai output là mạch tổ hợp. Reset đưa giá trị nhớ về 0.
+--- start
+module edge_detect (
+  input  clk, rst,
+  input  d,
+  output rise,
+  output fall
+);
+
+endmodule
+--- sol
+module edge_detect (
+  input  clk, rst,
+  input  d,
+  output rise,
+  output fall
+);
+  reg d_old;
+  always @(posedge clk)
+    if (rst) d_old <= 1'b0;
+    else     d_old <= d;
+
+  assign rise =  d & ~d_old;
+  assign fall = ~d &  d_old;
+endmodule
+--- hint
+Cần một `reg` để nhớ giá trị `d` ở chu kỳ trước.
+
+=== tick
+title: Bộ chia tần có parameter
+group: Mạch tuần tự
+level: 2
+brief: Một xung mỗi N chu kỳ
+top: tick
+cycles: 70
+lessons: parameter, uart
+--- desc
+Tạo bộ đếm từ 0 đến `N − 1` rồi quay về 0. `pulse = 1` khi bộ đếm bằng `N − 1`, tức là mỗi `N` chu kỳ có một xung dài 1 chu kỳ. Reset đưa bộ đếm về 0.
+
+Mặc định `N = 10`. Viết sao cho đổi `N` thì mạch vẫn đúng, kể cả số bit của bộ đếm.
+--- start
+module tick #(parameter N = 10) (
+  input  clk, rst,
+  output pulse
+);
+
+endmodule
+--- sol
+module tick #(parameter N = 10) (
+  input  clk, rst,
+  output pulse
+);
+  reg [$clog2(N)-1:0] cnt;
+
+  assign pulse = (cnt == N - 1);
+
+  always @(posedge clk)
+    if (rst || pulse) cnt <= 0;
+    else              cnt <= cnt + 1;
+endmodule
+--- hint
+`$clog2(N)` cho số bit cần để đếm N giá trị.
+
+=== regfile
+title: Bộ nhớ 8 ô
+group: Mạch tuần tự
+level: 2
+brief: Ghi theo clock, đọc theo clock
+top: ram8
+lessons: bo-nho
+stim: for (i = 0; i < 8; i = i + 1) begin we = 1; addr = i; din = i * 17; @(negedge clk); end
+--- desc
+RAM 8 ô, mỗi ô 8 bit, một địa chỉ dùng chung cho đọc và ghi.
+
+- Khi `we = 1`, cạnh lên của clock ghi `din` vào ô `addr`.
+- `dout` lấy nội dung ô `addr` ở mỗi cạnh lên. Nếu đang ghi vào chính ô đó thì `dout` ra giá trị **cũ**.
+--- start
+module ram8 (
+  input            clk,
+  input            we,
+  input      [2:0] addr,
+  input      [7:0] din,
+  output reg [7:0] dout
+);
+  reg [7:0] mem [0:7];
+
+endmodule
+--- sol
+module ram8 (
+  input            clk,
+  input            we,
+  input      [2:0] addr,
+  input      [7:0] din,
+  output reg [7:0] dout
+);
+  reg [7:0] mem [0:7];
+
+  always @(posedge clk) begin
+    if (we) mem[addr] <= din;
+    dout <= mem[addr];
+  end
+endmodule
+--- hint
+Cả hai phép gán đều dùng `<=`. Khi đó `dout` tự nhiên đọc giá trị cũ.
+
+=== sync2
+title: Đồng bộ hai tầng
+group: Mạch tuần tự
+level: 1
+brief: Cho tín hiệu từ ngoài chip
+top: sync2
+lessons: dong-bo
+--- desc
+Cho `async_in` đi qua hai flip-flop nối tiếp. `sync_out` là output của flip-flop thứ hai. Không cần reset.
+--- start
+module sync2 (
+  input  clk,
+  input  async_in,
+  output sync_out
+);
+
+endmodule
+--- sol
+module sync2 (
+  input  clk,
+  input  async_in,
+  output sync_out
+);
+  reg [1:0] s;
+  always @(posedge clk)
+    s <= {s[0], async_in};
+  assign sync_out = s[1];
+endmodule
+--- hint
+Dùng một `reg [1:0]` và dịch mỗi chu kỳ.

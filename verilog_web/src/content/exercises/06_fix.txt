@@ -1,0 +1,193 @@
+=== fix_latch
+title: Sửa latch
+group: Sửa lỗi
+level: 1
+brief: Code mô tả thiếu trường hợp
+top: grade
+lessons: always-to-hop
+--- desc
+Module này phải là mạch tổ hợp: `score >= 8` thì `rank = 2`, từ 5 đến 7 thì `rank = 1`, còn lại `rank = 0`. Code hiện sinh ra latch. Hãy sửa.
+--- start
+module grade (
+  input      [3:0] score,
+  output reg [1:0] rank
+);
+  always @(*) begin
+    if (score >= 8)
+      rank = 2'd2;
+    else if (score >= 5)
+      rank = 2'd1;
+  end
+endmodule
+--- sol
+module grade (
+  input      [3:0] score,
+  output reg [1:0] rank
+);
+  always @(*) begin
+    rank = 2'd0;
+    if (score >= 8)
+      rank = 2'd2;
+    else if (score >= 5)
+      rank = 2'd1;
+  end
+endmodule
+--- hint
+Khi `score < 5` thì code nói `rank` bằng gì?
+
+=== fix_blocking
+title: Mất một tầng thanh ghi
+group: Sửa lỗi
+level: 1
+brief: Dữ liệu ra sớm một chu kỳ
+top: delay3
+lessons: blocking
+--- desc
+`q` phải là `d` trễ **3** chu kỳ. Code này cho ra trễ 1 chu kỳ. Hãy sửa.
+--- start
+module delay3 (
+  input            clk,
+  input      [3:0] d,
+  output reg [3:0] q
+);
+  reg [3:0] t1, t2;
+
+  always @(posedge clk) begin
+    t1 = d;
+    t2 = t1;
+    q  = t2;
+  end
+endmodule
+--- sol
+module delay3 (
+  input            clk,
+  input      [3:0] d,
+  output reg [3:0] q
+);
+  reg [3:0] t1, t2;
+
+  always @(posedge clk) begin
+    t1 <= d;
+    t2 <= t1;
+    q  <= t2;
+  end
+endmodule
+--- hint
+Mở tab *Từng bước*: sau một cạnh clock, `d` đã đi đến đâu?
+
+=== fix_signed
+title: So sánh số âm bị sai
+group: Sửa lỗi
+level: 2
+brief: Thiếu signed ở một chỗ
+top: clamp
+lessons: signed
+--- desc
+`y` phải bằng `x`, nhưng nếu `x` âm thì `y = 0` (hàm ReLU), và nếu `x > 100` thì `y = 100`. Code hiện cho kết quả sai với số âm.
+--- start
+module clamp (
+  input  [7:0] x,          // số có dấu
+  output reg [7:0] y
+);
+  always @(*)
+    if (x < 0)
+      y = 8'd0;
+    else if (x > 8'd100)
+      y = 8'd100;
+    else
+      y = x;
+endmodule
+--- sol
+module clamp (
+  input  signed [7:0] x,
+  output reg    [7:0] y
+);
+  always @(*)
+    if (x < 0)
+      y = 8'd0;
+    else if (x > 8'sd100)
+      y = 8'd100;
+    else
+      y = x;
+endmodule
+--- hint
+Số unsigned không bao giờ nhỏ hơn 0.
+--- hint
+Khai báo `signed` cho `x`. Hằng số trong phép so sánh cũng không được là unsigned.
+
+=== fix_width
+title: Trung bình bốn số bị sai
+group: Sửa lỗi
+level: 2
+brief: Mất bit nhớ khi cộng
+top: avg4
+lessons: signed, bo-cong
+--- desc
+`y` là trung bình của bốn số 8 bit không dấu, làm tròn xuống. Code hiện sai khi các số lớn. Hãy sửa mà không đổi cổng.
+--- start
+module avg4 (
+  input  [7:0] a, b, c, d,
+  output [7:0] y
+);
+  wire [7:0] total;
+  assign total = a + b + c + d;
+  assign y     = total >> 2;
+endmodule
+--- sol
+module avg4 (
+  input  [7:0] a, b, c, d,
+  output [7:0] y
+);
+  wire [9:0] total;
+  assign total = a + b + c + d;
+  assign y     = total[9:2];
+endmodule
+--- hint
+Tổng lớn nhất là 4 × 255 = 1020. Cần bao nhiêu bit?
+
+=== fix_counter
+title: Bộ đếm lệch một
+group: Sửa lỗi
+level: 2
+brief: Đếm 13 giá trị thay vì 12
+top: mod12
+cycles: 80
+lessons: thanh-ghi
+--- desc
+Bộ đếm phải chạy 0, 1, ..., 11 rồi về 0 (12 giá trị). `last = 1` ở giá trị cuối. Reset đồng bộ mức 1 được ưu tiên hơn `en`. Code có **hai** lỗi.
+--- start
+module mod12 (
+  input            clk, rst, en,
+  output reg [3:0] q,
+  output           last
+);
+  assign last = (q == 4'd12);
+
+  always @(posedge clk)
+    if (en) begin
+      if (last) q <= 4'd0;
+      else      q <= q + 4'd1;
+    end
+    else if (rst)
+      q <= 4'd0;
+endmodule
+--- sol
+module mod12 (
+  input            clk, rst, en,
+  output reg [3:0] q,
+  output           last
+);
+  assign last = (q == 4'd11);
+
+  always @(posedge clk)
+    if (rst)
+      q <= 4'd0;
+    else if (en) begin
+      if (last) q <= 4'd0;
+      else      q <= q + 4'd1;
+    end
+endmodule
+--- hint
+Giá trị cuối khi đếm 12 giá trị từ 0 là bao nhiêu?
+--- hint
+Khi `rst = 1` và `en = 1` cùng lúc thì nhánh nào chạy?

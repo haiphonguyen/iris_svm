@@ -1,0 +1,22 @@
+// Builds the single-file site: node tools/build.mjs  ->  verilog_web.html
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { parseExercises } from './exercises.mjs';
+const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); const rd = f => fs.readFileSync(path.join(R, f), 'utf8').replace(/\r\n/g, '\n');
+const mod = { exports: {} }; vm.runInThisContext(`(function(module,exports){${rd('tools/vendor/marked.min.js')}\n})`)(mod, mod.exports); const marked = mod.exports.marked || mod.exports;
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const W = new Set(['chay', 'mach', 'hinh', 'hoi']);
+export function render(md) {
+  const blocks = []; const src = md.replace(/^```([^\n]*)\n([\s\S]*?)^```[ \t]*$/gm, (_, info, text) => { info = info.trim(); const k = info.split(/\s+/)[0]; if (W.has(k)) { blocks.push({ info, text }); return `<div data-w="${blocks.length - 1}"></div>\n`; } if (k === 'verilog') return `<pre class="v"><code>${esc(text.replace(/\n$/, ''))}</code></pre>\n`.replace(/\n(?=\n)/g, '\n&#8203;'); return _; });
+  let html = marked.parse(src, { mangle: false, headerIds: false }); html = html.replace(/<blockquote>\s*<p>\[!(note|warn)\]\s*/g, '<blockquote class="$1"><p>').replace(/<table>/g, '<div class="table-box"><table>').replace(/<\/table>/g, '</table></div>').replace(/href="bai:([\w-]+)"/g, 'href="#/bai/$1"').replace(/href="bt:([\w-]+)"/g, 'href="#/luyen-tap/$1"'); return { html, blocks };
+}
+export async function content() {
+  const L = [], dir = path.join(R, 'src/content/lessons'); for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort()) { const t = rd('src/content/lessons/' + f); const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(t); if (!m) throw new Error(f + ': missing front matter'); const o = Object.fromEntries(m[1].split('\n').map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; })); L.push({ ...o, ...render(`# ${o.title}\n\n${m[2]}`), file: f }); }
+  const X = []; for (const f of fs.readdirSync(path.join(R, 'src/content/exercises')).filter(f => f.endsWith('.txt')).sort()) for (const x of parseExercises(rd('src/content/exercises/' + f), f)) X.push({ group: x.group, ...x });
+  for (const x of X) { x.html = render(x.desc.trim()).html; delete x.desc; x.hints = (x.hints || []).map(t => marked.parseInline(t)); for (const k of ['start', 'sol', 'ref', 'answer', 'show', 'tb']) if (x[k]) x[k] = x[k].replace(/^\n/, '').replace(/\s*$/, '\n'); }
+  const s = await import(pathToFileURL(path.join(R, 'src/content/samples.mjs')).href + '?t=' + Date.now()); return { L, X, ref: render(rd('src/content/reference.md')), demo: s.demo, samples: s.samples };
+}
+export const JS = ['engine/parser', 'engine/sim', 'engine/rtl', 'ui/dom', 'ui/editor', 'ui/wave', 'ui/live', 'ui/lab', 'ui/judge', 'figures/figures', 'ui/app'];
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const c = await content(); const G = a => [...new Set(a.map(x => x.group))]; const data = `VL.LESSONS=${JSON.stringify(c.L)};VL.GROUPS=${JSON.stringify(G(c.L))};VL.EXERCISES=${JSON.stringify(c.X)};VL.XGROUPS=${JSON.stringify(G(c.X))};VL.REFERENCE=${JSON.stringify(c.ref)};VL.DEMO=${JSON.stringify(c.demo)};VL.SAMPLES=${JSON.stringify(c.samples)};VL.start();`;
+  const js = (JS.map(f => rd(`src/${f}.js`)).join('\n') + '\n' + data).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'); const css = ['site', 'figures', 'lab'].map(f => rd(`src/css/${f}.css`)).join('\n'); const out = rd('src/index.html').replace('/*CSS*/', () => css).replace('/*JS*/', () => js); fs.writeFileSync(path.join(R, 'verilog_web.html'), out);
+  const bad = []; const slugs = new Set(c.L.map(l => l.slug)), ids = new Set(c.X.map(x => x.id)); for (const l of [...c.L, { file: 'reference.md', html: c.ref.html }]) for (const m of l.html.matchAll(/href="#\/(bai|luyen-tap)\/([\w-]+)"/g)) if (!(m[1] === 'bai' ? slugs : ids).has(m[2])) bad.push(`${l.file}: ${m[0]}`); for (const x of c.X) for (const s of x.lessons || []) if (!slugs.has(s)) bad.push(`exercise ${x.id}: lesson ${s}`); if (bad.length) { console.error('BROKEN LINKS\n' + bad.join('\n')); process.exitCode = 1; } console.log(`verilog_web.html: ${(out.length / 1024).toFixed(0)} KB, ${c.L.length} lessons, ${c.X.length} exercises`);
+}

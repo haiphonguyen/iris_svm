@@ -1,0 +1,470 @@
+=== and_not
+title: Cổng đầu tiên
+group: Mạch tổ hợp
+level: 1
+brief: y = a AND (NOT b)
+top: and_not
+show: sol
+lessons: cong-logic, module
+--- desc
+Output `y` bằng 1 khi `a = 1` và `b = 0`. Các trường hợp khác `y = 0`.
+--- start
+module and_not (
+  input  a,
+  input  b,
+  output y
+);
+  // viết code ở đây
+
+endmodule
+--- sol
+module and_not (
+  input  a,
+  input  b,
+  output y
+);
+  assign y = a & ~b;
+endmodule
+--- hint
+Dùng `assign y = ...;` với `&` và `~`.
+
+=== majority
+title: Biểu quyết 3 người
+group: Mạch tổ hợp
+level: 1
+brief: Có ít nhất 2 trong 3 input bằng 1
+top: majority
+show: sol
+lessons: mach-to-hop
+--- desc
+Output `y = 1` khi có ít nhất hai trong ba input `a`, `b`, `c` bằng 1.
+--- start
+module majority (
+  input  a,
+  input  b,
+  input  c,
+  output y
+);
+
+endmodule
+--- sol
+module majority (
+  input  a,
+  input  b,
+  input  c,
+  output y
+);
+  assign y = (a & b) | (a & c) | (b & c);
+endmodule
+--- hint
+Có ba cặp input. Chỉ cần một cặp cùng bằng 1 là đủ.
+--- hint
+Cách khác: cộng ba bit lại rồi so sánh với 2. Nhớ để tổng có đủ 2 bit.
+
+=== mux2
+title: Mux 2 vào 1
+group: Mạch tổ hợp
+level: 1
+brief: Chọn một trong hai số 8 bit
+top: mux2
+lessons: mux, assign
+--- desc
+Khi `sel = 0`, output `y` bằng `a`. Khi `sel = 1`, `y` bằng `b`. Cả `a`, `b`, `y` đều 8 bit.
+--- start
+module mux2 (
+  input  [7:0] a,
+  input  [7:0] b,
+  input        sel,
+  output [7:0] y
+);
+
+endmodule
+--- sol
+module mux2 (
+  input  [7:0] a,
+  input  [7:0] b,
+  input        sel,
+  output [7:0] y
+);
+  assign y = sel ? b : a;
+endmodule
+--- hint
+`điều_kiện ? x : y` cho `x` khi điều kiện bằng 1, cho `y` khi bằng 0. Toán tử này dùng được cho nhiều bit.
+
+=== mux4
+title: Mux 4 vào 1 bằng case
+group: Mạch tổ hợp
+level: 1
+brief: Dùng always @(*) và case
+top: mux4
+lessons: mux, always-to-hop
+must: \bcase\b ## Đề yêu cầu dùng `case`.
+--- desc
+`sel` bằng 0, 1, 2, 3 thì `y` lần lượt bằng `a`, `b`, `c`, `d`. Hãy dùng `case` trong `always @(*)`.
+--- start
+module mux4 (
+  input      [3:0] a, b, c, d,
+  input      [1:0] sel,
+  output reg [3:0] y
+);
+  always @(*)
+    case (sel)
+      2'd0: y = a;
+      // viết tiếp
+    endcase
+endmodule
+--- sol
+module mux4 (
+  input      [3:0] a, b, c, d,
+  input      [1:0] sel,
+  output reg [3:0] y
+);
+  always @(*)
+    case (sel)
+      2'd0:    y = a;
+      2'd1:    y = b;
+      2'd2:    y = c;
+      default: y = d;
+    endcase
+endmodule
+--- hint
+Đủ 4 nhánh hoặc có `default` thì không sinh latch.
+
+=== decoder3
+title: Decoder 3 bit có enable
+group: Mạch tổ hợp
+level: 1
+brief: Bật đúng một trong 8 dây
+top: decoder3
+show: sol
+lessons: mux
+--- desc
+Khi `en = 1`, chỉ có dây `y[n]` bằng 1, trong đó `n` là giá trị của `sel`. Khi `en = 0`, mọi dây bằng 0.
+--- start
+module decoder3 (
+  input  [2:0] sel,
+  input        en,
+  output [7:0] y
+);
+
+endmodule
+--- sol
+module decoder3 (
+  input  [2:0] sel,
+  input        en,
+  output [7:0] y
+);
+  assign y = en ? (8'b0000_0001 << sel) : 8'd0;
+endmodule
+--- hint
+Lấy số 1 rồi dịch trái `sel` vị trí.
+
+=== priority4
+title: Encoder ưu tiên
+group: Mạch tổ hợp
+level: 2
+brief: Tìm số thứ tự của bit 1 cao nhất
+top: priority4
+show: sol
+lessons: mux, always-to-hop
+--- desc
+`idx` là số thứ tự của bit 1 **cao nhất** trong `req`. `valid = 1` khi `req` có ít nhất một bit 1. Khi `req = 0` thì `idx = 0`.
+
+Ví dụ: `req = 4'b0110` cho `idx = 2`, `valid = 1`.
+--- start
+module priority4 (
+  input      [3:0] req,
+  output reg [1:0] idx,
+  output           valid
+);
+
+endmodule
+--- sol
+module priority4 (
+  input      [3:0] req,
+  output reg [1:0] idx,
+  output           valid
+);
+  assign valid = |req;
+
+  always @(*)
+    if      (req[3]) idx = 2'd3;
+    else if (req[2]) idx = 2'd2;
+    else if (req[1]) idx = 2'd1;
+    else             idx = 2'd0;
+endmodule
+--- hint
+Dùng `if ... else if`, xét `req[3]` trước.
+--- hint
+`|req` cho 1 khi có ít nhất một bit bằng 1.
+
+=== swap_bytes
+title: Đảo thứ tự byte
+group: Mạch tổ hợp
+level: 1
+brief: Ghép và tách vector
+top: swap_bytes
+lessons: so-va-vector
+--- desc
+Input 32 bit gồm 4 byte. Đảo thứ tự các byte: `32'h11223344` thành `32'h44332211`. Thứ tự bit trong mỗi byte giữ nguyên.
+--- start
+module swap_bytes (
+  input  [31:0] d,
+  output [31:0] y
+);
+
+endmodule
+--- sol
+module swap_bytes (
+  input  [31:0] d,
+  output [31:0] y
+);
+  assign y = {d[7:0], d[15:8], d[23:16], d[31:24]};
+endmodule
+--- hint
+Trong `{ }`, phần viết trước nằm ở phía bit cao.
+
+=== bit_reverse
+title: Đảo thứ tự bit
+group: Mạch tổ hợp
+level: 2
+brief: Dùng for trong always @(*)
+top: bit_reverse
+lessons: function-task, parameter
+--- desc
+`y[0] = d[7]`, `y[1] = d[6]`, ..., `y[7] = d[0]`. Hãy viết bằng vòng `for`.
+--- start
+module bit_reverse (
+  input      [7:0] d,
+  output reg [7:0] y
+);
+  integer i;
+
+endmodule
+--- sol
+module bit_reverse (
+  input      [7:0] d,
+  output reg [7:0] y
+);
+  integer i;
+  always @(*)
+    for (i = 0; i < 8; i = i + 1)
+      y[i] = d[7 - i];
+endmodule
+--- hint
+Bit thứ `i` của `y` là bit thứ `7 - i` của `d`.
+
+=== parity
+title: Bit parity
+group: Mạch tổ hợp
+level: 1
+brief: Toán tử gộp bit
+top: parity
+show: sol
+lessons: toan-tu, cong-logic
+--- desc
+- `odd = 1` khi số bit 1 của `d` là số lẻ
+- `all_ones = 1` khi mọi bit của `d` đều bằng 1
+- `is_zero = 1` khi `d` bằng 0
+
+Mỗi output chỉ cần một dòng.
+--- start
+module parity (
+  input  [7:0] d,
+  output       odd,
+  output       all_ones,
+  output       is_zero
+);
+
+endmodule
+--- sol
+module parity (
+  input  [7:0] d,
+  output       odd,
+  output       all_ones,
+  output       is_zero
+);
+  assign odd      = ^d;
+  assign all_ones = &d;
+  assign is_zero  = ~|d;
+endmodule
+--- hint
+`^d` XOR tất cả các bit của `d` với nhau.
+
+=== full_adder
+title: Full adder
+group: Mạch tổ hợp
+level: 1
+brief: Cộng ba bit
+top: full_adder
+show: sol
+lessons: bo-cong
+--- desc
+Cộng ba bit `a`, `b`, `cin`. Kết quả 2 bit: `cout` là bit cao, `sum` là bit thấp.
+--- start
+module full_adder (
+  input  a, b, cin,
+  output sum, cout
+);
+
+endmodule
+--- sol
+module full_adder (
+  input  a, b, cin,
+  output sum, cout
+);
+  assign sum  = a ^ b ^ cin;
+  assign cout = (a & b) | (a & cin) | (b & cin);
+endmodule
+--- hint
+Có thể viết `{cout, sum} = ...`. Cách khác là dùng cổng: `sum` là XOR của ba bit.
+
+=== ripple4
+title: Bộ cộng 4 bit từ full adder
+group: Mạch tổ hợp
+level: 2
+brief: Gọi module con
+top: ripple4
+lessons: instance, bo-cong
+must: \bfull_adder\s+\w+\s*\( ## Phải ghép từ các instance `full_adder`.
+no: \w\s*\+\s*\w ## Không dùng toán tử `+` trong bài này.
+--- desc
+Module `full_adder` đã có sẵn. Dùng 4 instance của nó để làm bộ cộng 4 bit. Không dùng toán tử `+`.
+--- start
+module ripple4 (
+  input  [3:0] a, b,
+  input        cin,
+  output [3:0] sum,
+  output       cout
+);
+  wire c1, c2, c3;
+
+  full_adder fa0 (.a(a[0]), .b(b[0]), .cin(cin), .sum(sum[0]), .cout(c1));
+  // viết tiếp fa1, fa2, fa3
+
+endmodule
+
+module full_adder (input a, b, cin, output sum, cout);
+  assign sum  = a ^ b ^ cin;
+  assign cout = (a & b) | (a & cin) | (b & cin);
+endmodule
+--- sol
+module ripple4 (
+  input  [3:0] a, b,
+  input        cin,
+  output [3:0] sum,
+  output       cout
+);
+  wire c1, c2, c3;
+
+  full_adder fa0 (.a(a[0]), .b(b[0]), .cin(cin), .sum(sum[0]), .cout(c1));
+  full_adder fa1 (.a(a[1]), .b(b[1]), .cin(c1),  .sum(sum[1]), .cout(c2));
+  full_adder fa2 (.a(a[2]), .b(b[2]), .cin(c2),  .sum(sum[2]), .cout(c3));
+  full_adder fa3 (.a(a[3]), .b(b[3]), .cin(c3),  .sum(sum[3]), .cout(cout));
+endmodule
+
+module full_adder (input a, b, cin, output sum, cout);
+  assign sum  = a ^ b ^ cin;
+  assign cout = (a & b) | (a & cin) | (b & cin);
+endmodule
+--- hint
+`cout` của cột này là `cin` của cột kế tiếp. Cột cuối nối `cout` ra ngoài.
+
+=== alu8
+title: ALU 8 bit
+group: Mạch tổ hợp
+level: 2
+brief: Năm phép tính và cờ zero
+top: alu8
+lessons: always-to-hop, toan-tu
+--- desc
+| op | y |
+|---|---|
+| 0 | a + b |
+| 1 | a − b |
+| 2 | a AND b |
+| 3 | a OR b |
+| 4 | a XOR b |
+| khác | 0 |
+
+`zero = 1` khi `y = 0`.
+--- start
+module alu8 (
+  input      [7:0] a, b,
+  input      [2:0] op,
+  output reg [7:0] y,
+  output           zero
+);
+
+endmodule
+--- sol
+module alu8 (
+  input      [7:0] a, b,
+  input      [2:0] op,
+  output reg [7:0] y,
+  output           zero
+);
+  assign zero = (y == 8'd0);
+
+  always @(*)
+    case (op)
+      3'd0:    y = a + b;
+      3'd1:    y = a - b;
+      3'd2:    y = a & b;
+      3'd3:    y = a | b;
+      3'd4:    y = a ^ b;
+      default: y = 8'd0;
+    endcase
+endmodule
+--- hint
+Các giá trị 5, 6, 7 gộp vào `default`.
+
+=== hex7seg
+title: LED 7 đoạn
+group: Mạch tổ hợp
+level: 2
+brief: Giải mã số 0 đến 9
+top: hex7seg
+show: sol
+lessons: always-to-hop
+--- desc
+Output `seg[6:0]` điều khiển 7 đoạn `g f e d c b a`: `seg[0]` là đoạn a, `seg[6]` là đoạn g. Đoạn **sáng khi bit bằng 0**.
+
+- a: trên cùng, b: trên phải, c: dưới phải, d: dưới cùng, e: dưới trái, f: trên trái, g: giữa
+- `num` từ 0 đến 9 thì hiện chữ số đó. Số 6 có đoạn a, số 9 có đoạn d.
+- `num` từ 10 trở lên thì tắt hết.
+
+Ví dụ số 1 chỉ sáng b và c: `seg = 7'b1111001`.
+--- start
+module hex7seg (
+  input      [3:0] num,
+  output reg [6:0] seg    // g f e d c b a, 0 = sáng
+);
+  always @(*)
+    case (num)
+      4'd1:    seg = 7'b1111001;
+      default: seg = 7'b1111111;
+    endcase
+endmodule
+--- sol
+module hex7seg (
+  input      [3:0] num,
+  output reg [6:0] seg    // g f e d c b a, 0 = sáng
+);
+  always @(*)
+    case (num)
+      4'd0:    seg = 7'b1000000;
+      4'd1:    seg = 7'b1111001;
+      4'd2:    seg = 7'b0100100;
+      4'd3:    seg = 7'b0110000;
+      4'd4:    seg = 7'b0011001;
+      4'd5:    seg = 7'b0010010;
+      4'd6:    seg = 7'b0000010;
+      4'd7:    seg = 7'b1111000;
+      4'd8:    seg = 7'b0000000;
+      4'd9:    seg = 7'b0010000;
+      default: seg = 7'b1111111;
+    endcase
+endmodule
+--- hint
+Số 0 sáng mọi đoạn trừ g: `7'b1000000`.

@@ -1,0 +1,418 @@
+=== mac
+title: Bộ MAC có dấu
+group: Thiết kế
+level: 2
+brief: Nhân rồi cộng dồn
+top: mac
+lessons: mac, signed
+--- desc
+`x`, `w` có dấu 8 bit. `acc` có dấu 20 bit.
+
+- `rst = 1` hoặc `clear = 1`: `acc` về 0
+- `en = 1`: `acc` cộng thêm `x * w`
+- còn lại: giữ nguyên
+--- start
+module mac (
+  input                    clk, rst,
+  input                    clear, en,
+  input  signed     [7:0]  x, w,
+  output reg signed [19:0] acc
+);
+
+endmodule
+--- sol
+module mac (
+  input                    clk, rst,
+  input                    clear, en,
+  input  signed     [7:0]  x, w,
+  output reg signed [19:0] acc
+);
+  wire signed [15:0] p = x * w;
+
+  always @(posedge clk)
+    if (rst || clear) acc <= 20'sd0;
+    else if (en)      acc <= acc + p;
+endmodule
+--- hint
+Khai báo tích là `wire signed [15:0]`. Quên `signed` ở một chỗ là số âm sẽ sai.
+
+=== mul_add_pipe
+title: Pipeline hai tầng
+group: Thiết kế
+level: 2
+brief: Tính x·w + b với clock nhanh hơn
+top: mul_add
+lessons: pipeline
+--- desc
+Tính `y = x * w + b` (không dấu) với hai tầng thanh ghi:
+
+- tầng 1 ghi tích
+- tầng 2 ghi tổng
+
+`out_valid` trễ đúng 2 chu kỳ so với `in_valid`. Mỗi chu kỳ nhận được một mẫu mới. Reset chỉ cần xóa các bit valid. `y` chỉ được kiểm tra khi `out_valid = 1`.
+--- start
+module mul_add (
+  input            clk, rst,
+  input            in_valid,
+  input      [7:0] x, w, b,
+  output reg        out_valid,
+  output reg [16:0] y
+);
+
+endmodule
+--- sol
+module mul_add (
+  input            clk, rst,
+  input            in_valid,
+  input      [7:0] x, w, b,
+  output reg        out_valid,
+  output reg [16:0] y
+);
+  reg [15:0] p;
+  reg [7:0]  b_d;
+  reg        v1;
+
+  always @(posedge clk) begin
+    p   <= x * w;
+    b_d <= b;
+    y   <= p + b_d;
+  end
+
+  always @(posedge clk)
+    if (rst) {out_valid, v1} <= 2'b00;
+    else     {out_valid, v1} <= {v1, in_valid};
+endmodule
+--- ref
+module mul_add (
+  input            clk, rst,
+  input            in_valid,
+  input      [7:0] x, w, b,
+  output reg        out_valid,
+  output     [16:0] y
+);
+  reg [16:0] t;
+  assign y = out_valid ? t : 17'bx;   // y only matters while out_valid = 1
+  reg [15:0] p;
+  reg [7:0]  b_d;
+  reg        v1;
+
+  always @(posedge clk) begin
+    p   <= x * w;
+    b_d <= b;
+    t   <= p + b_d;
+  end
+
+  always @(posedge clk)
+    if (rst) {out_valid, v1} <= 2'b00;
+    else     {out_valid, v1} <= {v1, in_valid};
+endmodule
+--- hint
+`b` phải trễ cùng số chu kỳ với tích, nên cần thêm một thanh ghi cho `b`.
+
+=== add_n
+title: Bộ cộng N bit bằng generate
+group: Thiết kế
+level: 2
+brief: generate for và parameter
+top: add_n
+lessons: parameter, instance
+must: \bgenvar\b ## Phải dùng `genvar` và `generate for`.
+no: \w\s*\+\s*[ab]\b ## Không cộng trực tiếp hai số bằng `+`.
+--- desc
+Ghép `N` full adder bằng `generate for`. Module `full_adder` có sẵn. Mặc định `N = 8`.
+--- start
+module add_n #(parameter N = 8) (
+  input  [N-1:0] a, b,
+  output [N-1:0] sum,
+  output         cout
+);
+  wire [N:0] c;
+  assign c[0] = 1'b0;
+
+  // generate for ở đây
+
+  assign cout = c[N];
+endmodule
+
+module full_adder (input x, y, cin, output s, cout);
+  assign s    = x ^ y ^ cin;
+  assign cout = (x & y) | (x & cin) | (y & cin);
+endmodule
+--- sol
+module add_n #(parameter N = 8) (
+  input  [N-1:0] a, b,
+  output [N-1:0] sum,
+  output         cout
+);
+  wire [N:0] c;
+  assign c[0] = 1'b0;
+
+  genvar i;
+  generate
+    for (i = 0; i < N; i = i + 1) begin : col
+      full_adder fa (.x(a[i]), .y(b[i]), .cin(c[i]), .s(sum[i]), .cout(c[i+1]));
+    end
+  endgenerate
+
+  assign cout = c[N];
+endmodule
+
+module full_adder (input x, y, cin, output s, cout);
+  assign s    = x ^ y ^ cin;
+  assign cout = (x & y) | (x & cin) | (y & cin);
+endmodule
+--- hint
+Khối `begin` trong generate phải có tên: `begin : col`.
+
+=== buf1
+title: Bộ đệm một ô valid / ready
+group: Thiết kế
+level: 3
+brief: Chạy liên tục, không mất dữ liệu
+top: buf1
+cycles: 200
+lessons: handshake
+--- desc
+Bộ đệm giữ tối đa một dữ liệu.
+
+- `in_ready = 1` khi ô đang trống, hoặc khi bên sau đang lấy dữ liệu ra ở chính chu kỳ này. Đây là mạch tổ hợp.
+- Khi `in_valid` và `in_ready` cùng bằng 1: lưu `in_data`, chu kỳ sau `out_valid = 1`.
+- Khi `out_valid = 1` và `out_ready = 0`: giữ nguyên `out_valid` và `out_data`.
+- `out_data` chỉ được kiểm tra khi `out_valid = 1`. Reset làm ô trống.
+--- start
+module buf1 (
+  input            clk, rst,
+  input            in_valid,
+  output           in_ready,
+  input      [7:0] in_data,
+  output reg       out_valid,
+  input            out_ready,
+  output reg [7:0] out_data
+);
+
+endmodule
+--- sol
+module buf1 (
+  input            clk, rst,
+  input            in_valid,
+  output           in_ready,
+  input      [7:0] in_data,
+  output reg       out_valid,
+  input            out_ready,
+  output reg [7:0] out_data
+);
+  assign in_ready = !out_valid || out_ready;
+
+  always @(posedge clk)
+    if (rst) out_valid <= 1'b0;
+    else if (in_ready) out_valid <= in_valid;
+
+  always @(posedge clk)
+    if (in_valid && in_ready) out_data <= in_data;
+endmodule
+--- ref
+module buf1 (
+  input            clk, rst,
+  input            in_valid,
+  output           in_ready,
+  input      [7:0] in_data,
+  output reg       out_valid,
+  input            out_ready,
+  output     [7:0] out_data
+);
+  reg [7:0] t;
+  assign out_data = out_valid ? t : 8'bx;   // only matters while out_valid = 1
+  assign in_ready = !out_valid || out_ready;
+
+  always @(posedge clk)
+    if (rst) out_valid <= 1'b0;
+    else if (in_ready) out_valid <= in_valid;
+
+  always @(posedge clk)
+    if (in_valid && in_ready) t <= in_data;
+endmodule
+--- hint
+`in_ready = !out_valid || out_ready`.
+--- hint
+Khi `in_ready = 1`, chu kỳ sau ô có dữ liệu hay không phụ thuộc vào `in_valid`.
+
+=== dot4
+title: Tổng 4 tích với một bộ nhân
+group: Thiết kế
+level: 3
+brief: Dùng chung bộ nhân
+top: dot4
+cycles: 160
+drive: x = $random; w = $random; start = ($random % 3 == 0);
+lessons: mac
+no: \*[^;/]*\*[^;/]*; ## Chỉ được có một phép nhân dữ liệu trong mỗi biểu thức.
+--- desc
+`x` và `w` mỗi cái chứa 4 số không dấu 4 bit: `x[3:0]` là x0, `x[15:12]` là x3. Tính `acc = x0·w0 + x1·w1 + x2·w2 + x3·w3` với **một** bộ nhân.
+
+- Rảnh (`busy = 0`) mà `start = 1`: lưu `x`, `w`, xóa `acc`, chu kỳ sau `busy = 1`.
+- `busy = 1` trong đúng 4 chu kỳ, mỗi chu kỳ cộng một tích.
+- Chu kỳ ngay sau đó: `busy = 0`, `done = 1` trong 1 chu kỳ, `acc` có kết quả và giữ cho đến lần `start` sau. Ở chu kỳ này đã có thể nhận `start` mới.
+- Reset: `busy`, `done`, `acc` về 0. Trong lúc `busy = 1`, giá trị của `acc` không bị kiểm tra.
+--- start
+module dot4 (
+  input            clk, rst,
+  input            start,
+  input     [15:0] x, w,
+  output reg       busy,
+  output reg       done,
+  output reg [9:0] acc
+);
+
+endmodule
+--- sol
+module dot4 (
+  input            clk, rst,
+  input            start,
+  input     [15:0] x, w,
+  output reg       busy,
+  output reg       done,
+  output reg [9:0] acc
+);
+  reg [15:0] xr, wr;
+  reg [1:0]  cnt;
+  wire [7:0] p = xr[3:0] * wr[3:0];    // the only multiplier
+
+  always @(posedge clk)
+    if (rst) begin
+      busy <= 1'b0;
+      done <= 1'b0;
+      acc  <= 10'd0;
+      cnt  <= 2'd0;
+    end else begin
+      done <= 1'b0;
+      if (!busy) begin
+        if (start) begin
+          xr   <= x;
+          wr   <= w;
+          acc  <= 10'd0;
+          cnt  <= 2'd0;
+          busy <= 1'b1;
+        end
+      end else begin
+        acc <= acc + p;
+        xr  <= xr >> 4;               // bring the next pair down
+        wr  <= wr >> 4;
+        cnt <= cnt + 2'd1;
+        if (cnt == 2'd3) begin
+          busy <= 1'b0;
+          done <= 1'b1;
+        end
+      end
+    end
+endmodule
+--- ref
+module dot4 (
+  input            clk, rst,
+  input            start,
+  input     [15:0] x, w,
+  output reg       busy,
+  output reg       done,
+  output     [9:0] acc
+);
+  reg [9:0] t;
+  assign acc = busy ? 10'bx : t;   // running total is not checked
+  reg [15:0] xr, wr;
+  reg [1:0]  cnt;
+  wire [7:0] p = xr[3:0] * wr[3:0];    // the only multiplier
+
+  always @(posedge clk)
+    if (rst) begin
+      busy <= 1'b0;
+      done <= 1'b0;
+      t    <= 10'd0;
+      cnt  <= 2'd0;
+    end else begin
+      done <= 1'b0;
+      if (!busy) begin
+        if (start) begin
+          xr   <= x;
+          wr   <= w;
+          t    <= 10'd0;
+          cnt  <= 2'd0;
+          busy <= 1'b1;
+        end
+      end else begin
+        t   <= t + p;
+        xr  <= xr >> 4;               // bring the next pair down
+        wr  <= wr >> 4;
+        cnt <= cnt + 2'd1;
+        if (cnt == 2'd3) begin
+          busy <= 1'b0;
+          done <= 1'b1;
+        end
+      end
+    end
+endmodule
+--- hint
+Lưu `x`, `w` vào thanh ghi `xr`, `wr`. Mỗi chu kỳ nhân `xr[3:0] * wr[3:0]` rồi dịch cả hai sang phải 4 bit.
+--- hint
+`done <= 1'b0;` đặt ở đầu làm mặc định, chỉ gán 1 ở lần cộng cuối.
+
+=== uart_tx
+title: Bộ phát UART
+group: Thiết kế
+level: 3
+brief: Khung 8N1, mỗi bit 4 chu kỳ
+top: uart_tx
+cycles: 260
+drive: data = $random; start = ($random % 8 == 0);
+lessons: uart, viet-fsm
+--- desc
+Khung 8N1: start bit 0, tám bit data (bit thấp trước), stop bit 1. Mỗi bit dài `DIV` chu kỳ, mặc định `DIV = 4`.
+
+- Rảnh: `tx = 1`, `busy = 0`.
+- Rảnh mà `start = 1`: lưu `data`. Chu kỳ sau `busy = 1` và `tx = 0` (start bit).
+- `busy = 1` trong đúng `10 × DIV` chu kỳ, tính cả stop bit. Sau đó về rảnh.
+- `start` trong lúc bận bị bỏ qua.
+--- start
+module uart_tx #(parameter DIV = 4) (
+  input       clk, rst,
+  input       start,
+  input [7:0] data,
+  output      tx,
+  output      busy
+);
+
+endmodule
+--- sol
+module uart_tx #(parameter DIV = 4) (
+  input       clk, rst,
+  input       start,
+  input [7:0] data,
+  output      tx,
+  output      busy
+);
+  reg [9:0]  shift;
+  reg [3:0]  left;     // bits still to send
+  reg [15:0] cnt;
+
+  assign busy = (left != 4'd0);
+  assign tx   = busy ? shift[0] : 1'b1;
+
+  always @(posedge clk)
+    if (rst) begin
+      left  <= 4'd0;
+      cnt   <= 16'd0;
+      shift <= 10'h3FF;
+    end else if (!busy) begin
+      if (start) begin
+        shift <= {1'b1, data, 1'b0};
+        left  <= 4'd10;
+        cnt   <= 16'd0;
+      end
+    end else if (cnt == DIV - 1) begin
+      cnt   <= 16'd0;
+      shift <= {1'b1, shift[9:1]};
+      left  <= left - 4'd1;
+    end else
+      cnt <= cnt + 16'd1;
+endmodule
+--- hint
+Ghép cả khung thành 10 bit `{1'b1, data, 1'b0}` rồi dịch phải dần. `tx` là bit thấp nhất.
+--- hint
+Cần hai bộ đếm: một đếm chu kỳ trong một bit, một đếm số bit còn lại.

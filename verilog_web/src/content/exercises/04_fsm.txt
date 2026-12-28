@@ -1,0 +1,281 @@
+=== detect101
+title: Phát hiện chuỗi 101
+group: FSM
+level: 2
+brief: FSM kiểu Moore
+top: detect101
+cycles: 120
+show: sol
+lessons: fsm, viet-fsm
+--- desc
+Mỗi chu kỳ có một bit `x`. `z = 1` ở chu kỳ sau khi ba bit gần nhất là 1, 0, 1. Các chuỗi được chồng nhau: `10101` cho hai lần phát hiện.
+
+`z` chỉ phụ thuộc vào trạng thái (Moore). Reset đồng bộ.
+--- start
+module detect101 (
+  input  clk, rst,
+  input  x,
+  output z
+);
+  localparam S0 = 2'd0, S1 = 2'd1, S2 = 2'd2, S3 = 2'd3;
+  reg [1:0] state, next;
+
+  always @(posedge clk)
+    if (rst) state <= S0;
+    else     state <= next;
+
+  always @(*) begin
+    next = state;
+    case (state)
+      S0: next = x ? S1 : S0;
+      // viết tiếp
+      default: next = S0;
+    endcase
+  end
+
+  assign z = 1'b0;   // sửa dòng này
+endmodule
+--- sol
+module detect101 (
+  input  clk, rst,
+  input  x,
+  output z
+);
+  localparam S0 = 2'd0, S1 = 2'd1, S2 = 2'd2, S3 = 2'd3;
+  reg [1:0] state, next;
+
+  always @(posedge clk)
+    if (rst) state <= S0;
+    else     state <= next;
+
+  always @(*) begin
+    next = state;
+    case (state)
+      S0:      next = x ? S1 : S0;
+      S1:      next = x ? S1 : S2;
+      S2:      next = x ? S3 : S0;
+      S3:      next = x ? S1 : S2;
+      default: next = S0;
+    endcase
+  end
+
+  assign z = (state == S3);
+endmodule
+--- hint
+Vẽ sơ đồ trước. S1: đã thấy `1`. S2: đã thấy `10`. S3: đã thấy `101`.
+--- hint
+Từ S3 nhận 0 thì chuỗi vừa có là `10`, tức là trạng thái S2.
+
+=== worker
+title: Bộ điều khiển start, busy, done
+group: FSM
+level: 2
+brief: FSM kết hợp bộ đếm
+top: worker
+cycles: 120
+drive: start = ($random % 4 == 0);
+show: sol
+lessons: viet-fsm
+--- desc
+- Đang rảnh mà `start = 1` thì chu kỳ sau bắt đầu làm việc.
+- Làm việc đúng **5** chu kỳ, `busy = 1` trong suốt thời gian đó.
+- Chu kỳ ngay sau đó `done = 1`, dài đúng 1 chu kỳ, `busy = 0`.
+- Rồi quay về rảnh. `start` trong lúc `busy` hoặc `done` bị bỏ qua.
+--- start
+module worker (
+  input      clk, rst,
+  input      start,
+  output reg busy,
+  output reg done
+);
+  localparam IDLE = 2'd0, RUN = 2'd1, DONE = 2'd2;
+  reg [1:0] state, next;
+  reg [2:0] cnt;
+
+endmodule
+--- sol
+module worker (
+  input      clk, rst,
+  input      start,
+  output reg busy,
+  output reg done
+);
+  localparam IDLE = 2'd0, RUN = 2'd1, DONE = 2'd2;
+  reg [1:0] state, next;
+  reg [2:0] cnt;
+
+  always @(posedge clk)
+    if (rst) state <= IDLE;
+    else     state <= next;
+
+  always @(*) begin
+    next = state;
+    busy = 1'b0;
+    done = 1'b0;
+    case (state)
+      IDLE: if (start) next = RUN;
+      RUN: begin
+        busy = 1'b1;
+        if (cnt == 3'd4) next = DONE;
+      end
+      DONE: begin
+        done = 1'b1;
+        next = IDLE;
+      end
+      default: next = IDLE;
+    endcase
+  end
+
+  always @(posedge clk)
+    if (rst || state != RUN) cnt <= 3'd0;
+    else                     cnt <= cnt + 3'd1;
+endmodule
+--- hint
+Bộ đếm đặt ở khối `always @(posedge clk)` riêng. Khi không ở RUN thì giữ nó bằng 0.
+--- hint
+Đếm 0, 1, 2, 3, 4 là 5 chu kỳ, nên chuyển trạng thái khi `cnt == 4`.
+
+=== vending
+title: Máy bán nước 15 nghìn
+group: FSM
+level: 3
+brief: Trạng thái là số tiền đã nhận
+top: vending
+cycles: 150
+drive: {n10, n5} = $random; if (n10) n5 = 0;
+lessons: fsm, viet-fsm
+--- desc
+Máy nhận tờ 5 nghìn (`n5 = 1`) và 10 nghìn (`n10 = 1`), mỗi chu kỳ tối đa một tờ. Giá một chai là 15 nghìn.
+
+- Khi đã đủ tiền: `open = 1` trong đúng 1 chu kỳ. Nếu nhận tổng 20 nghìn thì `change = 1` cùng lúc (trả lại 5 nghìn).
+- Sau chu kỳ đó máy về trạng thái ban đầu. Tiền đưa vào trong chính chu kỳ `open = 1` bị bỏ qua.
+
+Dùng Moore: `open` và `change` chỉ phụ thuộc trạng thái.
+--- start
+module vending (
+  input  clk, rst,
+  input  n5, n10,
+  output open,
+  output change
+);
+  // gợi ý trạng thái: 0, 5, 10, 15, 20 nghìn
+
+endmodule
+--- sol
+module vending (
+  input  clk, rst,
+  input  n5, n10,
+  output open,
+  output change
+);
+  localparam M0 = 3'd0, M5 = 3'd1, M10 = 3'd2, M15 = 3'd3, M20 = 3'd4;
+  reg [2:0] state, next;
+
+  always @(posedge clk)
+    if (rst) state <= M0;
+    else     state <= next;
+
+  always @(*) begin
+    next = state;
+    case (state)
+      M0:      if (n10) next = M10; else if (n5) next = M5;
+      M5:      if (n10) next = M15; else if (n5) next = M10;
+      M10:     if (n10) next = M20; else if (n5) next = M15;
+      default: next = M0;
+    endcase
+  end
+
+  assign open   = (state == M15) || (state == M20);
+  assign change = (state == M20);
+endmodule
+--- hint
+Cần 5 trạng thái, 3 bit. Trạng thái 15 và 20 luôn quay về 0 ở chu kỳ sau.
+
+=== ones4
+title: Bốn bit 1 liên tiếp
+group: FSM
+level: 2
+brief: Dùng bộ đếm thay cho nhiều trạng thái
+top: ones4
+cycles: 200
+drive: x = ($random % 4 != 0);
+lessons: fsm, thanh-ghi
+--- desc
+`z = 1` khi bốn bit `x` gần nhất (đã qua cạnh lên của clock) đều bằng 1. Còn tiếp tục nhận 1 thì `z` vẫn bằng 1. Gặp một bit 0 thì tính lại từ đầu.
+
+Có thể dùng FSM 5 trạng thái, bộ đếm có chặn trên, hoặc thanh ghi dịch 4 bit.
+--- start
+module ones4 (
+  input  clk, rst,
+  input  x,
+  output z
+);
+
+endmodule
+--- sol
+module ones4 (
+  input  clk, rst,
+  input  x,
+  output z
+);
+  reg [3:0] last4;
+  always @(posedge clk)
+    if (rst) last4 <= 4'd0;
+    else     last4 <= {last4[2:0], x};
+  assign z = &last4;
+endmodule
+--- hint
+Cách ngắn nhất: giữ 4 bit gần nhất trong thanh ghi dịch rồi AND lại.
+
+=== traffic
+title: Đèn giao thông
+group: FSM
+level: 3
+brief: Ba trạng thái với thời gian khác nhau
+top: traffic
+cycles: 90
+lessons: viet-fsm
+--- desc
+Chu trình lặp lại: xanh **6** chu kỳ, vàng **2** chu kỳ, đỏ **5** chu kỳ. Sau reset bắt đầu bằng đỏ, đủ 5 chu kỳ.
+
+`light = {đỏ, vàng, xanh}`: đỏ là `3'b100`, vàng `3'b010`, xanh `3'b001`.
+--- start
+module traffic (
+  input            clk, rst,
+  output reg [2:0] light
+);
+
+endmodule
+--- sol
+module traffic (
+  input            clk, rst,
+  output reg [2:0] light
+);
+  localparam GREEN = 2'd0, YELLOW = 2'd1, RED = 2'd2;
+  reg [1:0] state;
+  reg [2:0] left;          // cycles left in this state, minus one
+
+  always @(posedge clk)
+    if (rst) begin
+      state <= RED;
+      left  <= 3'd4;
+    end else if (left != 3'd0)
+      left <= left - 3'd1;
+    else
+      case (state)
+        GREEN:   begin state <= YELLOW; left <= 3'd1; end
+        YELLOW:  begin state <= RED;    left <= 3'd4; end
+        default: begin state <= GREEN;  left <= 3'd5; end
+      endcase
+
+  always @(*)
+    case (state)
+      GREEN:   light = 3'b001;
+      YELLOW:  light = 3'b010;
+      default: light = 3'b100;
+    endcase
+endmodule
+--- hint
+Dùng một bộ đếm lùi. Khi về 0 thì chuyển trạng thái và nạp số mới cho bộ đếm.
+--- hint
+Ở mỗi trạng thái `n` chu kỳ thì nạp `n − 1`.
